@@ -1,0 +1,2326 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Azriel Aria Wirata Nugraha &mdash; Web Developer &amp; Automasi Python</title>
+  <meta name="description" content="Portofolio Azriel Aria Wirata Nugraha di Surabaya. Pembuatan landing page, web app ringan, dan skrip automasi Python untuk UMKM dan kreator." />
+  <meta name="author" content="Azriel Aria Wirata Nugraha" />
+  <!-- Perbarui canonical dan og:image ke domain final saat dipublikasikan -->
+  <link rel="canonical" href="https://azrielaria.github.io/" />
+  <script>
+    /* Tandai JS aktif dan terapkan tema sebelum paint agar tidak ada flash. */
+    (function () {
+      var d = document.documentElement;
+      d.classList.add('js');
+      try { if (localStorage.getItem('azriel_theme') === 'dark') d.setAttribute('data-theme', 'dark'); } catch (e) {}
+    })();
+  </script>
+  <meta name="theme-color" content="#F7F2E9" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#1E1714" media="(prefers-color-scheme: dark)" />
+
+  <!-- Open Graph & Twitter Metadata -->
+  <meta property="og:title" content="Azriel Aria Wirata Nugraha &mdash; Web Developer &amp; Automasi Python" />
+  <meta property="og:description" content="Landing page, web app ringan, dan skrip Python untuk UMKM dan kreator. Setiap proyek bisa dicoba langsung di halaman ini." />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="id_ID" />
+  <meta property="og:image" content="assets/og-cover.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Portofolio Azriel Aria Wirata Nugraha — Web Developer dan Automasi Python" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Azriel Aria Wirata Nugraha &mdash; Web Developer &amp; Automasi Python" />
+  <meta name="twitter:description" content="Landing page, web app ringan, dan skrip Python untuk UMKM dan kreator." />
+  <meta name="twitter:image" content="assets/og-cover.png" />
+
+  <!-- Data Terstruktur (JSON-LD) -->
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Azriel Aria Wirata Nugraha",
+      "jobTitle": "Web Developer & Python Automation",
+      "email": "mailto:azrielaria@gmail.com",
+      "telephone": "+6285163114969",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Surabaya",
+        "addressRegion": "Jawa Timur",
+        "addressCountry": "ID"
+      },
+      "alumniOf": {
+        "@type": "CollegeOrUniversity",
+        "name": "Universitas 17 Agustus 1945 Surabaya"
+      },
+      "knowsAbout": ["HTML5", "CSS3", "Tailwind CSS", "JavaScript", "WebRTC", "Canvas API", "Figma", "Python"],
+      "sameAs": ["https://github.com/AzrielAria"]
+    }
+  </script>
+
+  <!-- Inline SVG Favicon (Monogram A) -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg viewBox='0 0 120 120' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M60 12L22 106H37L60 48L83 106H98L60 12Z' fill='%238E1B2C'/%3E%3Ccircle cx='60' cy='76' r='4' fill='%23C19A6B'/%3E%3C/svg%3E" />
+
+  <!-- Google Fonts: Plus Jakarta Sans (400-600) & JetBrains Mono (400-600) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: ['selector', '[data-theme="dark"]'],
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* ==========================================================================
+       SISTEM TEMA & PALET WARNA EDITORIAL (WCAG AA ACCESSIBLE)
+       ========================================================================== */
+    :root {
+      --bg-main: #F7F2E9;          /* Ivory */
+      --bg-card: #FFFDF8;          /* Permukaan Kartu */
+      --bg-alt: #EFE8DA;           /* Sand Halus */
+      --border-color: #D9CBB3;     /* Garis Batas Netral */
+      --border-light: #E7DDCE;
+      --text-primary: #1E1714;     /* Warm Ink Utama */
+      --text-muted: #5A4D46;       /* Kontras > 4.5:1 untuk teks isi */
+      --accent-crimson: #8E1B2C;   /* Macedonian Crimson */
+      --accent-crimson-hover: #731422;
+      --accent-camel: #C19A6B;     /* Camel Asli */
+      --accent-camel-text: #825828;/* Camel Gelap (kontras > 4.5:1 di light mode) */
+      --accent-camel-soft: rgba(193, 154, 107, 0.14);
+      --accent-crimson-soft: rgba(142, 27, 44, 0.08);
+      --nav-bg: rgba(247, 242, 233, 0.94);
+      --shadow-subtle: 0 4px 16px -4px rgba(30, 23, 20, 0.05);
+
+      /* Token gerak: satu kurva, tiga durasi */
+      --ease: cubic-bezier(.2, .7, .2, 1);
+      --dur-1: 160ms;
+      --dur-2: 240ms;
+      --dur-3: 480ms;
+    }
+
+    [data-theme="dark"] {
+      --bg-main: #1E1714;          /* Warm Ink */
+      --bg-card: #261E1A;          /* Kartu Gelap */
+      --bg-alt: #2D231E;           /* Permukaan Selang */
+      --border-color: #3E322B;     /* Garis Gelap */
+      --border-light: #332822;
+      --text-primary: #F7F2E9;     /* Ivory Terang */
+      --text-muted: #C7B9AE;       /* Kontras > 4.5:1 di Mode Gelap */
+      --accent-crimson: #B8293D;   /* Crimson Terang */
+      --accent-crimson-hover: #D1384E;
+      --accent-camel: #D4B088;     /* Camel Terang */
+      --accent-camel-text: #E5C59F;
+      --accent-camel-soft: rgba(212, 176, 136, 0.12);
+      --accent-crimson-soft: rgba(184, 41, 61, 0.14);
+      --nav-bg: rgba(30, 23, 20, 0.94);
+      --shadow-subtle: 0 4px 18px -4px rgba(0, 0, 0, 0.35);
+    }
+
+    html {
+      scroll-padding-top: 64px;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg-main);
+      color: var(--text-primary);
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      overflow-x: hidden;
+      font-size: 15px;
+      line-height: 1.65;
+    }
+
+    /* Tautan lewati ke konten (aksesibilitas keyboard) */
+    .skip-link {
+      position: fixed;
+      top: 8px;
+      left: 8px;
+      z-index: 60;
+      padding: 12px 16px;
+      border-radius: 8px;
+      background: var(--accent-crimson);
+      color: #F7F2E9;
+      font: 500 13px/1 'Plus Jakarta Sans', sans-serif;
+      transform: translateY(-160%);
+      transition: transform var(--dur-1) var(--ease);
+    }
+    .skip-link:focus { transform: translateY(0); }
+
+    /* Permukaan & Batas */
+    .surface-main { background-color: var(--bg-main); }
+    .surface-alt { background-color: var(--bg-alt); }
+    .surface-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      box-shadow: var(--shadow-subtle);
+    }
+    .border-theme { border-color: var(--border-color); }
+    .border-theme-light { border-color: var(--border-light); }
+
+    .text-theme-primary { color: var(--text-primary); }
+    .text-theme-muted { color: var(--text-muted); }
+    .text-crimson { color: var(--accent-crimson); }
+    .text-camel-accessible { color: var(--accent-camel-text); }
+
+    .bg-crimson { background-color: var(--accent-crimson); }
+    .bg-crimson:hover { background-color: var(--accent-crimson-hover); }
+    .bg-crimson-soft { background-color: var(--accent-crimson-soft); }
+    .bg-camel-soft { background-color: var(--accent-camel-soft); }
+
+    /* Daftar semantik (pengganti bullet manual) */
+    .editorial-list { list-style: disc; padding-left: 16px; }
+    .editorial-list li::marker { color: var(--accent-crimson); }
+
+    /* Navigasi */
+    .navbar-glass {
+      background-color: var(--nav-bg);
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .nav-link {
+      color: var(--text-muted);
+      transition: color var(--dur-1) var(--ease);
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+    }
+    .nav-link:hover,
+    .nav-link.active {
+      color: var(--text-primary);
+    }
+
+    /* Logo Monogram "A" */
+    .logo-a-primary { fill: #8E1B2C; }
+    .logo-a-accent { fill: #C19A6B; stroke: #C19A6B; }
+    [data-theme="dark"] .logo-a-primary { fill: #F7F2E9; }
+    [data-theme="dark"] .logo-a-accent { fill: #D4B088; stroke: #D4B088; }
+
+    /* Filter Tombol Proyek */
+    .filter-btn {
+      border: 1px solid var(--border-color);
+      color: var(--text-muted);
+      background-color: var(--bg-card);
+      min-height: 44px;
+      transition: border-color var(--dur-1) var(--ease), color var(--dur-1) var(--ease), background-color var(--dur-1) var(--ease);
+    }
+    .filter-btn:hover {
+      border-color: var(--accent-camel);
+      color: var(--text-primary);
+    }
+    .filter-btn[aria-pressed="true"],
+    .filter-btn.active {
+      background-color: var(--accent-crimson);
+      border-color: var(--accent-crimson);
+      color: #F7F2E9;
+    }
+
+    /* Target Sentuh Minimal 44px */
+    .touch-target {
+      min-width: 44px;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* ==========================================================================
+       LAPISAN GERAK (CSS + IntersectionObserver). Hanya transform dan opacity
+       (pengecualian tunggal: grid-template-rows pada accordion FAQ).
+       Keadaan awal tersembunyi hanya berlaku di bawah html.js.
+       ========================================================================== */
+    html .transition-colors, html .transition-opacity, html .transition-transform {
+      transition-duration: var(--dur-1);
+      transition-timing-function: var(--ease);
+    }
+
+    /* Tahan transisi sesaat saat tema berganti */
+    html.theme-switching *, html.theme-switching *::before, html.theme-switching *::after {
+      transition: none !important;
+    }
+
+    /* Reveal saat scroll: sekali, lalu atribut dilepas oleh skrip */
+    .js [data-reveal] { opacity: 0; transform: translateY(12px); }
+    .js [data-reveal].in {
+      opacity: 1;
+      transform: none;
+      transition: opacity var(--dur-3) var(--ease) calc(var(--i, 0) * 60ms),
+                  transform var(--dur-3) var(--ease) calc(var(--i, 0) * 60ms);
+    }
+
+    /* Entrance hero: sekali saat load, berurutan */
+    @keyframes rise { from { opacity: 0; transform: translateY(12px); } }
+    @keyframes fade { from { opacity: 0; } }
+    .js .hero-in { animation: rise var(--dur-3) var(--ease) both; animation-delay: calc(var(--h, 0) * 60ms); }
+
+    /* Hover kartu hanya di perangkat dengan kursor; tekan tombol */
+    .card-lift { transition: transform var(--dur-2) var(--ease), border-color var(--dur-2) var(--ease), box-shadow var(--dur-2) var(--ease); }
+    @media (hover: hover) and (pointer: fine) {
+      .card-lift:hover {
+        transform: translateY(-4px);
+        border-color: var(--accent-camel);
+        box-shadow: 0 12px 24px -10px rgba(30, 23, 20, 0.12);
+      }
+      [data-theme="dark"] .card-lift:hover {
+        box-shadow: 0 12px 28px -10px rgba(0, 0, 0, 0.45);
+      }
+    }
+    button:active:not(:disabled), a.bg-crimson:active, .press:active { transform: scale(.97); }
+    button, .press { transition-property: transform, background-color, border-color, color, opacity; transition-duration: var(--dur-1); transition-timing-function: var(--ease); }
+
+    /* Sliding underline untuk nav & tautan teks */
+    .nav-link { position: relative; }
+    .nav-link::after {
+      content: ''; position: absolute; left: 0; right: 0; bottom: 4px; height: 2px;
+      background: var(--accent-camel); transform: scaleX(0); transform-origin: left;
+      transition: transform var(--dur-2) var(--ease);
+    }
+    .nav-link:not(.active):hover::after, .nav-link:not(.active):focus-visible::after { transform: scaleX(1); }
+
+    .u-link { position: relative; text-decoration: none !important; }
+    .u-link::after {
+      content: ''; position: absolute; left: 0; right: 0; bottom: 8px; height: 1.5px;
+      background: currentColor; transform: scaleX(0); transform-origin: left;
+      transition: transform var(--dur-2) var(--ease);
+    }
+    .u-link.u-tight::after { bottom: -2px; }
+    .u-link:hover::after, .u-link:focus-visible::after { transform: scaleX(1); }
+
+    /* Notifikasi Toast Halus */
+    .toast {
+      position: fixed; left: 50%; bottom: 24px; z-index: 60;
+      padding: 12px 16px; border-radius: 8px;
+      background: #1E1714; color: #F7F2E9; border: 1px solid var(--accent-camel);
+      font: 500 12px/1.4 'JetBrains Mono', monospace;
+      box-shadow: 0 12px 28px -8px rgba(30, 23, 20, 0.35);
+      opacity: 0; transform: translate(-50%, 10px); pointer-events: none;
+      transition: opacity var(--dur-2) var(--ease), transform var(--dur-2) var(--ease);
+    }
+    [data-theme="dark"] .toast { background: #F7F2E9; color: #1E1714; border-color: var(--accent-camel); }
+    .toast.is-visible { opacity: 1; transform: translate(-50%, 0); }
+
+    /* Indikator nav aktif: bergeser dengan transform */
+    .nav-ind {
+      position: absolute; left: 0; bottom: 4px; height: 2px; width: 1px;
+      background: var(--accent-crimson); transform-origin: 0 50%; opacity: 0; pointer-events: none;
+      transition: transform var(--dur-2) var(--ease), opacity var(--dur-1) var(--ease);
+    }
+    .nav-ind.on { opacity: 1; }
+
+    /* FAQ: transisi tinggi grid-template-rows (240ms) sinkron dengan ikon panah */
+    .faq-panel {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows var(--dur-2) var(--ease);
+    }
+    .faq-panel.is-open { grid-template-rows: 1fr; }
+    .faq-panel > div { overflow: hidden; }
+    .faq-icon { transition: transform var(--dur-2) var(--ease); }
+    .faq-btn[aria-expanded="true"] .faq-icon { transform: rotate(180deg); }
+
+    /* Tombol Ke Atas */
+    .to-top {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 30;
+      opacity: 0;
+      transform: translateY(8px);
+      pointer-events: none;
+      transition: opacity var(--dur-2) var(--ease), transform var(--dur-2) var(--ease), border-color var(--dur-1) var(--ease);
+    }
+    .to-top.is-visible { opacity: 1; transform: none; pointer-events: auto; }
+    @media (max-width: 639px) { .to-top { bottom: 72px; } }
+
+    /* Modal: opacity + translateY(8px) */
+    .modal { opacity: 0; background: rgba(30, 23, 20, .8); transition: opacity var(--dur-2) var(--ease); }
+    .modal.is-open { opacity: 1; }
+    .modal-panel { transform: translateY(8px); transition: transform var(--dur-2) var(--ease); }
+    .modal.is-open .modal-panel { transform: none; }
+
+    /* Fallback tanpa JavaScript: semua konten terlihat */
+    html:not(.js) .faq-panel { grid-template-rows: 1fr !important; }
+    html:not(.js) #mobileMenuBtn { display: none !important; }
+    @media (max-width: 767px) { html:not(.js) #mobileMenu { display: block !important; } }
+
+    /* Hormati preferensi reduced motion: tidak ada gerakan, konten langsung tampil */
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto !important; }
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+      .js [data-reveal], .js .hero-in { opacity: 1 !important; transform: none !important; }
+      .modal-panel { transform: none !important; }
+    }
+
+    /* Fokus Aksesibilitas Keyboard */
+    a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible, pre:focus-visible {
+      outline: 2px solid var(--accent-camel);
+      outline-offset: 2px;
+    }
+    section[tabindex="-1"]:focus, footer[tabindex="-1"]:focus { outline: none; }
+
+    /* ==========================================================================
+       GALERI PROYEK, SAMPUL, DAN PRATINJAU
+       ========================================================================== */
+    .demo-slot { position: relative; height: var(--demo-h, 416px); border: 1px solid var(--border-color); border-radius: 8px; background: var(--bg-main); overflow: hidden; }
+    .demo-slot.tall { --demo-h: 572px; }
+    @media (min-width: 768px) { .demo-slot.tall { --demo-h: 424px; } }
+    .demo-cover { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; padding: 16px; }
+    .demo-body { position: absolute; inset: 0; padding: 16px; overflow-y: auto; background: var(--bg-main); animation: fade var(--dur-1) var(--ease) both; }
+    .tag11 { font: 400 11px/1.4 'JetBrains Mono', monospace; padding: 4px 8px; border-radius: 4px; background: var(--accent-camel-soft); color: var(--text-primary); }
+    .badge11 { font: 600 11px/1.4 'JetBrains Mono', monospace; padding: 4px 8px; border-radius: 4px; border: 1px solid var(--border-color); color: var(--text-muted); }
+    .badge11[data-kind="prototype"] { border-color: var(--accent-crimson); color: var(--accent-crimson); }
+
+    /* Sampul SVG (wireframe garis, memakai warna tema) */
+    .cover { width: 100%; height: 100%; max-height: 100%; color: var(--text-muted); }
+    .cover .draw { stroke-dasharray: 1; stroke-dashoffset: 0; }
+    .js .cover:not(.drawn) .draw { stroke-dashoffset: 1; }
+    .js .cover.drawn .draw { animation: draw var(--dur-3) var(--ease) both; }
+    @keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+    .modal-cover { height: 160px; margin-bottom: 16px; border: 1px solid var(--border-color); border-radius: 8px; background: var(--bg-main); padding: 8px; }
+
+    /* Kontrol pratinjau */
+    .dlabel { font: 500 11px/1.4 'JetBrains Mono', monospace; color: var(--text-muted); }
+    .dnote { font: 400 11px/1.4 'JetBrains Mono', monospace; color: var(--text-muted); margin-top: 8px; }
+    .dbtn { min-height: 44px; padding: 0 12px; border-radius: 8px; border: 1px solid var(--border-color); background: var(--bg-card); color: var(--text-primary); font: 500 12px/1.3 'JetBrains Mono', monospace; }
+    .dbtn:hover:not(:disabled) { border-color: var(--accent-camel); }
+    .dbtn:disabled { opacity: .5; }
+    .dbtn.primary { background: var(--accent-crimson); border-color: var(--accent-crimson); color: #F7F2E9; }
+    .dbtn.primary:hover:not(:disabled) { background: var(--accent-crimson-hover); }
+    .dbtn[aria-pressed="true"] { border-color: var(--accent-crimson); box-shadow: inset 0 0 0 1px var(--accent-crimson); }
+    .dbtn.sq { width: 44px; padding: 0; font-size: 16px; }
+    .chip { padding: 8px 4px; text-align: center; }
+    .sw { width: 44px; height: 44px; border-radius: 8px; border: 1px solid var(--border-color); }
+    .sw[aria-pressed="true"] { outline: 2px solid var(--accent-camel); outline-offset: 2px; }
+    .msgbox { margin-top: 4px; padding: 8px 12px; border-radius: 8px; border: 1px dashed var(--border-color); background: var(--bg-card); font-size: 12px; line-height: 1.5; min-height: 60px; }
+    .term { font: 400 11px/1.5 'JetBrains Mono', monospace; background: #1E1714; color: #F7F2E9; border: 1px solid var(--border-color); padding: 12px; border-radius: 8px; white-space: pre; overflow-x: auto; margin: 0; }
+    .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 6px; }
+    .dot-Tersedia { background: #4F7A5A; } .dot-Terbatas { background: #B07A1E; } .dot-Habis { background: var(--accent-crimson); }
+    .flash { animation: flash var(--dur-1) var(--ease); }
+    @keyframes flash { from { background-color: var(--accent-camel-soft); } }
+    .fadein { animation: fade var(--dur-1) var(--ease) both; }
+
+    /* Inventaris */
+    .inv-row { display: flex; align-items: center; gap: 4px; min-height: 44px; border-top: 1px solid var(--border-light); }
+    .inv-row:first-child { border-top: 0; }
+
+    /* Python */
+    .py-raw, .py-clean { font: 400 11px/18px 'JetBrains Mono', monospace; white-space: pre; overflow: hidden; }
+    .py-raw li { padding: 0 8px; border-radius: 4px; }
+    .py-raw li[aria-current="true"] { background: var(--accent-camel-soft); }
+    .py-raw li.dup { color: var(--accent-crimson); text-decoration: line-through; }
+    .py-clean { height: 72px; background: var(--bg-card); border: 1px solid var(--border-light); border-radius: 8px; padding: 0 8px; }
+    .py-log { height: 56px; overflow: hidden; background: #1E1714; color: #F7F2E9; border-radius: 8px; padding: 8px 12px; font: 400 11px/1.5 'JetBrains Mono', monospace; }
+
+    /* Photobooth */
+    .pb-view { position: relative; width: 136px; height: 136px; border-radius: 8px; border: 1px solid var(--border-color); background: var(--bg-card); overflow: hidden; flex-shrink: 0; }
+    .pb-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform: scaleX(-1); display: none; }
+    .pb-view[data-live] .pb-video { display: block; }
+    .pb-view[data-live] .pb-sil { display: none; }
+    .pb-sil { position: absolute; inset: 0; width: 100%; height: 100%; color: var(--text-muted); }
+    .pb-count { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); min-width: 56px; padding: 4px 12px; text-align: center; border-radius: 8px; background: var(--bg-card); color: var(--accent-crimson); font: 600 32px/1.2 'JetBrains Mono', monospace; }
+    .pb-count:empty { display: none; }
+    .pb-canvas { width: 68px; height: auto; border-radius: 4px; flex-shrink: 0; border: 1px solid var(--border-color); }
+
+    /* Bio toggle ala editorial (Singkat / Panjang) */
+    .bio-tab {
+      position: relative;
+      min-height: 36px;
+      padding: 4px 2px;
+      font: 500 12px/1.3 'JetBrains Mono', monospace;
+      color: var(--text-muted);
+      border-bottom: 2px solid transparent;
+      transition: color var(--dur-1) var(--ease), border-color var(--dur-2) var(--ease);
+    }
+    .bio-tab:hover { color: var(--text-primary); }
+    .bio-tab[aria-pressed="true"] {
+      color: var(--text-primary);
+      border-bottom-color: var(--accent-crimson);
+    }
+    .bio-panel { animation: fade var(--dur-2) var(--ease) both; }
+    .bio-panel[hidden] { display: none; }
+
+    /* Dialog studi kasus */
+    .tab { min-height: 44px; padding: 0 16px; border-bottom: 2px solid transparent; color: var(--text-muted); font: 500 12px/1.3 'JetBrains Mono', monospace; }
+    .tab[aria-selected="true"] { color: var(--text-primary); border-bottom-color: var(--accent-crimson); }
+    .tabpanel { animation: fade var(--dur-2) var(--ease) both; }
+    .tabpanel[hidden] { display: none; }
+  </style>
+</head>
+<body class="selection:bg-[#8E1B2C] selection:text-[#F7F2E9]">
+  <a href="#konten" class="skip-link">Lewati ke konten</a>
+
+  <!-- ========================================================================
+       TOP NAVIGATION BAR
+       ======================================================================== -->
+  <header class="navbar-glass sticky top-0 z-40">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <!-- Monogram Logo + Nama -->
+      <a href="#beranda" class="flex items-center gap-3 group" aria-label="Halaman Beranda Azriel Aria">
+        <div class="w-8 h-8 flex items-center justify-center shrink-0">
+          <svg viewBox="0 0 120 120" class="w-8 h-8" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Logo Monogram A">
+            <path d="M49 42C39 42 32 45 27 50C33 49 39 49 45 52Z" class="logo-a-accent" stroke-width="0" />
+            <path d="M71 42C81 42 88 45 93 50C87 49 81 49 75 52Z" class="logo-a-accent" stroke-width="0" />
+            <path d="M60 12L22 106H37L60 48L83 106H98L60 12Z" class="logo-a-primary" />
+            <line x1="60" y1="18" x2="60" y2="41" class="logo-a-accent" stroke-width="2.4" stroke-linecap="round" />
+            <line x1="39" y1="76" x2="48" y2="76" class="logo-a-accent" stroke-width="2.8" stroke-linecap="round" />
+            <line x1="72" y1="76" x2="81" y2="76" class="logo-a-accent" stroke-width="2.8" stroke-linecap="round" />
+            <g class="logo-a-accent" stroke-linecap="round">
+              <circle cx="60" cy="76" r="2.5" stroke-width="0" />
+              <line x1="60" y1="66.5" x2="60" y2="71.5" stroke-width="2.1" />
+              <line x1="60" y1="80.5" x2="60" y2="85.5" stroke-width="2.1" />
+              <line x1="50.5" y1="76" x2="55.5" y2="76" stroke-width="2.1" />
+              <line x1="64.5" y1="76" x2="69.5" y2="76" stroke-width="2.1" />
+              <line x1="53.3" y1="69.3" x2="56.8" y2="72.8" stroke-width="1.7" />
+              <line x1="63.2" y1="79.2" x2="66.7" y2="82.7" stroke-width="1.7" />
+              <line x1="66.7" y1="69.3" x2="63.2" y2="72.8" stroke-width="1.7" />
+              <line x1="56.8" y1="79.2" x2="53.3" y2="82.7" stroke-width="1.7" />
+            </g>
+          </svg>
+        </div>
+        <span class="font-semibold text-base tracking-tight text-theme-primary">Azriel Aria</span>
+      </a>
+
+      <!-- Menu Desktop (sesuai urutan bagian: Proyek, Layanan, Tentang, Alur Kerja, FAQ) -->
+      <nav class="hidden md:flex items-center gap-6 relative" aria-label="Navigasi Utama">
+        <span class="nav-ind" id="navInd" aria-hidden="true"></span>
+        <a href="#proyek" class="nav-link text-xs font-semibold">Proyek</a>
+        <a href="#layanan" class="nav-link text-xs font-semibold">Layanan</a>
+        <a href="#tentang" class="nav-link text-xs font-semibold">Tentang</a>
+        <a href="#alur-kerja" class="nav-link text-xs font-semibold">Alur Kerja</a>
+        <a href="#faq" class="nav-link text-xs font-semibold">FAQ</a>
+      </nav>
+
+      <!-- Tombol Aksi Navigasi + Ganti Tema -->
+      <div class="flex items-center gap-2">
+        <a href="#kontak" class="hidden sm:inline-flex items-center px-4 py-2 min-h-[44px] rounded-lg border border-theme surface-card text-theme-primary hover:border-[#C19A6B] font-medium text-xs transition-colors">
+          <span>Konsultasi proyek</span>
+        </a>
+
+        <!-- Toggle Tema Tampilan -->
+        <button
+          id="themeToggle"
+          type="button"
+          class="touch-target p-2 rounded-lg border border-theme surface-card text-theme-primary hover:border-[#C19A6B]"
+          aria-label="Ubah tema tampilan terang atau gelap"
+          title="Ubah Mode Tampilan"
+        >
+          <svg id="iconMoon" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z" />
+          </svg>
+          <svg id="iconSun" class="w-4 h-4 hidden text-[#D4B088]" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="5" />
+            <path stroke-linecap="round" d="M12 1v2m0 18v2M4.22 4.22l1.42 1.42m12.72 12.72l1.42 1.42M1 12h2m18 0h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42" />
+          </svg>
+        </button>
+
+        <!-- Menu Mobile Hamburger -->
+        <button
+          id="mobileMenuBtn"
+          type="button"
+          class="md:hidden touch-target p-2 rounded-lg border border-theme surface-card text-theme-primary"
+          aria-label="Buka menu navigasi"
+          aria-expanded="false"
+          aria-controls="mobileMenu"
+        >
+          <svg id="iconMenuOpen" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+          <svg id="iconMenuClose" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Drawer Mobile (label seragam dengan desktop) -->
+    <div id="mobileMenu" class="hidden md:hidden border-t border-theme surface-main px-4 py-3 space-y-1">
+      <a href="#proyek" class="mobile-link block py-3 text-sm font-medium text-theme-primary">Proyek</a>
+      <a href="#layanan" class="mobile-link block py-3 text-sm font-medium text-theme-primary">Layanan</a>
+      <a href="#tentang" class="mobile-link block py-3 text-sm font-medium text-theme-primary">Tentang</a>
+      <a href="#alur-kerja" class="mobile-link block py-3 text-sm font-medium text-theme-primary">Alur Kerja</a>
+      <a href="#faq" class="mobile-link block py-3 text-sm font-medium text-theme-primary">FAQ</a>
+      <a href="#kontak" class="mobile-link block py-3 text-sm font-semibold text-crimson">Konsultasi proyek</a>
+    </div>
+  </header>
+
+  <main id="konten">
+    <!-- ======================================================================
+         SECTION 1: HERO
+         ====================================================================== -->
+    <section id="beranda" class="surface-main pt-12 pb-16 sm:pt-16 sm:pb-20">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+
+          <!-- Sisi Kiri: Nama Besar, Role, Bio (Singkat/Panjang), & Jasa (7 Kolom) -->
+          <div class="lg:col-span-7">
+            <h1 style="--h:0" class="hero-in text-4xl sm:text-5xl font-semibold tracking-tight text-theme-primary leading-[1.1] mb-2">
+              Azriel Aria
+            </h1>
+
+            <p style="--h:1" class="hero-in font-mono text-xs sm:text-sm text-crimson font-medium mb-6">
+              Frontend &amp; Web Developer &middot; Automasi Python
+            </p>
+
+            <!-- Bagian Bio dengan toggle Singkat / Panjang -->
+            <div style="--h:2" class="hero-in max-w-xl mb-6">
+              <div class="flex items-center justify-between pb-2 mb-3 border-b border-theme">
+                <span class="font-mono text-xs text-theme-muted">Bio</span>
+                <div class="flex items-center gap-4" role="group" aria-label="Panjang bio">
+                  <button type="button" class="bio-tab" data-bio="short" aria-pressed="true">Singkat</button>
+                  <button type="button" class="bio-tab" data-bio="long" aria-pressed="false">Panjang</button>
+                </div>
+              </div>
+
+              <div id="bioShort" class="bio-panel space-y-2.5 text-sm sm:text-[15px] leading-relaxed">
+                <p class="font-medium text-theme-primary italic">&ldquo;Everyone starts somewhere.&rdquo;</p>
+                <p class="text-theme-muted">
+                  Saya <strong class="font-medium text-theme-primary">Azriel Aria Wirata Nugraha</strong>, mahasiswa Sistem dan Teknologi Informasi di UNTAG Surabaya. Saya membangun antarmuka web yang ringan, rapi, dan nyaman dipakai tanpa bergantung pada framework berat.
+                </p>
+              </div>
+
+              <div id="bioLong" class="bio-panel space-y-2.5 text-sm sm:text-[15px] leading-relaxed" hidden>
+                <p class="font-medium text-theme-primary italic">&ldquo;Everyone starts somewhere.&rdquo;</p>
+                <p class="text-theme-muted">
+                  Saya <strong class="font-medium text-theme-primary">Azriel Aria Wirata Nugraha</strong>, mahasiswa Sistem dan Teknologi Informasi di Universitas 17 Agustus 1945 (UNTAG) Surabaya. Saya memulai perjalanan coding dari fondasi HTML semantik, CSS, dan JavaScript agar benar-benar memahami cara kerja web di browser.
+                </p>
+                <p class="text-theme-muted">
+                  Di luar pengembangan frontend, saya juga menulis skrip Python untuk memangkas pekerjaan data yang berulang. Semua karya di halaman ini saya buat agar bisa langsung kamu coba tanpa berpindah halaman.
+                </p>
+              </div>
+            </div>
+
+            <!-- Penjelasan Jasa di bawah Bio -->
+            <div style="--h:3" class="hero-in max-w-xl pt-4 mb-7 border-t border-theme-light">
+              <p class="text-sm sm:text-base text-theme-primary leading-relaxed">
+                Saya membantu UMKM dan kreator membuat <span class="font-semibold">landing page</span>, <span class="font-semibold">web app ringan</span>, dan <span class="font-semibold">skrip automasi Python</span> yang siap pakai.
+              </p>
+            </div>
+
+            <!-- Satu aksi utama, satu aksi sekunder, CV sebagai tautan teks -->
+            <div style="--h:4" class="hero-in flex flex-wrap items-center gap-3">
+              <a href="#proyek" class="press inline-flex items-center justify-center min-h-[44px] px-5 py-3 rounded-lg bg-crimson text-[#F7F2E9] font-semibold text-xs sm:text-sm hover:opacity-95 transition-opacity">
+                <span>Coba karya saya</span>
+              </a>
+
+              <a href="#kontak" class="press inline-flex items-center justify-center min-h-[44px] px-5 py-3 rounded-lg border border-theme surface-card text-theme-primary font-medium text-xs sm:text-sm hover:border-[#C19A6B] transition-colors">
+                <span>Konsultasi proyek</span>
+              </a>
+
+              <a href="assets/CV-Azriel-Aria.pdf" target="_blank" rel="noopener noreferrer" download="CV-Azriel-Aria.pdf" class="u-link inline-flex items-center justify-center min-h-[44px] px-2 py-2 text-theme-muted hover:text-theme-primary font-mono text-xs font-medium transition-colors">
+                <span>Unduh CV (PDF) &rarr;</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Sisi Kanan: Cuplikan Karya Photobooth (5 Kolom) -->
+          <div class="lg:col-span-5">
+            <div style="--h:4" class="hero-in surface-card rounded-xl p-6 border border-theme">
+              <div class="flex items-center justify-between pb-3 mb-4 border-b border-theme">
+                <span class="font-mono text-xs text-theme-muted">Cuplikan karya</span>
+                <span class="font-mono text-[11px] text-crimson font-medium tabular-nums">01 / 04</span>
+              </div>
+
+              <div class="flex items-center gap-5">
+                <canvas id="heroStripCanvas" width="96" height="276" class="w-16 h-auto rounded border border-theme shrink-0" role="img" aria-label="Cuplikan strip foto photobooth 3 slot"></canvas>
+                <div class="space-y-3 min-w-0">
+                  <div>
+                    <p class="font-semibold text-sm text-theme-primary leading-snug">Web Photobooth &amp; Strip Generator</p>
+                    <p class="text-xs text-theme-muted mt-1 leading-relaxed">Strip foto 3-slot langsung di browser, tanpa aplikasi tambahan.</p>
+                  </div>
+
+                  <div class="flex items-center gap-2" role="group" aria-label="Warna bingkai cuplikan">
+                    <button type="button" class="hero-sw w-11 h-11 rounded-lg border border-theme" data-c="#8E1B2C" aria-label="Bingkai merah marun" aria-pressed="true" style="background:#8E1B2C"></button>
+                    <button type="button" class="hero-sw w-11 h-11 rounded-lg border border-theme" data-c="#F7F2E9" aria-label="Bingkai gading" aria-pressed="false" style="background:#F7F2E9"></button>
+                    <button type="button" class="hero-sw w-11 h-11 rounded-lg border border-theme" data-c="#1E1714" aria-label="Bingkai tinta" aria-pressed="false" style="background:#1E1714"></button>
+                  </div>
+
+                  <a href="#proyek" class="u-link inline-flex items-center gap-1 font-mono text-xs font-semibold text-crimson min-h-[44px]">
+                    <span>Coba dengan kamera &rarr;</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tautan Ringkas -->
+        <div class="mt-10 pt-4 border-t border-theme flex flex-wrap items-center gap-x-6 gap-y-2 text-xs text-theme-muted">
+          <span class="font-mono text-[11px]">Tautan:</span>
+          <a href="https://github.com/AzrielAria" target="_blank" rel="noopener noreferrer" class="u-link u-tight hover:text-theme-primary font-medium">GitHub / AzrielAria &rarr;</a>
+          <span>Sistem &amp; Teknologi Informasi, UNTAG</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SECTION 2: PROYEK & PROTOTYPE (BUKTI KERJA DI AWAL)
+         ====================================================================== -->
+    <section id="proyek" class="surface-alt py-16 sm:py-20 border-y border-theme">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6">
+        <div data-reveal class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+          <div>
+            <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight text-theme-primary">Karya &amp; Prototype</h2>
+            <p class="text-theme-muted text-sm mt-1 max-w-lg">
+              Setiap kartu memuat pratinjau yang bisa dicoba langsung tanpa membuka halaman lain.
+            </p>
+          </div>
+
+          <!-- Filter Kategori -->
+          <div class="flex flex-wrap gap-2" role="group" aria-label="Filter kategori proyek">
+            <button type="button" class="filter-btn active px-4 py-2 rounded-lg font-mono text-xs" data-filter="all" aria-pressed="true">Semua</button>
+            <button type="button" class="filter-btn px-4 py-2 rounded-lg font-mono text-xs" data-filter="web" aria-pressed="false">Web</button>
+            <button type="button" class="filter-btn px-4 py-2 rounded-lg font-mono text-xs" data-filter="uiux" aria-pressed="false">UI/UX</button>
+            <button type="button" class="filter-btn px-4 py-2 rounded-lg font-mono text-xs" data-filter="python" aria-pressed="false">Python</button>
+          </div>
+        </div>
+
+        <p class="sr-only" id="filterStatus" role="status" aria-live="polite"></p>
+
+        <!-- Galeri: satu proyek unggulan + grid. Diisi oleh JavaScript dari array projects. -->
+        <div id="projectsGrid" class="space-y-6">
+          <noscript>
+            <div class="surface-card rounded-xl p-6 border border-theme space-y-4">
+              <h3 class="font-semibold text-base text-theme-primary">Daftar proyek</h3>
+              <p class="text-xs text-theme-muted">Pratinjau interaktif membutuhkan JavaScript. Berikut ringkasan tiap proyek.</p>
+              <ul class="editorial-list space-y-3 text-xs">
+                <li><span class="font-semibold text-theme-primary">Web Photobooth &amp; Strip Generator</span> &mdash; <span class="text-theme-muted">Strip foto di browser dengan WebRTC dan Canvas API.</span></li>
+                <li><span class="font-semibold text-theme-primary">Landing Page Kopi Seduh Nusantara</span> &mdash; <span class="text-theme-muted">Halaman penawaran dengan pesan WhatsApp yang disusun dari pilihan pengunjung.</span></li>
+                <li><span class="font-semibold text-theme-primary">Katalog &amp; Inventaris Ringan UMKM</span> &mdash; <span class="text-theme-muted">Pemantauan stok dengan status yang langsung berubah.</span></li>
+                <li><span class="font-semibold text-theme-primary">Pipeline Scraping &amp; Otomasi Data</span> &mdash; <span class="text-theme-muted">Alur Python untuk merapikan data mentah menjadi CSV.</span></li>
+              </ul>
+            </div>
+          </noscript>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SECTION 3: LAYANAN
+         ====================================================================== -->
+    <section id="layanan" class="surface-main py-16 sm:py-20">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6">
+        <div data-reveal class="mb-8">
+          <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight text-theme-primary">Layanan</h2>
+          <p class="text-theme-muted text-sm mt-2 max-w-xl">
+            Setiap layanan menyebutkan hasil akhirnya sejak awal sebelum pengerjaan dimulai.
+          </p>
+        </div>
+
+        <div class="space-y-6">
+          <!-- 1. Layanan Utama: Web Development -->
+          <div data-reveal class="surface-card rounded-2xl p-6 sm:p-8 border-2 border-[#8E1B2C]">
+            <div class="flex flex-col md:flex-row md:items-start justify-between gap-4 mb-4 pb-4 border-b border-theme">
+              <div>
+                <span class="font-mono text-xs font-semibold text-crimson">Fokus utama</span>
+                <h3 class="text-xl sm:text-2xl font-semibold text-theme-primary mt-1">Web Development</h3>
+              </div>
+              <p class="text-xs sm:text-sm text-theme-muted max-w-md">
+                Landing page penawaran produk, website profil UMKM, dan aplikasi web berbasis browser yang ringan di ponsel.
+              </p>
+            </div>
+
+            <ul class="editorial-list grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs text-theme-primary">
+              <li><strong>Landing Page Konversi:</strong> Satu halaman ringan dengan tombol pesan WhatsApp yang sudah terisi.</li>
+              <li><strong>Website Profil Usaha:</strong> Rincian paket layanan, katalog produk, dan formulir kontak.</li>
+              <li><strong>Fitur Web Mandiri:</strong> Fitur interaktif di browser seperti kamera WebRTC atau Canvas API.</li>
+              <li><strong>Panduan Hosting:</strong> Pendampingan publikasi ke GitHub Pages, Vercel, atau domain Anda.</li>
+            </ul>
+          </div>
+
+          <!-- 2 & 3: Dua Layanan Pendukung -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div data-reveal class="surface-card rounded-xl p-6 border border-theme flex flex-col justify-between card-lift">
+              <div>
+                <span class="font-mono text-xs text-theme-muted font-medium">Layanan pendukung</span>
+                <h3 class="text-lg font-semibold text-theme-primary mt-1 mb-2">UI/UX &amp; Prototyping</h3>
+                <p class="text-xs text-theme-muted leading-relaxed mb-4">
+                  Kerangka antarmuka dan prototipe Figma yang bisa diklik untuk menguji alur halaman sebelum masuk tahap coding.
+                </p>
+                <ul class="editorial-list text-xs space-y-2 text-theme-primary">
+                  <li>Pemetaan alur pengguna (User Flow)</li>
+                  <li>Wireframe halaman untuk desktop dan ponsel</li>
+                  <li>Prototype Figma yang bisa diklik langsung</li>
+                </ul>
+              </div>
+            </div>
+
+            <div data-reveal class="surface-card rounded-xl p-6 border border-theme flex flex-col justify-between card-lift">
+              <div>
+                <span class="font-mono text-xs text-theme-muted font-medium">Layanan pendukung</span>
+                <h3 class="text-lg font-semibold text-theme-primary mt-1 mb-2">Automasi Python</h3>
+                <p class="text-xs text-theme-muted leading-relaxed mb-4">
+                  Skrip Python mandiri untuk mengambil data katalog publik dan menyusun rekap spreadsheet tanpa salin-tempel manual.
+                </p>
+                <ul class="editorial-list text-xs space-y-2 text-theme-primary">
+                  <li>Pengambilan data web publik terjadwal</li>
+                  <li>Pembersihan data inkonsisten dan deduplikasi</li>
+                  <li>Ekspor file CSV atau Excel siap pakai</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <p data-reveal class="text-xs text-theme-muted mt-6 text-center">
+          Biaya menyesuaikan lingkup proyek. Hubungi untuk estimasi awal tanpa ikatan.
+        </p>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SECTION 4: TENTANG SAYA & KEAHLIAN
+         ====================================================================== -->
+    <section id="tentang" class="surface-alt py-16 sm:py-20 border-y border-theme">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6">
+        <h2 data-reveal class="text-2xl sm:text-3xl font-semibold tracking-tight text-theme-primary mb-8">Tentang Saya</h2>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <!-- Narasi Personal (7 Kolom) -->
+          <div data-reveal class="lg:col-span-7 space-y-4 text-sm text-theme-primary leading-relaxed">
+            <p>
+              Saya <strong>Azriel Aria Wirata Nugraha</strong>, mahasiswa Sistem dan Teknologi Informasi di <strong>Universitas 17 Agustus 1945 (UNTAG) Surabaya</strong>.
+            </p>
+            <p class="text-theme-muted">
+              Saya menulis halaman web secara langsung dengan HTML semantik, CSS, dan JavaScript tanpa framework berat, sehingga file tetap kecil dan mudah dirawat.
+            </p>
+            <p class="text-theme-muted">
+              Untuk pekerjaan data yang berulang, saya membuat skrip Python yang mengambil, membersihkan, dan mengekspor data ke CSV atau Excel sekali jalan.
+            </p>
+            <div class="pt-3 border-t border-theme flex items-center gap-3">
+              <svg viewBox="0 0 120 120" class="w-8 h-8 shrink-0" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path d="M49 42C39 42 32 45 27 50C33 49 39 49 45 52Z" class="logo-a-accent" stroke-width="0" />
+                <path d="M71 42C81 42 88 45 93 50C87 49 81 49 75 52Z" class="logo-a-accent" stroke-width="0" />
+                <path d="M60 12L22 106H37L60 48L83 106H98L60 12Z" class="logo-a-primary" />
+                <circle cx="60" cy="76" r="2.5" class="logo-a-accent" stroke-width="0" />
+              </svg>
+              <p class="text-xs text-theme-muted">
+                Monogram "A" di pojok atas menggabungkan bentuk tombak Sarissa, jambul Korintus, dan sinar Vergina sebagai penanda karya saya.
+              </p>
+            </div>
+          </div>
+
+          <!-- Ringkasan Keahlian (5 Kolom) -->
+          <div data-reveal class="lg:col-span-5 surface-card rounded-xl p-6 border border-theme space-y-4">
+            <h3 class="font-semibold text-sm text-theme-primary pb-2 border-b border-theme">Keahlian &amp; Alat Kerja</h3>
+
+            <div class="space-y-3 text-xs">
+              <div>
+                <span class="font-semibold text-theme-primary block">Frontend Web</span>
+                <p class="text-theme-muted mt-1">HTML5 Semantik, CSS3, Tailwind CSS, JavaScript ES6+, WebRTC, Canvas API.</p>
+              </div>
+
+              <div class="pt-3 border-t border-theme-light">
+                <span class="font-semibold text-theme-primary block">UI/UX &amp; Prototyping</span>
+                <p class="text-theme-muted mt-1">Figma, User Flow, wireframing desktop dan mobile.</p>
+              </div>
+
+              <div class="pt-3 border-t border-theme-light">
+                <span class="font-semibold text-theme-primary block">Python &amp; Otomasi Data</span>
+                <p class="text-theme-muted mt-1">Python 3, Requests, BeautifulSoup, ekspor CSV/Excel.</p>
+              </div>
+
+              <div class="pt-3 border-t border-theme-light">
+                <span class="font-semibold text-theme-primary block">Deployment &amp; Audit</span>
+                <p class="text-theme-muted mt-1">Git, GitHub Pages, Vercel, VS Code, Chrome DevTools.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SECTION 5: ALUR KERJA
+         ====================================================================== -->
+    <section id="alur-kerja" class="surface-main py-16 sm:py-20">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6">
+        <div data-reveal class="mb-10 text-center sm:text-left">
+          <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight text-theme-primary">Alur Kerja</h2>
+          <p class="text-theme-muted text-sm mt-2 max-w-lg">
+            Empat tahap pengerjaan dari kesepakatan awal sampai halaman siap dibuka.
+          </p>
+        </div>
+
+        <ol class="relative pl-6 sm:pl-8 border-l border-theme space-y-8 ml-2 sm:ml-4">
+          <li data-reveal class="relative">
+            <span class="absolute -left-[31px] sm:-left-[39px] top-1 w-4 h-4 rounded-full bg-crimson border-4 border-[var(--bg-main)]" aria-hidden="true"></span>
+            <div>
+              <span class="font-mono text-xs font-semibold text-crimson block mb-1">Tahap 1</span>
+              <h3 class="font-semibold text-base text-theme-primary">Konsultasi Kebutuhan &amp; Kesepakatan</h3>
+              <p class="text-xs sm:text-sm text-theme-muted mt-1 leading-relaxed">
+                Membahas tujuan website, fitur yang diperlukan, tenggat waktu, dan estimasi biaya sebelum pengerjaan dimulai.
+              </p>
+            </div>
+          </li>
+
+          <li data-reveal class="relative">
+            <span class="absolute -left-[31px] sm:-left-[39px] top-1 w-4 h-4 rounded-full bg-crimson border-4 border-[var(--bg-main)]" aria-hidden="true"></span>
+            <div>
+              <span class="font-mono text-xs font-semibold text-crimson block mb-1">Tahap 2</span>
+              <h3 class="font-semibold text-base text-theme-primary">Penyusunan Desain &amp; Penulisan Kode</h3>
+              <p class="text-xs sm:text-sm text-theme-muted mt-1 leading-relaxed">
+                Menyusun kerangka antarmuka lalu mengimplementasikan kode secara bertahap dengan tautan pratinjau yang bisa dicek berkala.
+              </p>
+            </div>
+          </li>
+
+          <li data-reveal class="relative">
+            <span class="absolute -left-[31px] sm:-left-[39px] top-1 w-4 h-4 rounded-full bg-crimson border-4 border-[var(--bg-main)]" aria-hidden="true"></span>
+            <div>
+              <span class="font-mono text-xs font-semibold text-crimson block mb-1">Tahap 3</span>
+              <h3 class="font-semibold text-base text-theme-primary">Uji Coba Bersama &amp; Penyesuaian</h3>
+              <p class="text-xs sm:text-sm text-theme-muted mt-1 leading-relaxed">
+                Memeriksa tampilan di layar ponsel dan laptop, memperbaiki detail teks atau gambar, dan menguji setiap tombol.
+              </p>
+            </div>
+          </li>
+
+          <li data-reveal class="relative">
+            <span class="absolute -left-[31px] sm:-left-[39px] top-1 w-4 h-4 rounded-full bg-crimson border-4 border-[var(--bg-main)]" aria-hidden="true"></span>
+            <div>
+              <span class="font-mono text-xs font-semibold text-crimson block mb-1">Tahap 4</span>
+              <h3 class="font-semibold text-base text-theme-primary">Publikasi (Live) &amp; Serah Terima</h3>
+              <p class="text-xs sm:text-sm text-theme-muted mt-1 leading-relaxed">
+                Website dipublikasikan ke hosting pilihan Anda atau skrip diserahkan lengkap dengan petunjuk pemakaian.
+              </p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SECTION 6: FAQ (TRANSISI GRID-TEMPLATE-ROWS 240MS)
+         ====================================================================== -->
+    <section id="faq" class="surface-alt py-16 sm:py-20 border-y border-theme">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6">
+        <div data-reveal class="mb-8 text-center sm:text-left">
+          <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight text-theme-primary">Pertanyaan yang Sering Diajukan</h2>
+          <p class="text-theme-muted text-sm mt-1 max-w-lg">
+            Waktu pengerjaan, revisi, pembayaran, dan hal yang perlu disiapkan sebelum mulai.
+          </p>
+        </div>
+
+        <div data-reveal class="divide-y divide-theme border-y border-theme">
+          <!-- FAQ 1 -->
+          <div class="py-4">
+            <button type="button" class="faq-btn w-full min-h-[44px] flex items-center justify-between text-left gap-4 font-semibold text-sm sm:text-base text-theme-primary hover:text-crimson transition-colors" aria-expanded="false" aria-controls="faq-ans-1">
+              <span>Berapa lama estimasi pengerjaan website atau skrip automasi?</span>
+              <span class="faq-icon text-theme-muted shrink-0" aria-hidden="true">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+              </span>
+            </button>
+            <div id="faq-ans-1" class="faq-panel">
+              <div>
+                <p class="pt-3 text-xs sm:text-sm text-theme-muted leading-relaxed">
+                  Untuk landing page responsif atau website profil usaha, waktu pengerjaan berkisar antara 3 sampai 7 hari kerja. Untuk skrip automasi data Python, waktu pengerjaan berkisar 2 sampai 5 hari kerja tergantung sumber data yang diolah.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- FAQ 2 -->
+          <div class="py-4">
+            <button type="button" class="faq-btn w-full min-h-[44px] flex items-center justify-between text-left gap-4 font-semibold text-sm sm:text-base text-theme-primary hover:text-crimson transition-colors" aria-expanded="false" aria-controls="faq-ans-2">
+              <span>Bagaimana ketentuan revisi setelah proyek selesai?</span>
+              <span class="faq-icon text-theme-muted shrink-0" aria-hidden="true">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+              </span>
+            </button>
+            <div id="faq-ans-2" class="faq-panel">
+              <div>
+                <p class="pt-3 text-xs sm:text-sm text-theme-muted leading-relaxed">
+                  Setiap proyek mencakup penyesuaian minor gratis (seperti pergantian teks, gambar, atau perbaikan bug tampilan) selama 14 hari kerja setelah situs aktif atau file diserahkan.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- FAQ 3 -->
+          <div class="py-4">
+            <button type="button" class="faq-btn w-full min-h-[44px] flex items-center justify-between text-left gap-4 font-semibold text-sm sm:text-base text-theme-primary hover:text-crimson transition-colors" aria-expanded="false" aria-controls="faq-ans-3">
+              <span>Bagaimana skema pembayaran yang digunakan?</span>
+              <span class="faq-icon text-theme-muted shrink-0" aria-hidden="true">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+              </span>
+            </button>
+            <div id="faq-ans-3" class="faq-panel">
+              <div>
+                <p class="pt-3 text-xs sm:text-sm text-theme-muted leading-relaxed">
+                  Untuk kerja sama langsung, pembayaran memakai skema termin: uang muka (DP) 30%&ndash;50% di awal sebagai komitmen pengerjaan, dan pelunasan dibayarkan setelah hasil final teruji di staging preview.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- FAQ 4 -->
+          <div class="py-4">
+            <button type="button" class="faq-btn w-full min-h-[44px] flex items-center justify-between text-left gap-4 font-semibold text-sm sm:text-base text-theme-primary hover:text-crimson transition-colors" aria-expanded="false" aria-controls="faq-ans-4">
+              <span>Apakah dibantu proses publikasi (hosting) sampai website bisa dibuka?</span>
+              <span class="faq-icon text-theme-muted shrink-0" aria-hidden="true">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+              </span>
+            </button>
+            <div id="faq-ans-4" class="faq-panel">
+              <div>
+                <p class="pt-3 text-xs sm:text-sm text-theme-muted leading-relaxed">
+                  Ya, dibantu hingga website aktif. Saya dapat membantu publikasi ke GitHub Pages, Vercel, maupun menghubungkannya ke alamat domain (.com, .id, dll) milik Anda.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- FAQ 5 (baru, R3) -->
+          <div class="py-4">
+            <button type="button" class="faq-btn w-full min-h-[44px] flex items-center justify-between text-left gap-4 font-semibold text-sm sm:text-base text-theme-primary hover:text-crimson transition-colors" aria-expanded="false" aria-controls="faq-ans-5">
+              <span>Apa yang perlu saya siapkan sebelum mulai?</span>
+              <span class="faq-icon text-theme-muted shrink-0" aria-hidden="true">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+              </span>
+            </button>
+            <div id="faq-ans-5" class="faq-panel">
+              <div>
+                <p class="pt-3 text-xs sm:text-sm text-theme-muted leading-relaxed">
+                  Cukup gambaran tujuan website atau data yang ingin diolah, serta materi dasar seperti daftar layanan, kontak, dan foto jika ada. Jika belum lengkap, kita susun bersama saat tahap konsultasi awal.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SECTION 7: KONTAK
+         ====================================================================== -->
+    <footer id="kontak" class="bg-[#1E1714] text-[#F7F2E9] border-t border-[#3E322B] pt-16 pb-12">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 pb-12 border-b border-[#3E322B]">
+
+          <!-- Sisi Kiri: Pesan Personal & Akses WhatsApp / Email (6 Kolom) -->
+          <div class="lg:col-span-6 space-y-5">
+            <div>
+              <span class="font-mono text-xs text-[#D4B088] block mb-1">Hubungi langsung</span>
+              <h2 class="text-2xl sm:text-3xl font-semibold text-[#F7F2E9]">
+                Ingin berdiskusi mengenai proyek web atau automasi?
+              </h2>
+            </div>
+
+            <p class="text-xs sm:text-sm text-[#C7B9AE] leading-relaxed">
+              Sampaikan gambaran situs, kendala pengolahan data, atau fitur yang ingin Anda kembangkan. Anda bisa mengirim pesan lewat WhatsApp atau formulir di samping.
+            </p>
+
+            <div class="pt-2">
+              <a
+                id="footerWhatsAppBtn"
+                href="#"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="press inline-flex items-center gap-2 min-h-[44px] px-5 py-3 rounded-lg bg-[#8E1B2C] hover:bg-[#731422] text-[#F7F2E9] font-semibold text-xs sm:text-sm transition-colors"
+              >
+                <svg class="w-4 h-4 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M20.52 3.48A11.86 11.86 0 0 0 12.07 0C5.5 0 .16 5.34.16 11.91c0 2.1.55 4.15 1.59 5.95L0 24l6.31-1.65a11.88 11.88 0 0 0 5.76 1.47h.01c6.57 0 11.91-5.34 11.91-11.91 0-3.18-1.24-6.17-3.47-8.43ZM12.08 21.8h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.89 6.99c0 5.46-4.44 9.89-9.89 9.89Zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.07.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.19 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35Z"/>
+                </svg>
+                <span id="footerWaLabel">Chat WhatsApp (+62 851-6311-4969)</span>
+              </a>
+            </div>
+
+            <div class="pt-2 text-xs text-[#C7B9AE] space-y-2">
+              <div class="flex flex-wrap items-center gap-3">
+                <p>Email: <a id="directEmailLink" href="mailto:azrielaria@gmail.com" class="u-link u-tight text-[#D4B088]">azrielaria@gmail.com</a></p>
+                <button
+                  type="button"
+                  id="copyEmailBtn"
+                  class="inline-flex items-center gap-2 min-h-[44px] px-3 py-2 rounded-lg border border-[#3E322B] bg-[#261E1A] text-[#F7F2E9] hover:border-[#D4B088] font-mono text-xs transition-colors"
+                >
+                  <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+                  <span>Salin email</span>
+                </button>
+              </div>
+              <p>GitHub: <a href="https://github.com/AzrielAria" target="_blank" rel="noopener noreferrer" class="u-link u-tight text-[#D4B088]">github.com/AzrielAria</a></p>
+            </div>
+          </div>
+
+          <!-- Sisi Kanan: Formulir Ringkas dengan Validasi Inline (6 Kolom) -->
+          <div class="lg:col-span-6">
+            <form id="inquiryForm" novalidate class="p-6 rounded-xl bg-[#261E1A] border border-[#3E322B] space-y-4">
+              <span class="font-mono text-xs text-[#D4B088] block">Formulir pesan</span>
+
+              <div>
+                <label for="clientName" class="block font-mono text-[11px] text-[#C7B9AE] mb-1">Nama atau instansi</label>
+                <input
+                  type="text"
+                  id="clientName"
+                  required
+                  aria-describedby="errClientName"
+                  placeholder="Nama Anda / Usaha"
+                  class="w-full min-h-[44px] px-4 py-2 rounded-lg bg-[#1E1714] border border-[#3E322B] text-xs text-[#F7F2E9] placeholder-[#9B8D84] focus:border-[#D4B088]"
+                />
+                <p id="errClientName" class="hidden text-xs text-[#F2A7B2] mt-1" role="alert"></p>
+              </div>
+
+              <div>
+                <label for="projectType" class="block font-mono text-[11px] text-[#C7B9AE] mb-1">Kebutuhan proyek</label>
+                <select
+                  id="projectType"
+                  class="w-full min-h-[44px] px-4 py-2 rounded-lg bg-[#1E1714] border border-[#3E322B] text-xs text-[#F7F2E9] focus:border-[#D4B088]"
+                >
+                  <option value="Landing Page Bisnis">Landing Page Bisnis</option>
+                  <option value="Website Profil Usaha / UMKM">Website Profil Usaha / UMKM</option>
+                  <option value="Perancangan UI/UX Figma">Perancangan UI/UX Figma</option>
+                  <option value="Skrip Automasi Python">Skrip Automasi Python</option>
+                  <option value="Fitur Web Interaktif">Fitur Web Interaktif</option>
+                </select>
+              </div>
+
+              <div>
+                <label for="projectBrief" class="block font-mono text-[11px] text-[#C7B9AE] mb-1">Gambaran kebutuhan</label>
+                <textarea
+                  id="projectBrief"
+                  rows="3"
+                  required
+                  aria-describedby="errProjectBrief"
+                  placeholder="Ceritakan ringkas kebutuhan website atau proses kerja yang ingin dipermudah..."
+                  class="w-full px-4 py-3 rounded-lg bg-[#1E1714] border border-[#3E322B] text-xs text-[#F7F2E9] placeholder-[#9B8D84] focus:border-[#D4B088]"
+                ></textarea>
+                <p id="errProjectBrief" class="hidden text-xs text-[#F2A7B2] mt-1" role="alert"></p>
+              </div>
+
+              <div class="pt-1 flex flex-wrap gap-2">
+                <button
+                  type="submit"
+                  class="flex-1 min-h-[44px] py-3 px-4 rounded-lg bg-[#8E1B2C] hover:bg-[#731422] text-[#F7F2E9] font-semibold text-xs transition-colors flex items-center justify-center gap-2"
+                >
+                  <span>Kirim ke WhatsApp</span>
+                </button>
+
+                <button
+                  type="button"
+                  id="emailDraftBtn"
+                  class="min-h-[44px] py-3 px-4 rounded-lg border border-[#3E322B] text-[#D4B088] hover:border-[#D4B088] font-medium text-xs transition-colors flex items-center justify-center gap-2"
+                  title="Buka aplikasi email Anda"
+                >
+                  <span>Draft Email</span>
+                </button>
+              </div>
+
+              <p class="font-mono text-[11px] text-[#C7B9AE]">
+                Pesan akan dibuka di aplikasi WhatsApp Anda untuk diperiksa sebelum dikirim.
+              </p>
+            </form>
+          </div>
+        </div>
+
+        <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[#C7B9AE]">
+          <p>&copy; <span id="currentYear"></span> Azriel Aria Wirata Nugraha.</p>
+          <p class="font-mono text-[11px] text-[#D4B088]">Surabaya &middot; STI UNTAG</p>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <!-- ========================================================================
+       MODAL DETAIL PROYEK (TAB, FOCUS TRAP, PEMULIHAN FOKUS)
+       ======================================================================== -->
+  <div id="caseStudyModal" class="modal fixed inset-0 z-50 hidden items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-panel surface-card rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto p-6 relative">
+      <div class="flex items-start justify-between gap-4 pb-3 mb-4 border-b border-theme">
+        <div>
+          <div class="flex items-center gap-2 mb-1">
+            <span id="modalCategory" class="font-mono text-xs font-semibold text-crimson"></span>
+            <span id="modalBadge" class="badge11"></span>
+          </div>
+          <h3 id="modalTitle" class="text-xl font-semibold text-theme-primary"></h3>
+        </div>
+        <button id="closeModalBtn" type="button" class="touch-target p-2 rounded-lg border border-theme text-theme-primary hover:border-crimson" aria-label="Tutup detail proyek">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <div id="modalCover" class="modal-cover" hidden></div>
+
+      <div class="flex gap-1 border-b border-theme mb-4" role="tablist" aria-label="Bagian detail proyek">
+        <button type="button" class="tab" role="tab" id="tab-ringkasan" aria-controls="panel-ringkasan" aria-selected="true">Ringkasan</button>
+        <button type="button" class="tab" role="tab" id="tab-cara" aria-controls="panel-cara" aria-selected="false" tabindex="-1">Cara kerja</button>
+        <button type="button" class="tab" role="tab" id="tab-kode" aria-controls="panel-kode" aria-selected="false" tabindex="-1">Kode</button>
+      </div>
+
+      <div class="text-xs sm:text-sm leading-relaxed">
+        <div id="panel-ringkasan" class="tabpanel space-y-3" role="tabpanel" aria-labelledby="tab-ringkasan">
+          <div class="p-4 rounded-lg bg-crimson-soft border border-[#8E1B2C]/20">
+            <p class="font-mono text-[11px] font-semibold text-crimson mb-1">Masalah yang diangkat</p>
+            <p id="modalProblem" class="text-theme-primary"></p>
+          </div>
+          <div class="p-4 rounded-lg bg-camel-soft border border-[#C19A6B]/30">
+            <p class="font-mono text-[11px] font-semibold text-theme-primary mb-1">Solusi yang dirancang</p>
+            <p id="modalSolution" class="text-theme-primary"></p>
+          </div>
+          <div>
+            <p class="font-mono text-[11px] font-semibold text-theme-muted mb-2">Fitur utama</p>
+            <ul id="modalFeatures" class="editorial-list space-y-2 text-theme-primary text-xs"></ul>
+          </div>
+          <div id="modalStack" class="flex flex-wrap gap-2"></div>
+        </div>
+
+        <div id="panel-cara" class="tabpanel" role="tabpanel" aria-labelledby="tab-cara" hidden>
+          <p class="font-mono text-[11px] font-semibold text-theme-muted mb-2">Keputusan teknis</p>
+          <ol id="modalHighlights" class="space-y-2 text-theme-primary list-decimal pl-5"></ol>
+        </div>
+
+        <div id="panel-kode" class="tabpanel" role="tabpanel" aria-labelledby="tab-kode" hidden>
+          <div class="flex items-center justify-between mb-2">
+            <p class="font-mono text-[11px] font-semibold text-theme-muted">Cuplikan yang dipakai di pratinjau</p>
+            <button type="button" id="copyCodeBtn" class="dbtn">Salin kode</button>
+          </div>
+          <pre class="term" tabindex="0"><code id="modalCode"></code></pre>
+        </div>
+
+        <p class="mt-4 text-xs text-theme-muted"><span class="font-semibold text-theme-primary">Batasan:</span> <span id="modalLimits"></span></p>
+      </div>
+
+      <div class="pt-4 mt-4 border-t border-theme flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-2">
+          <button type="button" id="prevProjectBtn" class="dbtn inline-flex items-center gap-2">
+            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M15 5l-7 7 7 7"/></svg>
+            <span>Sebelumnya</span>
+          </button>
+          <button type="button" id="nextProjectBtn" class="dbtn inline-flex items-center gap-2">
+            <span>Berikutnya</span>
+            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+          </button>
+        </div>
+        <div class="flex items-center gap-2">
+          <a id="modalDemoLink" href="#" target="_blank" rel="noopener noreferrer" hidden class="dbtn primary inline-flex items-center">Demo penuh</a>
+          <a id="modalCodeLink" href="#" target="_blank" rel="noopener noreferrer" class="dbtn inline-flex items-center">GitHub</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Notifikasi Toast -->
+  <div id="toast" class="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Tombol Ke Atas (muncul setelah scroll 600px) -->
+  <button
+    id="toTopBtn"
+    type="button"
+    class="to-top touch-target px-3 rounded-lg border border-theme surface-card text-theme-primary hover:border-[#C19A6B]"
+    aria-label="Kembali ke atas"
+    title="Kembali ke atas"
+  >
+    <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7"/></svg>
+  </button>
+
+  <!-- Tombol WhatsApp Mobile -->
+  <div class="fixed bottom-5 right-5 z-30 sm:hidden">
+    <a
+      id="mobileWaFab"
+      href="#"
+      target="_blank"
+      rel="noopener noreferrer"
+      class="flex items-center gap-2 min-h-[44px] px-4 py-2 rounded-full bg-[#8E1B2C] border border-[#C19A6B] text-[#F7F2E9] font-semibold text-xs shadow-lg"
+      aria-label="Kirim pesan WhatsApp"
+    >
+      <svg class="w-4 h-4 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M20.52 3.48A11.86 11.86 0 0 0 12.07 0C5.5 0 .16 5.34.16 11.91c0 2.1.55 4.15 1.59 5.95L0 24l6.31-1.65a11.88 11.88 0 0 0 5.76 1.47h.01c6.57 0 11.91-5.34 11.91-11.91 0-3.18-1.24-6.17-3.47-8.43ZM12.08 21.8h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.89 6.99c0 5.46-4.44 9.89-9.89 9.89Zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.07.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.19 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35Z"/>
+      </svg>
+      <span>WhatsApp</span>
+    </a>
+  </div>
+
+  <!-- ========================================================================
+       JAVASCRIPT TUNGGAL (IIFE)
+       ======================================================================== -->
+  <script>
+    (function () {
+      // 1. KONFIGURASI TUNGGAL (TIDAK DIUBAH)
+      const SITE_CONFIG = {
+        name: 'Azriel Aria Wirata Nugraha',
+        whatsapp: '6285163114969',
+        whatsappFormatted: '+62 851-6311-4969',
+        email: 'azrielaria@gmail.com',
+        github: 'https://github.com/AzrielAria',
+      };
+
+      const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      function getWhatsAppUrl(msg) {
+        const text = msg || 'Halo Azriel Aria, saya ingin berdiskusi mengenai proyek web / automasi.';
+        return `https://wa.me/${SITE_CONFIG.whatsapp}?text=${encodeURIComponent(text)}`;
+      }
+
+      const footerWaBtn = document.getElementById('footerWhatsAppBtn');
+      const mobileWaFab = document.getElementById('mobileWaFab');
+      const footerWaLabel = document.getElementById('footerWaLabel');
+      const directEmailLink = document.getElementById('directEmailLink');
+
+      if (footerWaBtn) footerWaBtn.href = getWhatsAppUrl();
+      if (mobileWaFab) mobileWaFab.href = getWhatsAppUrl();
+      if (footerWaLabel) footerWaLabel.textContent = `Chat WhatsApp (${SITE_CONFIG.whatsappFormatted})`;
+      if (directEmailLink) {
+        directEmailLink.href = `mailto:${SITE_CONFIG.email}`;
+        directEmailLink.textContent = SITE_CONFIG.email;
+      }
+
+      const yearEl = document.getElementById('currentYear');
+      if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+      // 1b. NOTIFIKASI TOAST & SALIN EMAIL
+      const toastEl = document.getElementById('toast');
+      let toastTimer = null;
+      function showToast(msg) {
+        if (!toastEl) return;
+        toastEl.textContent = msg;
+        toastEl.classList.add('is-visible');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastEl.classList.remove('is-visible'), 2500);
+      }
+
+      const copyEmailBtn = document.getElementById('copyEmailBtn');
+      if (copyEmailBtn) {
+        copyEmailBtn.addEventListener('click', async () => {
+          try {
+            await navigator.clipboard.writeText(SITE_CONFIG.email);
+            showToast('Email disalin: ' + SITE_CONFIG.email);
+          } catch (e) {
+            showToast('Gagal menyalin otomatis. Salin manual: ' + SITE_CONFIG.email);
+          }
+        });
+      }
+
+      // 2. SISTEM TEMA TERANG / GELAP
+      const htmlEl = document.documentElement;
+      const themeToggleBtn = document.getElementById('themeToggle');
+      const iconMoon = document.getElementById('iconMoon');
+      const iconSun = document.getElementById('iconSun');
+
+      function applyTheme(theme) {
+        if (theme === 'dark') {
+          htmlEl.setAttribute('data-theme', 'dark');
+          iconMoon.classList.add('hidden');
+          iconSun.classList.remove('hidden');
+        } else {
+          htmlEl.removeAttribute('data-theme');
+          iconSun.classList.add('hidden');
+          iconMoon.classList.remove('hidden');
+        }
+        try { localStorage.setItem('azriel_theme', theme); } catch (e) {}
+      }
+
+      let savedTheme = 'light';
+      try {
+        const stored = localStorage.getItem('azriel_theme');
+        if (stored === 'dark' || stored === 'light') savedTheme = stored;
+      } catch (e) {}
+      applyTheme(savedTheme);
+
+      if (themeToggleBtn) {
+        themeToggleBtn.addEventListener('click', () => {
+          const isDark = htmlEl.getAttribute('data-theme') === 'dark';
+          htmlEl.classList.add('theme-switching');
+          applyTheme(isDark ? 'light' : 'dark');
+          requestAnimationFrame(() => requestAnimationFrame(() => htmlEl.classList.remove('theme-switching')));
+        });
+      }
+
+      // 3. DRAWER MENU MOBILE
+      const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+      const mobileMenu = document.getElementById('mobileMenu');
+      const iconMenuOpen = document.getElementById('iconMenuOpen');
+      const iconMenuClose = document.getElementById('iconMenuClose');
+
+      function toggleMobileMenu(forceClose = false) {
+        if (!mobileMenu || !mobileMenuBtn) return;
+        const isOpen = !mobileMenu.classList.contains('hidden');
+        if (forceClose || isOpen) {
+          mobileMenu.classList.add('hidden');
+          iconMenuOpen.classList.remove('hidden');
+          iconMenuClose.classList.add('hidden');
+          mobileMenuBtn.setAttribute('aria-expanded', 'false');
+        } else {
+          mobileMenu.classList.remove('hidden');
+          iconMenuOpen.classList.add('hidden');
+          iconMenuClose.classList.remove('hidden');
+          mobileMenuBtn.setAttribute('aria-expanded', 'true');
+        }
+      }
+
+      if (mobileMenuBtn) mobileMenuBtn.addEventListener('click', () => toggleMobileMenu());
+      document.querySelectorAll('.mobile-link').forEach((link) => {
+        link.addEventListener('click', () => toggleMobileMenu(true));
+      });
+
+      // 3a. TOGGLE BIO (SINGKAT / PANJANG)
+      const bioTabs = document.querySelectorAll('.bio-tab');
+      const bioShort = document.getElementById('bioShort');
+      const bioLong = document.getElementById('bioLong');
+      if (bioTabs.length && bioShort && bioLong) {
+        bioTabs.forEach((tab) => {
+          tab.addEventListener('click', () => {
+            const mode = tab.getAttribute('data-bio');
+            bioTabs.forEach((t) => t.setAttribute('aria-pressed', String(t === tab)));
+            bioShort.hidden = mode !== 'short';
+            bioLong.hidden = mode !== 'long';
+          });
+        });
+      }
+
+      // 3b. CUPLIKAN STRIP PHOTOBOOTH DI HERO
+      const heroCanvas = document.getElementById('heroStripCanvas');
+      if (heroCanvas) {
+        let heroCol = '#8E1B2C';
+        const drawHeroStrip = () => {
+          const x = heroCanvas.getContext('2d');
+          x.fillStyle = heroCol;
+          x.fillRect(0, 0, 96, 276);
+          for (let i = 0; i < 3; i++) {
+            const y = 10 + i * 88;
+            x.fillStyle = ['#C19A6B', '#8E1B2C', '#5A4D46'][i];
+            x.fillRect(10, y, 76, 76);
+            x.fillStyle = '#F7F2E9';
+            x.beginPath(); x.arc(48, y + 30, 12, 0, Math.PI * 2); x.fill();
+            x.beginPath(); x.ellipse(48, y + 76, 24, 20, 0, Math.PI, Math.PI * 2); x.fill();
+          }
+        };
+        drawHeroStrip();
+        const heroSwatches = document.querySelectorAll('.hero-sw');
+        heroSwatches.forEach((b) => b.addEventListener('click', () => {
+          heroCol = b.dataset.c;
+          heroSwatches.forEach((o) => {
+            o.setAttribute('aria-pressed', o === b);
+            o.style.outline = o === b ? '2px solid var(--accent-camel)' : '';
+            o.style.outlineOffset = o === b ? '2px' : '';
+          });
+          drawHeroStrip();
+        }));
+        if (heroSwatches[0]) {
+          heroSwatches[0].style.outline = '2px solid var(--accent-camel)';
+          heroSwatches[0].style.outlineOffset = '2px';
+        }
+      }
+
+      // 4. DATA PROYEK: satu sumber untuk kartu, modal, dan pratinjau
+      const projects = [
+        {
+          id: 'photobooth-web',
+          title: 'Web Photobooth & Strip Generator',
+          subtitle: 'Strip foto di browser: kamera langsung, hitung mundur, dan unduh PNG tanpa unggahan.',
+          status: 'Konsep',
+          kind: 'simulasi',
+          categoryLabel: 'Web &middot; Canvas API',
+          categories: ['web', 'uiux'],
+          featured: true,
+          problem: 'Penyelenggara acara pop-up membutuhkan photobooth instan yang bisa langsung diakses lewat browser tanpa instalasi aplikasi tambahan dari app store.',
+          solution: 'Aplikasi photobooth web mandiri dengan akses kamera, hitungan mundur otomatis, pilihan warna dan bentuk bingkai, serta ekspor strip PNG langsung di sisi klien.',
+          highlights: [
+            'Kamera diminta hanya setelah tombol ditekan, dan semua track dihentikan setelah foto ketiga sehingga lampu kamera mati.',
+            'Frame diambil dengan crop persegi dari tengah video dan dicerminkan, jadi hasil strip sama dengan pratinjau dan tidak terdistorsi.',
+            'Tidak ada unggahan: foto dibuat di canvas dan diunduh dari browser. Jika izin ditolak, alur turun ke simulasi.'
+          ],
+          features: [
+            'Akses kamera real-time (getUserMedia) dengan cadangan simulasi.',
+            'Hitungan mundur 3 detik dengan penanda visual per foto.',
+            'Tiga bentuk bingkai (kotak, membulat, lingkaran) dan tiga warna.',
+            'Unduhan strip PNG sekali klik tanpa watermark.'
+          ],
+          snippet: `function snap(video) {
+  const s = Math.min(video.videoWidth, video.videoHeight);
+  const c = document.createElement('canvas');
+  c.width = c.height = 96;
+  const x = c.getContext('2d');
+  x.translate(96, 0); x.scale(-1, 1); // cermin, sama dengan pratinjau
+  const sx = (video.videoWidth - s) / 2;
+  const sy = (video.videoHeight - s) / 2;
+  x.drawImage(video, sx, sy, s, s, 0, 0, 96, 96);
+  return c;
+}
+stream.getTracks().forEach((t) => t.stop()); // lampu kamera mati`,
+          limits: 'Pratinjau ini hanya menyusun 3 foto per strip; belum ada filter warna foto, pilihan resolusi, atau cetak.',
+          demoFile: 'demos/photobooth/index.html',
+          codeUrl: 'https://github.com/AzrielAria',
+          stack: ['JavaScript', 'WebRTC', 'Canvas API', 'HTML5']
+        },
+        {
+          id: 'landing-umkm',
+          title: 'Landing Page Kopi Seduh Nusantara',
+          subtitle: 'Halaman penawaran dengan pesan WhatsApp yang disusun dari pilihan pengunjung.',
+          status: 'Konsep',
+          kind: 'simulasi',
+          categoryLabel: 'Web &middot; UI/UX',
+          categories: ['web', 'uiux'],
+          featured: false,
+          problem: 'Banyak pelaku usaha kopi lokal mengandalkan akun media sosial yang terpencar tanpa tautan pemesanan terpusat yang informatif.',
+          solution: 'Antarmuka penawaran mobile-first dengan hierarki tipografi tegas, pilihan varian biji mingguan, dan pesan pemesanan yang sudah terisi lengkap.',
+          highlights: [
+            'Pesan dirakit dari pilihan pengunjung, sehingga pemilik usaha menerima pesanan yang sudah lengkap: varian, jumlah, dan total.',
+            'Total dihitung di browser dari satu tabel harga, jadi mengganti harga cukup dilakukan di satu tempat.',
+            'Versi nyata memakai tautan wa.me dengan teks yang di-encode; pratinjau hanya menampilkan dan menyalin teksnya.'
+          ],
+          features: [
+            'Pilihan varian dan jumlah dengan total yang langsung berubah.',
+            'Teks pesan siap salin atau kirim.',
+            'Hierarki editorial yang nyaman dibaca di layar ponsel.'
+          ],
+          snippet: `const PRICES = { Gayo: 85000, Toraja: 90000, Bajawa: 80000 };
+
+function buildMessage(name, qty) {
+  const total = (PRICES[name] * qty).toLocaleString('id-ID');
+  return \`Halo, saya mau pesan \${qty} x kopi \${name} 250 g. Total Rp \${total}.\`;
+}
+
+// Versi nyata:
+// https://wa.me/<nomor>?text=<encodeURIComponent(pesan)>`,
+          limits: 'Konsep dengan data contoh; belum ada halaman live, pembayaran, atau pesanan nyata.',
+          demoFile: 'demos/landing-umkm/index.html',
+          codeUrl: 'https://github.com/AzrielAria',
+          stack: ['HTML5', 'Tailwind CSS', 'Figma', 'Mobile first']
+        },
+        {
+          id: 'katalog-inventaris',
+          title: 'Katalog & Inventaris Ringan UMKM',
+          subtitle: 'Pantau stok bahan baku dengan status yang langsung berubah saat angka diubah.',
+          status: 'Konsep',
+          kind: 'simulasi',
+          categoryLabel: 'Web &middot; UI/UX',
+          categories: ['web', 'uiux'],
+          featured: false,
+          problem: 'Staf operasional usaha mikro sering kesulitan melacak stok yang menipis karena software pergudangan bawaan terlalu rumit dioperasikan.',
+          solution: 'Tabel pemantauan barang berbasis browser yang ringan, dengan status stok yang diturunkan dari satu aturan dan ringkasan barang yang perlu restok.',
+          highlights: [
+            'Status diturunkan dari satu fungsi dan satu ambang (0 = Habis, 10 atau kurang = Terbatas), sehingga aturan mudah diubah.',
+            'Stok tidak bisa negatif, dan ringkasan restok dihitung ulang setiap kali angka berubah.',
+            'Status ditandai dengan titik warna dan kata, bukan warna saja, supaya tetap terbaca di dua tema.'
+          ],
+          features: [
+            'Tombol tambah dan kurang per barang.',
+            'Status Tersedia, Terbatas, dan Habis berubah langsung.',
+            'Ringkasan jumlah barang yang perlu restok.'
+          ],
+          snippet: `const statusOf = (n) => (n === 0 ? 'Habis' : n <= 10 ? 'Terbatas' : 'Tersedia');
+
+function adjust(item, delta) {
+  item.stock = Math.max(0, item.stock + delta);
+  item.status = statusOf(item.stock);
+}
+
+const restock = items.filter((i) => i.status !== 'Tersedia').length;`,
+          limits: 'Data contoh dan tidak disimpan; pencarian dan ekspor CSV belum ada di pratinjau ini.',
+          demoFile: 'demos/katalog-inventaris/index.html',
+          codeUrl: 'https://github.com/AzrielAria',
+          stack: ['HTML5', 'JavaScript', 'Tailwind CSS', 'Data modeling']
+        },
+        {
+          id: 'python-automation',
+          title: 'Pipeline Scraping & Otomasi Data',
+          subtitle: 'Alur Python yang merapikan data mentah menjadi baris bersih siap ekspor CSV.',
+          status: 'Konsep',
+          kind: 'simulasi',
+          categoryLabel: 'Python &middot; Data Automation',
+          categories: ['python'],
+          featured: false,
+          problem: 'Penyusunan rekap harga pasar kompetitor memakan jam kerja mingguan staf dan berisiko tinggi terjadi kesalahan entri manual.',
+          solution: 'Skrip Python dengan Requests dan BeautifulSoup yang memisahkan tahap ambil, bersihkan, dan simpan, lalu membuang duplikat sebelum menulis CSV.',
+          highlights: [
+            'Tiga tahap terpisah (ambil, bersihkan, simpan) agar kegagalan di satu tahap mudah dilacak.',
+            'Harga dibersihkan dengan satu ekspresi reguler: hanya digit yang dipertahankan.',
+            'Duplikat dibuang berdasarkan nama yang sudah dirapikan, bukan teks mentah.'
+          ],
+          features: [
+            'Pembersihan spasi dan format mata uang.',
+            'Deduplikasi berdasarkan nama.',
+            'Ekspor ke CSV dengan kolom yang sudah dinormalisasi.'
+          ],
+          snippet: `import csv, re
+
+def clean(rows):
+    seen, out = set(), []
+    for name, price in rows:
+        name = name.strip().capitalize()
+        if name.lower() in seen:
+            continue
+        seen.add(name.lower())
+        out.append((name, int(re.sub(r"\\D", "", price))))
+    return out
+
+with open("harga.csv", "w", newline="") as f:
+    csv.writer(f).writerows(clean(raw))`,
+          limits: 'Pratinjau hanya mensimulasikan alur dengan data contoh; tidak mengambil data dari situs sungguhan.',
+          demoFile: 'demos/python-automation/index.html',
+          codeUrl: 'https://github.com/AzrielAria',
+          stack: ['Python 3', 'BeautifulSoup', 'Requests', 'CSV']
+        }
+      ];
+
+      // 4a. Cek berkas demo penuh (HEAD)
+      projects.forEach((p) => {
+        p.demoOk = false;
+        if (!p.demoFile) return;
+        (async () => {
+          try {
+            const r = await fetch(p.demoFile, { method: 'HEAD' });
+            if (r.ok) { p.demoOk = true; p.status = 'Prototype'; p.kind = 'prototype-nyata'; refreshBadges(); }
+          } catch (e) { /* berkas tidak ada: tautan tetap tersembunyi */ }
+        })();
+      });
+      function refreshBadges() {
+        document.querySelectorAll('[data-badge]').forEach((b) => {
+          const p = projects.find((x) => x.id === b.getAttribute('data-badge'));
+          if (p) { b.textContent = p.status; b.setAttribute('data-kind', p.kind === 'simulasi' ? 'konsep' : 'prototype'); }
+        });
+      }
+
+      // 4b. Sampul SVG wireframe (16:10)
+      const S = 'stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"';
+      const COVERS = {
+        'landing-umkm': {
+          label: 'Wireframe halaman produk kopi di layar ponsel: judul, tiga kartu varian biji, dan tombol pesan, dengan gelembung pesan di sampingnya.',
+          svg: `<rect class="draw" pathLength="1" x="112" y="10" width="96" height="180" rx="12" fill="var(--bg-card)" ${S}/>
+            <path d="M148 18h24M124 32h28M186 32h10" fill="none" ${S}/>
+            <rect x="124" y="42" width="72" height="34" rx="4" fill="var(--accent-camel-soft)" ${S}/>
+            <path d="M130 54h40M130 64h26" fill="none" ${S}/>
+            <rect x="124" y="84" width="22" height="34" rx="4" fill="var(--accent-crimson-soft)" stroke="var(--accent-crimson)" stroke-width="2"/>
+            <rect x="149" y="84" width="22" height="34" rx="4" fill="var(--bg-card)" ${S}/>
+            <rect x="174" y="84" width="22" height="34" rx="4" fill="var(--bg-card)" ${S}/>
+            <path d="M128 96h14M128 104h8M153 96h14M153 104h8M178 96h14M178 104h8" fill="none" ${S}/>
+            <path d="M124 130h30M178 130h18" fill="none" ${S}/>
+            <rect x="124" y="142" width="72" height="22" rx="6" fill="var(--accent-crimson)"/>
+            <path d="M148 153h24" stroke="#F7F2E9" stroke-width="1.5" stroke-linecap="round"/>
+            <path d="M124 176h40" fill="none" ${S}/>
+            <rect x="228" y="62" width="68" height="44" rx="8" fill="var(--bg-card)" ${S}/>
+            <path d="M238 76h44M238 86h30M238 96h38" fill="none" ${S}/>
+            <path d="M200 153c16 0 22-26 28-40" fill="none" ${S}/>
+            <rect x="32" y="100" width="48" height="62" rx="6" fill="var(--accent-camel)" ${S}/>
+            <path d="M32 114h48" fill="none" ${S}/>
+            <circle cx="56" cy="138" r="9" fill="var(--bg-card)" ${S}/>`
+        },
+        'katalog-inventaris': {
+          label: 'Wireframe tabel inventaris dengan lima baris barang dan titik status berwarna, satu baris ditandai habis.',
+          svg: `<rect class="draw" pathLength="1" x="24" y="20" width="272" height="160" rx="10" fill="var(--bg-card)" ${S}/>
+            <rect x="25" y="94" width="270" height="24" fill="var(--accent-crimson-soft)"/>
+            <path d="M24 46H296M24 70H296M24 94H296M24 118H296M24 142H296" fill="none" ${S}/>
+            <path d="M40 33h28M150 33h22M244 33h28" fill="none" ${S}/>
+            <path d="M40 58h58M40 82h46M40 106h52M40 130h64M40 154h40" fill="none" ${S}/>
+            <path d="M156 58h12M156 82h8M156 106h8M156 130h18M156 154h8" fill="none" ${S}/>
+            <circle cx="248" cy="58" r="5" fill="#4F7A5A"/><circle cx="248" cy="82" r="5" fill="#B07A1E"/>
+            <circle cx="248" cy="106" r="5" fill="var(--accent-crimson)"/><circle cx="248" cy="130" r="5" fill="#4F7A5A"/>
+            <circle cx="248" cy="154" r="5" fill="#B07A1E"/>
+            <path d="M260 58h24M260 82h20M260 106h16M260 130h24M260 154h20" fill="none" ${S}/>`
+        },
+        'python-automation': {
+          label: 'Wireframe dua kolom: data mentah yang tidak rapi dengan satu baris duplikat dicoret, dan di kanan data bersih yang sejajar.',
+          svg: `<rect x="20" y="24" width="118" height="152" rx="8" fill="var(--bg-card)" ${S}/>
+            <path d="M30 40h30" fill="none" ${S}/>
+            <path d="M34 62h54M100 62h22M28 84h70M30 106h40M104 106h20M36 128h58M30 150h66" fill="none" ${S}/>
+            <path d="M26 150h106" fill="none" stroke="var(--accent-crimson)" stroke-width="2" stroke-linecap="round"/>
+            <path d="M146 100h28M168 94l6 6-6 6" fill="none" ${S}/>
+            <rect class="draw" pathLength="1" x="182" y="24" width="118" height="152" rx="8" fill="var(--bg-card)" ${S}/>
+            <path d="M194 40h30" fill="none" ${S}/>
+            <path d="M194 62h46M252 62h36M194 86h46M252 86h36M194 110h46M252 110h36M194 134h46M252 134h36" fill="none" ${S}/>
+            <path d="M194 52h94M194 74h94M194 98h94M194 122h94M194 146h94" fill="none" stroke="var(--border-color)" stroke-width="1"/>
+            <circle cx="278" cy="40" r="5" fill="#4F7A5A"/>`
+        }
+      };
+      const coverSvg = (id) => COVERS[id]
+        ? `<svg class="cover" viewBox="0 0 320 200" role="img" aria-label="${COVERS[id].label}">${COVERS[id].svg}</svg>`
+        : '';
+
+      // 4c. Registry pratinjau: DEMOS[id] = (el) => ({ destroy() {}, pause() {} })
+      const DEMOS = {};
+      const rp = (n) => 'Rp ' + n.toLocaleString('id-ID');
+      const mkBtn = (label, cls, attrs) => `<button type="button" class="dbtn ${cls || ''}" ${attrs || ''}>${label}</button>`;
+
+      // Landing kopi
+      DEMOS['landing-umkm'] = (el) => {
+        const V = [['Gayo', 85000], ['Toraja', 90000], ['Bajawa', 80000]];
+        let sel = 0, qty = 1, t;
+        el.innerHTML = `<p class="dlabel">Seduh mingguan, 250 g</p>
+          <div class="grid grid-cols-3 gap-2 mt-2" role="group" aria-label="Varian biji kopi">${V.map((v, i) => mkBtn(`<span class="block font-semibold">${v[0]}</span><span class="block text-theme-muted tabular-nums">${v[1].toLocaleString('id-ID')}</span>`, 'chip', `data-i="${i}" aria-pressed="${i === 0}"`)).join('')}</div>
+          <div class="flex items-center justify-between mt-3">
+            <div class="flex items-center gap-2" role="group" aria-label="Jumlah">${mkBtn('&minus;', 'sq', 'data-d="-1" aria-label="Kurangi jumlah"')}<output class="tabular-nums w-6 text-center text-sm" data-q></output>${mkBtn('+', 'sq', 'data-d="1" aria-label="Tambah jumlah"')}</div>
+            <p class="font-semibold text-sm tabular-nums" data-t></p>
+          </div>
+          <p class="dlabel mt-3">Pesan yang akan terkirim</p>
+          <p class="msgbox" aria-live="polite" data-m></p>
+          <div class="flex gap-2 mt-3">${mkBtn('Salin pesan', 'primary flex-1', 'data-copy')}${mkBtn('Atur ulang', '', 'data-reset')}</div>
+          <p class="dnote">Data contoh. Tidak ada pesan yang dikirim.</p>`;
+        const chips = el.querySelectorAll('.chip'), q = el.querySelector('[data-q]'), tot = el.querySelector('[data-t]');
+        const m = el.querySelector('[data-m]'), copy = el.querySelector('[data-copy]');
+        let msg = '';
+        const paint = () => {
+          msg = `Halo, saya mau pesan ${qty} x kopi ${V[sel][0]} 250 g. Total ${rp(V[sel][1] * qty)}.`;
+          q.textContent = qty; tot.textContent = rp(V[sel][1] * qty); m.textContent = msg;
+          chips.forEach((c, i) => c.setAttribute('aria-pressed', i === sel));
+          m.classList.remove('flash'); void m.offsetWidth; m.classList.add('flash');
+        };
+        chips.forEach((c) => c.addEventListener('click', () => { sel = +c.dataset.i; paint(); }));
+        el.querySelectorAll('[data-d]').forEach((b) => b.addEventListener('click', () => { qty = Math.min(9, Math.max(1, qty + +b.dataset.d)); paint(); }));
+        el.querySelector('[data-reset]').addEventListener('click', () => { sel = 0; qty = 1; paint(); });
+        copy.addEventListener('click', async () => {
+          let ok = true;
+          try { await navigator.clipboard.writeText(msg); } catch (e) { ok = false; }
+          copy.textContent = ok ? 'Tersalin' : 'Salin manual';
+          if (ok) showToast('Pesan WhatsApp disalin.');
+          clearTimeout(t); t = setTimeout(() => { copy.textContent = 'Salin pesan'; }, 1500);
+        });
+        paint();
+        return { destroy() { clearTimeout(t); } };
+      };
+
+      // Inventaris
+      DEMOS['katalog-inventaris'] = (el) => {
+        const BASE = [['Biji Gayo 1kg', 24], ['Gula aren cair', 8], ['Susu UHT 1L', 0], ['Gelas kertas', 120], ['Sirup vanila', 6]];
+        const sOf = (n) => (n === 0 ? 'Habis' : n <= 10 ? 'Terbatas' : 'Tersedia');
+        let stock = BASE.map((r) => r[1]);
+        el.innerHTML = `<p class="text-sm font-semibold" aria-live="polite" data-sum></p>
+          <ul class="mt-2">${BASE.map((r, i) => `<li class="inv-row" data-r="${i}">
+            <div class="min-w-0 flex-1"><p class="truncate text-xs text-theme-primary">${r[0]}</p><p class="text-[11px] text-theme-muted"><span class="dot"></span><span data-s></span></p></div>
+            ${mkBtn('&minus;', 'sq', `data-i="${i}" data-d="-1" aria-label="Kurangi stok ${r[0]}"`)}<output class="tabular-nums w-7 text-center text-xs" data-n></output>${mkBtn('+', 'sq', `data-i="${i}" data-d="1" aria-label="Tambah stok ${r[0]}"`)}</li>`).join('')}</ul>
+          <div class="flex items-center justify-between gap-2 mt-2">${mkBtn('Atur ulang', '', 'data-reset')}<p class="dnote !mt-0">Data contoh, tidak disimpan.</p></div>`;
+        const rows = [...el.querySelectorAll('.inv-row')], sum = el.querySelector('[data-sum]');
+        const paint = (changed) => {
+          rows.forEach((row, i) => {
+            const st = sOf(stock[i]), dot = row.querySelector('.dot'), label = row.querySelector('[data-s]');
+            const was = label.textContent;
+            row.querySelector('[data-n]').textContent = stock[i];
+            label.textContent = st; dot.className = `dot dot-${st}`;
+            if (i === changed && was && was !== st) { row.classList.remove('flash'); void row.offsetWidth; row.classList.add('flash'); }
+          });
+          const n = stock.filter((s) => s <= 10).length;
+          sum.textContent = n === 0 ? 'Semua stok aman' : `${n} barang perlu restok`;
+        };
+        el.querySelectorAll('[data-d]').forEach((b) => b.addEventListener('click', () => {
+          const i = +b.dataset.i; stock[i] = Math.max(0, stock[i] + +b.dataset.d); paint(i);
+        }));
+        el.querySelector('[data-reset]').addEventListener('click', () => { stock = BASE.map((r) => r[1]); paint(); });
+        paint();
+        return { destroy() {} };
+      };
+
+      // Python
+      DEMOS['python-automation'] = (el) => {
+        const RAW = [['  Gayo ', 'Rp 85.000 '], ['Toraja', ' Rp 90.000'], ['gayo  ', 'Rp 85.000'], ['Bajawa ', 'Rp 80.000 '], ['Paket 5kg', 'Rp 1.250.000 ']];
+        let timers = [], busy = false;
+        el.innerHTML = `<p class="dlabel">Data mentah</p>
+          <ol class="py-raw mt-1" data-raw>${RAW.map((r) => `<li>"${r[0]}", "${r[1]}"</li>`).join('')}</ol>
+          <p class="dlabel mt-2">Setelah dibersihkan</p>
+          <div class="py-clean mt-1" data-clean></div>
+          <div class="py-log mt-2" aria-live="polite" data-log></div>
+          <div class="flex gap-2 mt-2">${mkBtn('Jalankan', 'primary flex-1', 'data-run')}${mkBtn('Atur ulang', '', 'data-reset')}</div>
+          <p class="dnote">Simulasi alur dengan data contoh, bukan scraping langsung.</p>`;
+        const raw = [...el.querySelectorAll('[data-raw] li')], clean = el.querySelector('[data-clean]');
+        const log = el.querySelector('[data-log]'), run = el.querySelector('[data-run]');
+        const addLog = (t) => {
+          const d = document.createElement('div'); d.className = 'fadein'; d.textContent = t; log.appendChild(d);
+          while (log.children.length > 3) log.removeChild(log.firstChild);
+        };
+        const stop = () => { timers.forEach(clearTimeout); timers = []; busy = false; };
+        const reset = () => {
+          stop(); clean.innerHTML = ''; log.innerHTML = '';
+          raw.forEach((li) => { li.className = ''; li.removeAttribute('aria-current'); });
+          run.disabled = false; run.textContent = 'Jalankan';
+        };
+        const start = () => {
+          reset(); busy = true; run.disabled = true;
+          const seen = new Set(); let kept = 0;
+          RAW.forEach((r, i) => timers.push(setTimeout(() => {
+            raw.forEach((li) => li.removeAttribute('aria-current')); raw[i].setAttribute('aria-current', 'true');
+            const name = r[0].trim().charAt(0).toUpperCase() + r[0].trim().slice(1).toLowerCase();
+            if (seen.has(name.toLowerCase())) { raw[i].classList.add('dup'); addLog(`[${i + 1}/5] "${name}" duplikat, dibuang`); }
+            else {
+              seen.add(name.toLowerCase()); kept++;
+              const price = parseInt(r[1].replace(/\D/g, ''), 10);
+              const d = document.createElement('div'); d.className = 'fadein'; d.textContent = `${name}, ${price}`; clean.appendChild(d);
+              addLog(`[${i + 1}/5] ${r[1].trim()} -> ${price}`);
+            }
+            if (i === RAW.length - 1) { addLog(`Selesai: ${kept} baris tersimpan ke harga.csv`); raw[i].removeAttribute('aria-current'); busy = false; run.disabled = false; run.textContent = 'Jalankan ulang'; }
+          }, (prefersReduced ? 0 : 420) * (i + 1))));
+        };
+        run.addEventListener('click', start);
+        el.querySelector('[data-reset]').addEventListener('click', reset);
+        reset();
+        return { destroy: stop, pause() { if (busy) reset(); } };
+      };
+
+      // Photobooth
+      DEMOS['photobooth-web'] = (el) => {
+        const COLS = ['#8E1B2C', '#F7F2E9', '#1E1714'], NAMES = ['merah marun', 'gading', 'tinta'];
+        const SHAPES = [['Kotak', 2], ['Membulat', 24], ['Lingkaran', 48]];
+        let col = COLS[0], radius = 2, shots = [], stream = null, run = 0, timers = [], busy = false, dead = false;
+        el.innerHTML = `<div class="flex flex-wrap gap-4 items-start">
+          <div class="flex gap-4 items-start">
+            <div class="w-[136px]"><div class="pb-view" data-view>
+              <video class="pb-video" playsinline muted aria-label="Pratinjau kamera"></video>
+              <svg class="pb-sil" viewBox="0 0 136 136" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="68" cy="56" r="22"/><path d="M24 128c0-26 20-40 44-40s44 14 44 40"/></svg>
+              <span class="pb-count" aria-hidden="true" data-count></span></div>
+              <p class="text-xs text-theme-primary mt-2 min-h-[48px]" aria-live="polite" data-s>Pilih bingkai, lalu tekan Mulai.</p></div>
+            <canvas width="120" height="352" class="pb-canvas" role="img" aria-label="Pratinjau strip foto 3 slot"></canvas>
+          </div>
+          <div class="flex flex-wrap gap-2 flex-1 min-w-[176px]">
+            <div class="flex gap-2" role="group" aria-label="Warna bingkai">${COLS.map((c, i) => `<button type="button" class="sw" data-c="${c}" aria-label="Bingkai ${NAMES[i]}" aria-pressed="${i === 0}" style="background:${c}"></button>`).join('')}</div>
+            <div class="flex flex-wrap gap-2" role="group" aria-label="Bentuk bingkai">${SHAPES.map((s, i) => mkBtn(s[0], '', `data-r="${s[1]}" aria-pressed="${i === 0}"`)).join('')}</div>
+          </div>
+        </div>
+        <div class="flex flex-wrap gap-2 mt-3">${mkBtn('Pakai kamera saya', '', 'data-cam')}${mkBtn('Mulai', 'primary', 'data-go')}${mkBtn('Unduh PNG', '', 'data-dl disabled')}${mkBtn('Atur ulang', '', 'data-reset')}</div>
+        <p class="dnote">Simulasi bila kamera tidak dipakai. Tidak ada foto yang dikirim ke server.</p>`;
+        const view = el.querySelector('[data-view]'), vid = el.querySelector('video'), cv = el.querySelector('canvas');
+        const st = el.querySelector('[data-s]'), cnt = el.querySelector('[data-count]');
+        const go = el.querySelector('[data-go]'), dl = el.querySelector('[data-dl]'), cam = el.querySelector('[data-cam]');
+        const say = (t) => { st.textContent = t; };
+        const draw = () => {
+          const x = cv.getContext('2d');
+          x.fillStyle = col; x.fillRect(0, 0, 120, 352);
+          for (let i = 0; i < 3; i++) {
+            const y = 12 + i * 112, X = 12, W = 96, r = radius;
+            x.save(); x.beginPath(); x.moveTo(X + r, y);
+            x.arcTo(X + W, y, X + W, y + W, r); x.arcTo(X + W, y + W, X, y + W, r);
+            x.arcTo(X, y + W, X, y, r); x.arcTo(X, y, X + W, y, r); x.closePath(); x.clip();
+            if (shots[i]) x.drawImage(shots[i], X, y); else { x.fillStyle = 'rgba(128,128,128,.3)'; x.fillRect(X, y, W, W); }
+            x.restore();
+          }
+        };
+        function snap(video) {
+          const s = Math.min(video.videoWidth, video.videoHeight);
+          const c = document.createElement('canvas'); c.width = c.height = 96;
+          const x = c.getContext('2d');
+          x.translate(96, 0); x.scale(-1, 1);
+          x.drawImage(video, (video.videoWidth - s) / 2, (video.videoHeight - s) / 2, s, s, 0, 0, 96, 96);
+          return c;
+        }
+        const fake = (i) => {
+          const c = document.createElement('canvas'); c.width = c.height = 96; const x = c.getContext('2d');
+          x.fillStyle = ['#C19A6B', '#8E1B2C', '#5A4D46'][i]; x.fillRect(0, 0, 96, 96);
+          x.fillStyle = '#F7F2E9'; x.beginPath(); x.arc(48, 38, 16, 0, 7); x.fill();
+          x.beginPath(); x.ellipse(48, 96, 30, 26, 0, Math.PI, 2 * Math.PI); x.fill();
+          return c;
+        };
+        const stopCam = () => { if (stream) stream.getTracks().forEach((t) => t.stop()); stream = null; vid.srcObject = null; view.removeAttribute('data-live'); };
+        const wait = (ms) => new Promise((res) => timers.push(setTimeout(res, prefersReduced ? Math.min(ms, 120) : ms)));
+        const cancel = () => { run++; timers.forEach(clearTimeout); timers = []; cnt.textContent = ''; busy = false; go.disabled = false; cam.disabled = false; };
+        const fail = (t) => { stopCam(); say(t); };
+        cam.addEventListener('click', async () => {
+          if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) return fail('Kamera tidak tersedia di browser ini. Memakai simulasi.');
+          say('Meminta izin kamera...');
+          try {
+            const s = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user' }, audio: false });
+            if (dead) { s.getTracks().forEach((t) => t.stop()); return; }
+            stopCam(); stream = s; vid.srcObject = s; await vid.play(); view.setAttribute('data-live', '1');
+            say('Kamera aktif. Tekan Mulai.');
+          } catch (e) {
+            fail(e && (e.name === 'NotAllowedError' || e.name === 'SecurityError') ? 'Izin kamera ditolak. Memakai simulasi.' : 'Kamera tidak ditemukan. Memakai simulasi.');
+          }
+        });
+        go.addEventListener('click', async () => {
+          const id = ++run; busy = true; go.disabled = true; cam.disabled = true; dl.disabled = true; shots = []; draw();
+          for (let i = 0; i < 3; i++) {
+            for (let n = 3; n > 0; n--) { cnt.textContent = n; say(`Foto ${i + 1} dari 3 dalam ${n}`); await wait(700); if (id !== run) return; }
+            cnt.textContent = ''; shots.push(stream && vid.videoWidth ? snap(vid) : fake(i)); draw();
+          }
+          stopCam(); busy = false; go.disabled = false; cam.disabled = false; dl.disabled = false; go.textContent = 'Ulangi';
+          say('Strip selesai. Kamera sudah dimatikan.');
+        });
+        el.querySelectorAll('.sw').forEach((b) => b.addEventListener('click', () => {
+          col = b.dataset.c; el.querySelectorAll('.sw').forEach((o) => o.setAttribute('aria-pressed', o === b)); draw();
+        }));
+        el.querySelectorAll('[data-r]').forEach((b) => b.addEventListener('click', () => {
+          radius = +b.dataset.r; el.querySelectorAll('[data-r]').forEach((o) => o.setAttribute('aria-pressed', o === b)); draw();
+        }));
+        dl.addEventListener('click', () => { const a = document.createElement('a'); a.href = cv.toDataURL('image/png'); a.download = 'photostrip.png'; a.click(); });
+        el.querySelector('[data-reset]').addEventListener('click', () => {
+          cancel(); stopCam(); shots = []; dl.disabled = true; go.textContent = 'Mulai'; say('Pilih bingkai, lalu tekan Mulai.'); draw();
+        });
+        draw();
+        const halt = () => { cancel(); stopCam(); };
+        window.addEventListener('pagehide', halt);
+        return {
+          pause() { if (stream || busy) { halt(); say('Pratinjau dijeda dan kamera dimatikan.'); } },
+          destroy() { dead = true; halt(); window.removeEventListener('pagehide', halt); }
+        };
+      };
+
+      // 5. GALERI PROYEK
+      const projectsGrid = document.getElementById('projectsGrid');
+      const filterBtns = document.querySelectorAll('.filter-btn');
+      const filterStatus = document.getElementById('filterStatus');
+      let mounted = [];
+      let demoObserver = null;
+
+      function teardown() {
+        if (demoObserver) { demoObserver.disconnect(); demoObserver = null; }
+        mounted.forEach((m) => { try { m.inst.destroy(); } catch (e) {} });
+        mounted = [];
+      }
+
+      function badge(p) {
+        return `<span class="badge11" data-badge="${p.id}" data-kind="${p.kind === 'simulasi' ? 'konsep' : 'prototype'}">${p.status}</span>`;
+      }
+      function slot(p, tall) {
+        return `<div class="demo-slot ${tall ? 'tall' : ''}" data-demo="${p.id}"><div class="demo-cover">${coverSvg(p.id)}</div></div>`;
+      }
+      function cardHtml(p, lead, anim) {
+        const stack = p.stack.slice(0, 3).map((t) => `<span class="tag11">${t}</span>`).join('');
+        const cls = `surface-card ${lead ? 'rounded-2xl md:grid md:grid-cols-2 md:gap-8 md:items-center' : 'rounded-xl flex flex-col'} p-6 border border-theme card-lift`;
+        const attr = anim === 'reveal' ? 'data-reveal' : anim === 'fade' ? 'style="animation: fade var(--dur-1) var(--ease) both"' : '';
+        return `<article id="proyek-${p.id}" class="${cls}" ${attr}>
+          ${slot(p, lead)}
+          <div class="${lead ? 'mt-5 md:mt-0' : 'mt-5'} flex flex-col flex-1 gap-3">
+            <div class="flex items-center justify-between gap-2"><span class="font-mono text-xs text-theme-muted">${p.categoryLabel}</span>${badge(p)}</div>
+            <h3 class="${lead ? 'text-xl' : 'text-lg'} font-semibold text-theme-primary leading-snug">${p.title}</h3>
+            <p class="text-xs sm:text-sm text-theme-muted leading-relaxed">${p.subtitle}</p>
+            <div class="flex flex-wrap gap-2">${stack}</div>
+            <div class="mt-auto pt-2"><button type="button" data-id="${p.id}" class="open-modal-btn dbtn primary" aria-haspopup="dialog">Lihat detail</button></div>
+          </div></article>`;
+      }
+
+      function renderProjects(filter = 'all', anim = 'fade') {
+        if (!projectsGrid) return;
+        teardown();
+        const list = filter === 'all' ? projects : projects.filter((p) => p.categories.includes(filter));
+        const lead = list.find((p) => p.featured) || (list.length === 1 ? list[0] : null);
+        const rest = list.filter((p) => p !== lead);
+        const cols = Math.min(Math.max(rest.length, 1), 3);
+        const colCls = cols === 3 ? 'lg:grid-cols-3' : cols === 2 ? 'md:grid-cols-2' : '';
+        projectsGrid.style.minHeight = projectsGrid.offsetHeight + 'px';
+        projectsGrid.innerHTML =
+          (lead ? cardHtml(lead, true, anim) : '') +
+          (rest.length ? `<div class="grid grid-cols-1 ${colCls} gap-6">${rest.map((p) => cardHtml(p, false, anim)).join('')}</div>` : '');
+        if (filterStatus) filterStatus.textContent = `Menampilkan ${list.length} proyek`;
+        setTimeout(() => { projectsGrid.style.minHeight = ''; }, 240);
+
+        projectsGrid.querySelectorAll('.open-modal-btn').forEach((b) => {
+          b.addEventListener('click', () => openModal(projects.find((x) => x.id === b.getAttribute('data-id')), b));
+        });
+        staggerAndObserve(projectsGrid);
+
+        const slots = [...projectsGrid.querySelectorAll('.demo-slot')];
+        if (!('IntersectionObserver' in window)) { slots.forEach(mountSlot); return; }
+        demoObserver = new IntersectionObserver((entries) => {
+          entries.forEach((en) => {
+            const m = mounted.find((x) => x.slot === en.target);
+            const cover = en.target.querySelector('.cover');
+            if (en.isIntersecting && cover) cover.classList.add('drawn');
+            if (en.isIntersecting && en.intersectionRatio >= 0.35 && !m) mountSlot(en.target);
+            if (!en.isIntersecting && m && m.inst.pause) m.inst.pause();
+          });
+        }, { threshold: [0, 0.35] });
+        slots.forEach((s) => demoObserver.observe(s));
+      }
+
+      function mountSlot(slotEl) {
+        const id = slotEl.getAttribute('data-demo');
+        if (!DEMOS[id] || mounted.some((x) => x.slot === slotEl)) return;
+        const body = document.createElement('div');
+        body.className = 'demo-body';
+        slotEl.appendChild(body);
+        const inst = DEMOS[id](body) || { destroy() {} };
+        mounted.push({ slot: slotEl, inst });
+        const cover = slotEl.querySelector('.demo-cover');
+        if (cover) {
+          const drop = () => cover.remove();
+          body.addEventListener('animationend', drop, { once: true });
+          setTimeout(drop, 400);
+        }
+      }
+
+      filterBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          filterBtns.forEach((b) => { b.classList.remove('active'); b.setAttribute('aria-pressed', 'false'); });
+          btn.classList.add('active');
+          btn.setAttribute('aria-pressed', 'true');
+          renderProjects(btn.getAttribute('data-filter'), 'fade');
+        });
+      });
+
+      // 6a. MODUL SCROLL HALUS (rAF, ease-out, 500-900ms, batal otomatis saat scroll manual)
+      let scrollRaf = null;
+      let navLock = false;
+
+      function cancelSmooth() {
+        if (scrollRaf) { cancelAnimationFrame(scrollRaf); scrollRaf = null; }
+        navLock = false;
+      }
+      window.addEventListener('wheel', cancelSmooth, { passive: true });
+      window.addEventListener('touchstart', cancelSmooth, { passive: true });
+      window.addEventListener('keydown', (e) => {
+        if (['ArrowUp', 'ArrowDown', 'PageUp', 'PageDown', 'Home', 'End', ' '].includes(e.key)) cancelSmooth();
+      });
+
+      function focusTarget(el) {
+        if (!el) return;
+        if (!el.hasAttribute('tabindex')) el.setAttribute('tabindex', '-1');
+        try { el.focus({ preventScroll: true }); } catch (e) { el.focus(); }
+      }
+
+      function smoothTo(targetY, onDone) {
+        cancelSmooth();
+        const maxY = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+        const dest = Math.min(maxY, Math.max(0, Math.round(targetY)));
+        const startY = window.scrollY;
+        const diff = dest - startY;
+        if (Math.abs(diff) < 2) {
+          window.scrollTo({ top: dest, left: 0, behavior: 'instant' });
+          flushVisibleReveals();
+          if (onDone) onDone();
+          return;
+        }
+        // Tetap jalankan scroll halus saat pengguna mengklik tombol navigasi;
+        // percepat sedikit bila sistem mengaktifkan prefers-reduced-motion.
+        const baseDur = Math.min(850, Math.max(480, Math.round(Math.abs(diff) * 0.45)));
+        const dur = prefersReduced ? Math.min(360, baseDur) : baseDur;
+        const t0 = performance.now();
+        navLock = true;
+        const stepFrame = (now) => {
+          const p = Math.min(1, (now - t0) / dur);
+          const ease = 1 - Math.pow(1 - p, 3);
+          window.scrollTo({ top: startY + diff * ease, left: 0, behavior: 'instant' });
+          if (p < 1) {
+            scrollRaf = requestAnimationFrame(stepFrame);
+          } else {
+            scrollRaf = null;
+            navLock = false;
+            flushVisibleReveals();
+            if (onDone) onDone();
+          }
+        };
+        scrollRaf = requestAnimationFrame(stepFrame);
+      }
+
+      function scrollToSection(id) {
+        const el = document.getElementById(id);
+        if (!el) return;
+        const navLink = navLinks.find((l) => l.getAttribute('href') === `#${id}`);
+        if (navLink) moveIndicator(navLink);
+        else if (id === 'beranda') moveIndicator(null);
+        const y = id === 'beranda' ? 0 : el.getBoundingClientRect().top + window.scrollY - 64;
+        smoothTo(y, () => focusTarget(el));
+      }
+
+      // Tangani semua tautan jangkar internal (#bagian)
+      document.addEventListener('click', (e) => {
+        const a = e.target.closest('a[href^="#"]');
+        if (!a) return;
+        const href = a.getAttribute('href');
+        if (!href || href === '#' || href.startsWith('#proyek-')) return;
+        const id = href.slice(1);
+        const target = document.getElementById(id);
+        if (!target) return;
+        e.preventDefault();
+        scrollToSection(id);
+      });
+
+      // Tombol Ke Atas (muncul setelah scroll 600px)
+      const toTopBtn = document.getElementById('toTopBtn');
+      if (toTopBtn) {
+        const syncTopBtn = () => toTopBtn.classList.toggle('is-visible', window.scrollY > 600);
+        window.addEventListener('scroll', syncTopBtn, { passive: true });
+        syncTopBtn();
+        toTopBtn.addEventListener('click', () => {
+          moveIndicator(null);
+          smoothTo(0, () => focusTarget(document.getElementById('beranda')));
+        });
+      }
+
+      // 6b. MODAL: tab, prev/next, focus trap, deep link #proyek-<id>
+      const modal = document.getElementById('caseStudyModal');
+      const closeModalBtn = document.getElementById('closeModalBtn');
+      const tabs = [...document.querySelectorAll('.tab')];
+      let lastFocusedElement = null, current = null, closeTimer = null;
+
+      function setTab(name, focus) {
+        tabs.forEach((t) => {
+          const on = t.id === `tab-${name}`;
+          t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1;
+          document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+          if (on && focus) t.focus();
+        });
+      }
+      tabs.forEach((t, i) => {
+        t.addEventListener('click', () => setTab(t.id.replace('tab-', '')));
+        t.addEventListener('keydown', (e) => {
+          const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+          if (d) { e.preventDefault(); setTab(tabs[(i + d + tabs.length) % tabs.length].id.replace('tab-', ''), true); }
+        });
+      });
+
+      function fillModal(project) {
+        current = project;
+        document.getElementById('modalCategory').innerHTML = project.categoryLabel;
+        const b = document.getElementById('modalBadge');
+        b.textContent = project.status; b.setAttribute('data-kind', project.kind === 'simulasi' ? 'konsep' : 'prototype');
+        document.getElementById('modalTitle').textContent = project.title;
+        document.getElementById('modalProblem').textContent = project.problem;
+        document.getElementById('modalSolution').textContent = project.solution;
+        document.getElementById('modalFeatures').innerHTML = project.features
+          .map((f) => `<li>${f}</li>`).join('');
+        document.getElementById('modalStack').innerHTML = project.stack.map((s) => `<span class="tag11">${s}</span>`).join('');
+        document.getElementById('modalHighlights').innerHTML = project.highlights.map((h) => `<li>${h}</li>`).join('');
+        document.getElementById('modalCode').textContent = project.snippet;
+        document.getElementById('modalLimits').textContent = project.limits;
+        const cover = document.getElementById('modalCover');
+        cover.innerHTML = coverSvg(project.id);
+        cover.hidden = !cover.innerHTML;
+        requestAnimationFrame(() => { const c = cover.querySelector('.cover'); if (c) c.classList.add('drawn'); });
+        const demo = document.getElementById('modalDemoLink');
+        demo.hidden = !project.demoOk; if (project.demoOk) demo.href = project.demoFile;
+        document.getElementById('modalCodeLink').href = project.codeUrl;
+        setTab('ringkasan');
+        modal.querySelector('.modal-panel').scrollTop = 0;
+      }
+
+      function setHash(id) {
+        const h = id ? `#proyek-${id}` : '#proyek';
+        if (location.hash !== h) history.replaceState(null, '', h);
+      }
+
+      function openModal(project, triggerBtn) {
+        if (!project) return;
+        clearTimeout(closeTimer);
+        const wasOpen = modal.classList.contains('is-open');
+        if (!wasOpen) lastFocusedElement = triggerBtn || document.activeElement;
+        fillModal(project);
+        setHash(project.id);
+        if (wasOpen) return;
+        modal.classList.remove('hidden'); modal.classList.add('flex');
+        document.body.style.overflow = 'hidden';
+        void modal.offsetWidth;
+        modal.classList.add('is-open');
+        closeModalBtn.focus();
+      }
+
+      function closeModal(fromHash) {
+        if (!modal.classList.contains('is-open')) return;
+        modal.classList.remove('is-open');
+        document.body.style.overflow = '';
+        if (!fromHash) setHash(null);
+        const done = () => {
+          modal.classList.add('hidden'); modal.classList.remove('flex');
+          if (lastFocusedElement && typeof lastFocusedElement.focus === 'function') lastFocusedElement.focus();
+        };
+        if (prefersReduced) done(); else closeTimer = setTimeout(done, 240);
+      }
+
+      function step(d) {
+        const i = projects.indexOf(current);
+        openModal(projects[(i + d + projects.length) % projects.length]);
+      }
+      document.getElementById('prevProjectBtn').addEventListener('click', () => step(-1));
+      document.getElementById('nextProjectBtn').addEventListener('click', () => step(1));
+      document.getElementById('copyCodeBtn').addEventListener('click', async (e) => {
+        const btn = e.currentTarget; let ok = true;
+        try { await navigator.clipboard.writeText(current.snippet); } catch (err) { ok = false; }
+        btn.textContent = ok ? 'Tersalin' : 'Salin manual';
+        if (ok) showToast('Cuplikan kode disalin.');
+        setTimeout(() => { btn.textContent = 'Salin kode'; }, 1500);
+      });
+
+      if (closeModalBtn) closeModalBtn.addEventListener('click', () => closeModal());
+      modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
+      document.addEventListener('keydown', (e) => {
+        if (!modal.classList.contains('is-open')) return;
+        if (e.key === 'Escape') { closeModal(); return; }
+        if (e.key !== 'Tab') return;
+        const f = [...modal.querySelectorAll('button:not([disabled]), a[href], [tabindex="0"]')].filter((n) => !n.hidden && n.offsetParent !== null);
+        if (!f.length) return;
+        const first = f[0], last = f[f.length - 1];
+        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+        else if (!modal.contains(document.activeElement)) { e.preventDefault(); first.focus(); }
+      });
+
+      function routeHash(useSmooth) {
+        const m = /^#proyek-([a-z0-9-]+)$/.exec(location.hash);
+        const p = m && projects.find((x) => x.id === m[1]);
+        if (p) {
+          const card = document.getElementById(`proyek-${p.id}`) || document.getElementById('proyek');
+          if (useSmooth && card) {
+            const y = card.getBoundingClientRect().top + window.scrollY - 80;
+            smoothTo(y, () => openModal(p));
+          } else {
+            openModal(p);
+          }
+        } else {
+          closeModal(true);
+        }
+      }
+      window.addEventListener('hashchange', () => routeHash(true));
+
+      // 6c. REVEAL SAAT SCROLL (sekali, dengan batas akhir 1 detik bila loncat jauh)
+      let revealObserver = null;
+      function finishReveal(el) { el.removeAttribute('data-reveal'); el.classList.remove('in'); el.style.removeProperty('--i'); }
+      function triggerReveal(el) {
+        if (!el.hasAttribute('data-reveal')) return;
+        if (revealObserver) revealObserver.unobserve(el);
+        el.classList.add('in');
+        const delay = (parseInt(el.style.getPropertyValue('--i'), 10) || 0) * 60;
+        setTimeout(() => finishReveal(el), 480 + delay + 60);
+      }
+      function observeReveal(el) {
+        if (prefersReduced || !revealObserver) { finishReveal(el); return; }
+        revealObserver.observe(el);
+      }
+      function flushVisibleReveals() {
+        const vh = window.innerHeight;
+        document.querySelectorAll('[data-reveal]').forEach((el) => {
+          const rect = el.getBoundingClientRect();
+          if (rect.top < vh * 1.05 && rect.bottom > 0) triggerReveal(el);
+        });
+      }
+      if ('IntersectionObserver' in window && !prefersReduced) {
+        revealObserver = new IntersectionObserver((entries) => {
+          entries.forEach((en) => { if (en.isIntersecting) triggerReveal(en.target); });
+        }, { rootMargin: '0px 0px -6% 0px', threshold: 0 });
+        // Batas akhir 1 detik setelah berhenti scroll agar tidak ada elemen tertinggal
+        let scrollEndTimer = null;
+        window.addEventListener('scroll', () => {
+          clearTimeout(scrollEndTimer);
+          scrollEndTimer = setTimeout(flushVisibleReveals, 1000);
+        }, { passive: true });
+      }
+      function staggerAndObserve(root) {
+        root.querySelectorAll('[data-reveal]').forEach((el) => {
+          const sibs = [...el.parentElement.children].filter((c) => c.hasAttribute('data-reveal'));
+          el.style.setProperty('--i', Math.min(sibs.indexOf(el), 3));
+          observeReveal(el);
+        });
+      }
+      staggerAndObserve(document);
+
+      // 6d. INDIKATOR NAV AKTIF
+      const navInd = document.getElementById('navInd');
+      const navLinks = [...document.querySelectorAll('nav .nav-link')];
+      let activeLink = null;
+      function moveIndicator(link) {
+        if (!navInd) return;
+        navLinks.forEach((l) => {
+          l.classList.toggle('active', l === link);
+          if (l === link) l.setAttribute('aria-current', 'true');
+          else l.removeAttribute('aria-current');
+        });
+        if (!link) { navInd.classList.remove('on'); activeLink = null; return; }
+        activeLink = link;
+        navInd.style.transform = `translateX(${link.offsetLeft}px) scaleX(${link.offsetWidth})`;
+        navInd.classList.add('on');
+      }
+      if (navInd && 'IntersectionObserver' in window) {
+        const sections = navLinks.map((l) => document.querySelector(l.getAttribute('href'))).filter(Boolean);
+        const navIO = new IntersectionObserver((entries) => {
+          if (navLock) return;
+          entries.forEach((en) => {
+            if (en.isIntersecting) moveIndicator(navLinks.find((l) => l.getAttribute('href') === `#${en.target.id}`));
+          });
+        }, { rootMargin: '-40% 0px -55% 0px', threshold: 0 });
+        sections.forEach((s) => navIO.observe(s));
+        window.addEventListener('resize', () => { if (activeLink) moveIndicator(activeLink); });
+        const hero = document.getElementById('beranda');
+        if (hero) {
+          new IntersectionObserver((en) => {
+            if (!navLock && en[0].isIntersecting) moveIndicator(null);
+          }, { rootMargin: '-40% 0px -55% 0px' }).observe(hero);
+        }
+      }
+
+      // Render awal galeri + deep link
+      renderProjects('all', 'reveal');
+      if (/^#proyek-/.test(location.hash)) {
+        routeHash(true);
+      }
+
+      // 7. ACCORDION FAQ (grid-template-rows 240ms)
+      const faqButtons = document.querySelectorAll('.faq-btn');
+      faqButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const panel = document.getElementById(btn.getAttribute('aria-controls'));
+          const isExpanded = btn.getAttribute('aria-expanded') === 'true';
+
+          faqButtons.forEach((otherBtn) => {
+            if (otherBtn !== btn) {
+              otherBtn.setAttribute('aria-expanded', 'false');
+              const otherPanel = document.getElementById(otherBtn.getAttribute('aria-controls'));
+              if (otherPanel) otherPanel.classList.remove('is-open');
+            }
+          });
+
+          btn.setAttribute('aria-expanded', String(!isExpanded));
+          if (panel) panel.classList.toggle('is-open', !isExpanded);
+        });
+      });
+
+      // 8. FORMULIR PESAN & VALIDASI INLINE
+      const inquiryForm = document.getElementById('inquiryForm');
+      const emailDraftBtn = document.getElementById('emailDraftBtn');
+      const nameInput = document.getElementById('clientName');
+      const briefInput = document.getElementById('projectBrief');
+      const errName = document.getElementById('errClientName');
+      const errBrief = document.getElementById('errProjectBrief');
+
+      function setFieldError(input, errEl, msg) {
+        if (!input || !errEl) return;
+        if (msg) {
+          input.setAttribute('aria-invalid', 'true');
+          errEl.textContent = msg;
+          errEl.classList.remove('hidden');
+        } else {
+          input.removeAttribute('aria-invalid');
+          errEl.textContent = '';
+          errEl.classList.add('hidden');
+        }
+      }
+
+      function validateForm() {
+        let firstInvalid = null;
+        if (!nameInput.value.trim()) {
+          setFieldError(nameInput, errName, 'Isi nama Anda atau nama usaha terlebih dulu.');
+          firstInvalid = firstInvalid || nameInput;
+        } else {
+          setFieldError(nameInput, errName, '');
+        }
+        if (!briefInput.value.trim()) {
+          setFieldError(briefInput, errBrief, 'Ceritakan ringkas kebutuhan proyek Anda.');
+          firstInvalid = firstInvalid || briefInput;
+        } else {
+          setFieldError(briefInput, errBrief, '');
+        }
+        if (firstInvalid) { firstInvalid.focus(); return false; }
+        return true;
+      }
+
+      if (nameInput) nameInput.addEventListener('input', () => { if (nameInput.value.trim()) setFieldError(nameInput, errName, ''); });
+      if (briefInput) briefInput.addEventListener('input', () => { if (briefInput.value.trim()) setFieldError(briefInput, errBrief, ''); });
+
+      function buildMessage() {
+        const name = nameInput.value.trim() || 'Calon Klien';
+        const type = document.getElementById('projectType').value;
+        const brief = briefInput.value.trim() || 'Ingin berdiskusi mengenai proyek.';
+        return `Halo Azriel Aria,\n\nSaya ${name} ingin mendiskusikan kebutuhan proyek:\n- Layanan: ${type}\n- Catatan: ${brief}\n\nMohon informasi estimasi pengerjaan. Terima kasih.`;
+      }
+
+      if (inquiryForm) {
+        inquiryForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          if (!validateForm()) return;
+          window.open(getWhatsAppUrl(buildMessage()), '_blank', 'noopener,noreferrer');
+        });
+      }
+
+      if (emailDraftBtn) {
+        emailDraftBtn.addEventListener('click', () => {
+          if (!validateForm()) return;
+          const type = document.getElementById('projectType').value;
+          const subject = encodeURIComponent(`Konsultasi: ${type}`);
+          const body = encodeURIComponent(buildMessage());
+          window.location.href = `mailto:${SITE_CONFIG.email}?subject=${subject}&body=${body}`;
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
