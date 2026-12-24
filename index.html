@@ -1131,72 +1131,71 @@
       const projects = [
         {
           id: 'kronik-dossier',
-          title: 'KRONIK — Editorial Multi-Agent Research & Dossier Workspace',
-          subtitle: 'Ruang kerja riset AI 4-tahap (Planner, Hybrid RAG pgvector + FTS, Critic, Editorial Synthesizer) dengan sitasi klik-highlight anti-halusinasi.',
+          title: 'KRONIK — Evidence-First Research Workspace & Literature Matrix',
+          subtitle: 'Meja riset 5 langkah dengan Tepi Bukti (stabilo sinkron antara klaim dan kutipan), Literature Review Matrix, Evidence Inspector, Version Diff, dan Reference Manager.',
           status: 'Live Production',
           kind: 'prototype-nyata',
           categoryLabel: 'Fullstack AI &bull; Next.js 16 &bull; pgvector',
           categories: ['web', 'uiux'],
           featured: true,
-          problem: 'Sebagian besar aplikasi riset AI hanya berupa chatbot wrapper yang rentan halusinasi, sulit diaudit sumbernya, dan membakar token dengan memasukkan seluruh dokumen sekaligus.',
-          solution: 'Pipeline multi-agent 4 tahap over live Server-Sent Events (SSE) dengan persetujuan outline Human-in-the-Loop, Hybrid Search (pgvector HNSW + Postgres FTS RRF k=60), audit klaim oleh Critic Agent, dan publikasi bergaya majalah editorial.',
+          problem: 'Sebagian besar aplikasi riset AI hanya berupa chatbot yang memisahkan kalimat dari bukti aslinya, menandai klaim secara asal, dan sulit diaudit sumbernya.',
+          solution: 'Meja riset 5 langkah (Sumber → Rencana → Draf → Periksa → Terbit) dengan Tepi Bukti di margin, Literature Review Matrix berbasis kutipan, pemeriksaan klaim pasca-draf (deteksi angka tidak cocok & klaim tanpa sitasi), Research Trail, Version Diff, dan Reference Manager (APA 7, IEEE, BibTeX).',
           highlights: [
-            'Hybrid RAG menggabungkan cosine similarity pgvector 768-dim dan full-text search Postgres via Reciprocal Rank Fusion (k=60) dalam fungsi RPC SECURITY INVOKER agar RLS tetap ditegakkan.',
-            'Citation Guard otomatis memverifikasi setiap penanda [1]..[N], membuang sitasi fiktif sebelum revisi disimpan, dan menyorot paragraf sumber asli dengan offset karakter presisi.',
-            'Keamanan berlapis: SSRF DNS & private IPv4/IPv6 blocker untuk URL ingest, cek magic bytes %PDF-, validasi Zod .strict(), HttpOnly SSR cookie via Next.js 16 proxy.ts, dan CSP/HSTS headers.'
+            'Tepi Bukti sinkron: klik kalimat klaim atau sitasi [1] untuk menyalakan stabilo di naskah sekaligus kutipan sumbernya, dengan persetujuan eksplisit pengguna (Mendukung / Bertentangan).',
+            'Literature Review Matrix & Evidence Inspector: setiap sel tertaut ke potongan sumber asli (ditulis jujur "Tidak ditemukan di sumber" bila tidak ada bukti) + ekspor CSV aman formula.',
+            'Keamanan & kejujuran data: sandbox terisolasi per sesi (cookie HttpOnly), SSRF DNS & private IPv4/IPv6 blocker, cek %PDF-, validasi Zod .strict(), serta 28 unit test otomatis.'
           ],
           features: [
-            '1-Click Live Recruiter Demo tanpa login wall.',
-            'Ingest PDF (per halaman via unpdf), Markdown, catatan, dan URL publik anti-SSRF.',
-            'Human-in-the-Loop (HITL) outline editor & live 4-stage SSE execution trace.',
-            'Export Markdown, Print-to-PDF, Revision Switcher, dan Public Share Edition (/d/[slug]).'
+            'Alur 5 langkah (Sumber → Rencana → Draf SSE → Periksa → Terbit) & Command Palette (⌘K).',
+            'Literature Review Matrix, Citation & Evidence Inspector, dan Research Trail berurutan.',
+            'Version Comparison (diff garis bawah/coret + pulihkan versi) & Reference Manager (APA 7, IEEE, BibTeX).',
+            'Antarmuka bilingual ID | EN, ekspor Markdown/PDF/CSV, dan Public Edition (/d/[slug]).'
           ],
-          snippet: `// Reciprocal Rank Fusion (k = 60) + Citation Hallucination Guard
-export function verifyAndSanitizeCitations(markdown, citations) {
-  const validKeys = new Set(citations.map((c) => c.key));
-  const sanitized = markdown.replace(/\\[(\\d+)\\](?!\\()/g, (m, num) =>
-    validKeys.has(Number(num)) ? m : ''
-  );
-  return sanitized;
+          snippet: `// Post-draft claim check: verifies numbers/quotes exist in cited passage
+export function checkClaimsAgainstSources(markdown, citations, verdicts) {
+  return splitIntoClaims(markdown).map((claim) => ({
+    ...claim,
+    status: evaluateHonestClaimStatus(claim, citations, verdicts),
+  }));
 }`,
-          limits: 'Live Demo berjalan pada Deterministic Hybrid RAG Parity Mode (tanpa perlu API key); sambungkan Supabase & Gemini API Key lewat .env untuk persistensi & LLM penuh.',
+          limits: 'Mode live memakai sandbox terisolasi per sesi browser (data contoh dapat di-reset kapan saja); sambungkan Supabase & Gemini API Key lewat .env untuk persistensi & LLM penuh.',
           liveUrl: 'https://kronik-dossier.vercel.app',
           demoFile: 'https://kronik-dossier.vercel.app/workspace/d0000000-0000-4000-8000-000000000001',
           codeUrl: 'https://github.com/AzrielAria/kronik-dossier',
-          stack: ['Next.js 16', 'TypeScript', 'Vercel AI SDK v7', 'Supabase pgvector', 'GSAP + Lenis', 'Vitest']
+          stack: ['Next.js 16', 'TypeScript', 'Vercel AI SDK v7', 'Supabase pgvector', 'Vitest', 'Playwright']
         },
         {
           id: 'ledgerguard',
-          title: 'LEDGERGUARD — Idempotent Payment Ledger & Webhook Chaos Studio',
-          subtitle: 'Simulasi infrastruktur pembayaran fintech: akuntansi double-entry integer, anti double-charge 5x klik serentak, HMAC-SHA256, dan Dead-Letter Queue replay.',
+          title: 'LEDGERGUARD — Payment Reliability & Transaction Trace Explorer',
+          subtitle: 'Observabilitas & keandalan pembayaran: Rel Transaksi interaktif 5→1, Transaction Trace Explorer, Webhook Inspector dengan verifikasi HMAC nyata, dan API Playground.',
           status: 'Live Production',
           kind: 'prototype-nyata',
           categoryLabel: 'Fintech Backend &bull; Concurrency &bull; Security',
           categories: ['web'],
           featured: false,
-          problem: 'Sistem pembayaran nyata sering mengalami double-charge akibat klik ganda/retry jaringan, saldo meleset akibat floating-point, dan kehilangan event saat webhook partner sedang HTTP 500.',
-          solution: 'Mesin akuntansi double-entry berbasis integer minor units (Σ debit + credit = 0) dengan promise-coalesced Idempotency-Key + SHA-256 payload fingerprinting, tanda tangan webhook HMAC-SHA256 (timingSafeEqual), exponential backoff, dan 1-click DLQ replay.',
+          problem: 'Sistem pembayaran nyata rentan double-charge saat klik ganda/retry jaringan, saldo meleset akibat floating-point, dan sulit menelusuri kenapa webhook gagal atau tertunda.',
+          solution: 'Mesin double-entry berbasis integer minor units (Σ debit + credit = 0) dengan Rel Transaksi visual, Transaction Trace Explorer per transaksi, penerima webhook internal dengan verifikasi HMAC-SHA256 & latensi terukur, API Playground (cURL), serta sandbox terisolasi per sesi.',
           highlights: [
-            '10 request serentak (Promise.all) dengan Idempotency-Key yang sama digabungkan ke 1 commit atomik — 9 sisanya menerima replay tanpa memotong saldo ganda.',
-            'Penggunaan ulang Idempotency-Key dengan nominal berbeda langsung ditolak HTTP 422 (SHA-256 fingerprint mismatch).',
-            'Dilengkapi Interactive Chaos Simulator di browser: uji 5x Double-Click Attack, Webhook 500 Storm ke DLQ, dan mutasi 1-byte HMAC Tamper langsung.'
+            'Rel Transaksi 5→1: lima request serentak dengan Idempotency-Key yang sama menyatu ke 1 commit atomik — 4 replay tercatat di satu jejak transaksi yang sama ($0.00 double-charge).',
+            'Webhook Inspector & Mutate 1 Character: verifikasi HMAC-SHA256 constant-time (crypto.timingSafeEqual) + jendela 300 detik dan uji ubah 1 karakter langsung di laci inspektor.',
+            'Sandbox per sesi (cookie HttpOnly), Analytics jujur (p95 ditandai data belum cukup di bawah 20 sampel), ekspor CSV aman formula, dan 17 automated Vitest tests.'
           ],
           features: [
-            'Interactive Chaos Simulator 1-klik langsung di /studio.',
-            'Postgres ACID RPC (SELECT ... FOR UPDATE urutan UUID anti-deadlock) + strict RLS.',
-            'Verifikasi HMAC-SHA256 constant-time (crypto.timingSafeEqual) dengan toleransi replay 300 detik.',
-            '10/10 automated Vitest concurrency, overdraft, dan cryptographic tamper tests.'
+            '4 rute terstruktur: Lab Rel Transaksi, Transaction Trace Explorer, Webhook & DLQ, API Playground.',
+            'Preset error 409 (saldo kurang) & 422 (payload mismatch) + cURL siap tempel ke terminal.',
+            'Reset sandbox mandiri, ekspor audit JSON/CSV, Command Palette (⌘K), dan toggle ID | EN.',
+            'Migrasi PostgreSQL ACID RPC (SELECT ... FOR UPDATE urutan UUID) + 17 Vitest tests.'
           ],
           snippet: `// Constant-time HMAC-SHA256 verification (Stripe-style t=<unix>,v1=<sig>)
 const expected = createHmac('sha256', secret)
   .update(\`\${timestamp}.\${payload}\`, 'utf8')
   .digest('hex');
 const valid = timingSafeEqual(Buffer.from(provided), Buffer.from(expected));`,
-          limits: 'Mode sandbox menggunakan in-memory engine yang identik dengan Postgres ACID RPC di supabase/migrations agar rekruter bisa langsung menjalankan Chaos Simulator tanpa setup database.',
+          limits: 'Mode live memakai engine sandbox terisolasi per sesi browser (identik dengan PostgreSQL ACID RPC di supabase/migrations) agar rekruter dapat menguji skenario & reset sandbox tanpa setup database.',
           liveUrl: 'https://ledgerguard-iota.vercel.app/studio',
           demoFile: 'https://ledgerguard-iota.vercel.app/studio',
           codeUrl: 'https://github.com/AzrielAria/ledgerguard',
-          stack: ['Next.js 16', 'TypeScript', 'PostgreSQL ACID', 'HMAC-SHA256', 'Vitest']
+          stack: ['Next.js 16', 'TypeScript', 'PostgreSQL ACID', 'HMAC-SHA256', 'Vitest', 'Playwright']
         },
         {
           id: 'next-editorial-ai-starter',
