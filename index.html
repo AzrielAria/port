@@ -1,15 +1,13 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Azriel Aria Wirata Nugraha &mdash; Web Developer &amp; Automasi Python</title>
-  <meta name="description" content="Portofolio Azriel Aria Wirata Nugraha di Surabaya. Pembuatan landing page, web app ringan, dan skrip automasi Python untuk UMKM dan kreator." />
+  <meta name="description" content="Portofolio dan situs freelance Azriel Aria Wirata Nugraha. Melayani pembuatan landing page responsif, antarmuka web interaktif, dan skrip automasi Python di Surabaya, Indonesia." />
   <meta name="author" content="Azriel Aria Wirata Nugraha" />
-  <!-- Perbarui canonical dan og:image ke domain final saat dipublikasikan -->
-  <link rel="canonical" href="https://azrielaria.github.io/" />
   <script>
-    /* Tandai JS aktif dan terapkan tema sebelum paint agar tidak ada flash. */
+    /* Tandai JS aktif dan terapkan tema sebelum paint (tanpa flash). */
     (function () {
       var d = document.documentElement;
       d.classList.add('js');
@@ -21,49 +19,20 @@
 
   <!-- Open Graph & Twitter Metadata -->
   <meta property="og:title" content="Azriel Aria Wirata Nugraha &mdash; Web Developer &amp; Automasi Python" />
-  <meta property="og:description" content="Landing page, web app ringan, dan skrip Python untuk UMKM dan kreator. Setiap proyek bisa dicoba langsung di halaman ini." />
+  <meta property="og:description" content="Membangun landing page presisi, antarmuka web ringan, dan skrip automasi alur kerja." />
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="id_ID" />
-  <meta property="og:image" content="assets/og-cover.png" />
-  <meta property="og:image:width" content="1200" />
-  <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="Portofolio Azriel Aria Wirata Nugraha — Web Developer dan Automasi Python" />
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Azriel Aria Wirata Nugraha &mdash; Web Developer &amp; Automasi Python" />
-  <meta name="twitter:description" content="Landing page, web app ringan, dan skrip Python untuk UMKM dan kreator." />
-  <meta name="twitter:image" content="assets/og-cover.png" />
-
-  <!-- Data Terstruktur (JSON-LD) -->
-  <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "Person",
-      "name": "Azriel Aria Wirata Nugraha",
-      "jobTitle": "Web Developer & Python Automation",
-      "email": "mailto:azrielaria@gmail.com",
-      "telephone": "+6285163114969",
-      "address": {
-        "@type": "PostalAddress",
-        "addressLocality": "Surabaya",
-        "addressRegion": "Jawa Timur",
-        "addressCountry": "ID"
-      },
-      "alumniOf": {
-        "@type": "CollegeOrUniversity",
-        "name": "Universitas 17 Agustus 1945 Surabaya"
-      },
-      "knowsAbout": ["HTML5", "CSS3", "Tailwind CSS", "JavaScript", "WebRTC", "Canvas API", "Figma", "Python"],
-      "sameAs": ["https://github.com/AzrielAria"]
-    }
-  </script>
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Azriel Aria Wirata Nugraha" />
+  <meta name="twitter:description" content="Web Developer &amp; Automasi Python di Surabaya, ID." />
 
   <!-- Inline SVG Favicon (Monogram A) -->
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg viewBox='0 0 120 120' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M60 12L22 106H37L60 48L83 106H98L60 12Z' fill='%238E1B2C'/%3E%3Ccircle cx='60' cy='76' r='4' fill='%23C19A6B'/%3E%3C/svg%3E" />
 
-  <!-- Google Fonts: Plus Jakarta Sans (400-600) & JetBrains Mono (400-600) -->
+  <!-- Google Fonts: Plus Jakarta Sans & JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -95,8 +64,8 @@
       --text-muted: #5A4D46;       /* Kontras > 4.5:1 untuk teks isi */
       --accent-crimson: #8E1B2C;   /* Macedonian Crimson */
       --accent-crimson-hover: #731422;
-      --accent-camel: #C19A6B;     /* Camel Asli */
-      --accent-camel-text: #825828;/* Camel Gelap (kontras > 4.5:1 di light mode) */
+      --accent-camel: #C19A6B;     /* Camel Asli (untuk aksen/border/elemen besar) */
+      --accent-camel-text: #825828;/* Camel Lebih Gelap (Khusus Teks Kecil di Light Mode > 4.5:1) */
       --accent-camel-soft: rgba(193, 154, 107, 0.14);
       --accent-crimson-soft: rgba(142, 27, 44, 0.08);
       --nav-bg: rgba(247, 242, 233, 0.94);
@@ -127,11 +96,6 @@
       --shadow-subtle: 0 4px 18px -4px rgba(0, 0, 0, 0.35);
     }
 
-    html {
-      scroll-padding-top: 64px;
-      scroll-behavior: smooth;
-    }
-
     body {
       background-color: var(--bg-main);
       color: var(--text-primary);
@@ -140,22 +104,6 @@
       font-size: 15px;
       line-height: 1.65;
     }
-
-    /* Tautan lewati ke konten (aksesibilitas keyboard) */
-    .skip-link {
-      position: fixed;
-      top: 8px;
-      left: 8px;
-      z-index: 60;
-      padding: 12px 16px;
-      border-radius: 8px;
-      background: var(--accent-crimson);
-      color: #F7F2E9;
-      font: 500 13px/1 'Plus Jakarta Sans', sans-serif;
-      transform: translateY(-160%);
-      transition: transform var(--dur-1) var(--ease);
-    }
-    .skip-link:focus { transform: translateY(0); }
 
     /* Permukaan & Batas */
     .surface-main { background-color: var(--bg-main); }
@@ -177,10 +125,6 @@
     .bg-crimson:hover { background-color: var(--accent-crimson-hover); }
     .bg-crimson-soft { background-color: var(--accent-crimson-soft); }
     .bg-camel-soft { background-color: var(--accent-camel-soft); }
-
-    /* Daftar semantik (pengganti bullet manual) */
-    .editorial-list { list-style: disc; padding-left: 16px; }
-    .editorial-list li::marker { color: var(--accent-crimson); }
 
     /* Navigasi */
     .navbar-glass {
@@ -234,15 +178,15 @@
       justify-content: center;
     }
 
-    /* ==========================================================================
-       LAPISAN GERAK (CSS + IntersectionObserver). Hanya transform dan opacity
-       (pengecualian tunggal: grid-template-rows pada accordion FAQ).
+﻿    /* ==========================================================================
+       LAPISAN GERAK (CSS + IntersectionObserver). Hanya transform dan opacity.
        Keadaan awal tersembunyi hanya berlaku di bawah html.js.
        ========================================================================== */
     html .transition-colors, html .transition-opacity, html .transition-transform {
       transition-duration: var(--dur-1);
       transition-timing-function: var(--ease);
     }
+    html .faq-icon { transition-duration: var(--dur-2); transition-timing-function: var(--ease); }
 
     /* Tahan transisi sesaat saat tema berganti */
     html.theme-switching *, html.theme-switching *::before, html.theme-switching *::after {
@@ -264,50 +208,12 @@
     .js .hero-in { animation: rise var(--dur-3) var(--ease) both; animation-delay: calc(var(--h, 0) * 60ms); }
 
     /* Hover kartu hanya di perangkat dengan kursor; tekan tombol */
-    .card-lift { transition: transform var(--dur-2) var(--ease), border-color var(--dur-2) var(--ease), box-shadow var(--dur-2) var(--ease); }
+    .card-lift { transition: transform var(--dur-1) var(--ease), border-color var(--dur-1) var(--ease); }
     @media (hover: hover) and (pointer: fine) {
-      .card-lift:hover {
-        transform: translateY(-4px);
-        border-color: var(--accent-camel);
-        box-shadow: 0 12px 24px -10px rgba(30, 23, 20, 0.12);
-      }
-      [data-theme="dark"] .card-lift:hover {
-        box-shadow: 0 12px 28px -10px rgba(0, 0, 0, 0.45);
-      }
+      .card-lift:hover { transform: translateY(-2px); border-color: var(--accent-camel); }
     }
-    button:active:not(:disabled), a.bg-crimson:active, .press:active { transform: scale(.97); }
+    button:active:not(:disabled), a.bg-crimson:active, .press:active { transform: scale(.98); }
     button, .press { transition-property: transform, background-color, border-color, color, opacity; transition-duration: var(--dur-1); transition-timing-function: var(--ease); }
-
-    /* Sliding underline untuk nav & tautan teks */
-    .nav-link { position: relative; }
-    .nav-link::after {
-      content: ''; position: absolute; left: 0; right: 0; bottom: 4px; height: 2px;
-      background: var(--accent-camel); transform: scaleX(0); transform-origin: left;
-      transition: transform var(--dur-2) var(--ease);
-    }
-    .nav-link:not(.active):hover::after, .nav-link:not(.active):focus-visible::after { transform: scaleX(1); }
-
-    .u-link { position: relative; text-decoration: none !important; }
-    .u-link::after {
-      content: ''; position: absolute; left: 0; right: 0; bottom: 8px; height: 1.5px;
-      background: currentColor; transform: scaleX(0); transform-origin: left;
-      transition: transform var(--dur-2) var(--ease);
-    }
-    .u-link.u-tight::after { bottom: -2px; }
-    .u-link:hover::after, .u-link:focus-visible::after { transform: scaleX(1); }
-
-    /* Notifikasi Toast Halus */
-    .toast {
-      position: fixed; left: 50%; bottom: 24px; z-index: 60;
-      padding: 12px 16px; border-radius: 8px;
-      background: #1E1714; color: #F7F2E9; border: 1px solid var(--accent-camel);
-      font: 500 12px/1.4 'JetBrains Mono', monospace;
-      box-shadow: 0 12px 28px -8px rgba(30, 23, 20, 0.35);
-      opacity: 0; transform: translate(-50%, 10px); pointer-events: none;
-      transition: opacity var(--dur-2) var(--ease), transform var(--dur-2) var(--ease);
-    }
-    [data-theme="dark"] .toast { background: #F7F2E9; color: #1E1714; border-color: var(--accent-camel); }
-    .toast.is-visible { opacity: 1; transform: translate(-50%, 0); }
 
     /* Indikator nav aktif: bergeser dengan transform */
     .nav-ind {
@@ -317,31 +223,6 @@
     }
     .nav-ind.on { opacity: 1; }
 
-    /* FAQ: transisi tinggi grid-template-rows (240ms) sinkron dengan ikon panah */
-    .faq-panel {
-      display: grid;
-      grid-template-rows: 0fr;
-      transition: grid-template-rows var(--dur-2) var(--ease);
-    }
-    .faq-panel.is-open { grid-template-rows: 1fr; }
-    .faq-panel > div { overflow: hidden; }
-    .faq-icon { transition: transform var(--dur-2) var(--ease); }
-    .faq-btn[aria-expanded="true"] .faq-icon { transform: rotate(180deg); }
-
-    /* Tombol Ke Atas */
-    .to-top {
-      position: fixed;
-      right: 20px;
-      bottom: 20px;
-      z-index: 30;
-      opacity: 0;
-      transform: translateY(8px);
-      pointer-events: none;
-      transition: opacity var(--dur-2) var(--ease), transform var(--dur-2) var(--ease), border-color var(--dur-1) var(--ease);
-    }
-    .to-top.is-visible { opacity: 1; transform: none; pointer-events: auto; }
-    @media (max-width: 639px) { .to-top { bottom: 72px; } }
-
     /* Modal: opacity + translateY(8px) */
     .modal { opacity: 0; background: rgba(30, 23, 20, .8); transition: opacity var(--dur-2) var(--ease); }
     .modal.is-open { opacity: 1; }
@@ -349,7 +230,7 @@
     .modal.is-open .modal-panel { transform: none; }
 
     /* Fallback tanpa JavaScript: semua konten terlihat */
-    html:not(.js) .faq-panel { grid-template-rows: 1fr !important; }
+    html:not(.js) .faq-content { display: block !important; }
     html:not(.js) #mobileMenuBtn { display: none !important; }
     @media (max-width: 767px) { html:not(.js) #mobileMenu { display: block !important; } }
 
@@ -362,11 +243,10 @@
     }
 
     /* Fokus Aksesibilitas Keyboard */
-    a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible, pre:focus-visible {
+    a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible, pre:focus-visible, [tabindex]:focus-visible {
       outline: 2px solid var(--accent-camel);
       outline-offset: 2px;
     }
-    section[tabindex="-1"]:focus, footer[tabindex="-1"]:focus { outline: none; }
 
     /* ==========================================================================
        GALERI PROYEK, SAMPUL, DAN PRATINJAU
@@ -376,8 +256,8 @@
     @media (min-width: 768px) { .demo-slot.tall { --demo-h: 424px; } }
     .demo-cover { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; padding: 16px; }
     .demo-body { position: absolute; inset: 0; padding: 16px; overflow-y: auto; background: var(--bg-main); animation: fade var(--dur-1) var(--ease) both; }
-    .tag11 { font: 400 11px/1.4 'JetBrains Mono', monospace; padding: 4px 8px; border-radius: 4px; background: var(--accent-camel-soft); color: var(--text-primary); }
-    .badge11 { font: 600 11px/1.4 'JetBrains Mono', monospace; padding: 4px 8px; border-radius: 4px; border: 1px solid var(--border-color); color: var(--text-muted); }
+    .tag11 { font: 400 11px/1.4 'JetBrains Mono', monospace; padding: 2px 8px; border-radius: 4px; background: var(--accent-camel-soft); color: var(--text-primary); }
+    .badge11 { font: 600 11px/1.4 'JetBrains Mono', monospace; padding: 2px 8px; border-radius: 4px; border: 1px solid var(--border-color); color: var(--text-muted); }
     .badge11[data-kind="prototype"] { border-color: var(--accent-crimson); color: var(--accent-crimson); }
 
     /* Sampul SVG (wireframe garis, memakai warna tema) */
@@ -386,7 +266,7 @@
     .js .cover:not(.drawn) .draw { stroke-dashoffset: 1; }
     .js .cover.drawn .draw { animation: draw var(--dur-3) var(--ease) both; }
     @keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
-    .modal-cover { height: 160px; margin-bottom: 16px; border: 1px solid var(--border-color); border-radius: 8px; background: var(--bg-main); padding: 8px; }
+    .modal-cover { height: 160px; margin-bottom: 16px; border: 1px solid var(--border-color); border-radius: 12px; background: var(--bg-main); padding: 8px; }
 
     /* Kontrol pratinjau */
     .dlabel { font: 500 11px/1.4 'JetBrains Mono', monospace; color: var(--text-muted); }
@@ -431,24 +311,6 @@
     .pb-count:empty { display: none; }
     .pb-canvas { width: 68px; height: auto; border-radius: 4px; flex-shrink: 0; border: 1px solid var(--border-color); }
 
-    /* Bio toggle ala editorial (Singkat / Panjang) */
-    .bio-tab {
-      position: relative;
-      min-height: 36px;
-      padding: 4px 2px;
-      font: 500 12px/1.3 'JetBrains Mono', monospace;
-      color: var(--text-muted);
-      border-bottom: 2px solid transparent;
-      transition: color var(--dur-1) var(--ease), border-color var(--dur-2) var(--ease);
-    }
-    .bio-tab:hover { color: var(--text-primary); }
-    .bio-tab[aria-pressed="true"] {
-      color: var(--text-primary);
-      border-bottom-color: var(--accent-crimson);
-    }
-    .bio-panel { animation: fade var(--dur-2) var(--ease) both; }
-    .bio-panel[hidden] { display: none; }
-
     /* Dialog studi kasus */
     .tab { min-height: 44px; padding: 0 16px; border-bottom: 2px solid transparent; color: var(--text-muted); font: 500 12px/1.3 'JetBrains Mono', monospace; }
     .tab[aria-selected="true"] { color: var(--text-primary); border-bottom-color: var(--accent-crimson); }
@@ -457,10 +319,9 @@
   </style>
 </head>
 <body class="selection:bg-[#8E1B2C] selection:text-[#F7F2E9]">
-  <a href="#konten" class="skip-link">Lewati ke konten</a>
 
   <!-- ========================================================================
-       TOP NAVIGATION BAR
+       TOP NAVIGATION BAR (MAKSIMAL 5 MENU TERSTRUKTUR + KONTAK)
        ======================================================================== -->
   <header class="navbar-glass sticky top-0 z-40">
     <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
@@ -490,20 +351,20 @@
         <span class="font-semibold text-base tracking-tight text-theme-primary">Azriel Aria</span>
       </a>
 
-      <!-- Menu Desktop (sesuai urutan bagian: Proyek, Layanan, Tentang, Alur Kerja, FAQ) -->
+      <!-- Menu Desktop (Ramping: Tentang, Layanan, Proyek, Alur Kerja, FAQ) -->
       <nav class="hidden md:flex items-center gap-6 relative" aria-label="Navigasi Utama">
         <span class="nav-ind" id="navInd" aria-hidden="true"></span>
-        <a href="#proyek" class="nav-link text-xs font-semibold">Proyek</a>
-        <a href="#layanan" class="nav-link text-xs font-semibold">Layanan</a>
         <a href="#tentang" class="nav-link text-xs font-semibold">Tentang</a>
+        <a href="#layanan" class="nav-link text-xs font-semibold">Layanan</a>
+        <a href="#proyek" class="nav-link text-xs font-semibold">Proyek</a>
         <a href="#alur-kerja" class="nav-link text-xs font-semibold">Alur Kerja</a>
         <a href="#faq" class="nav-link text-xs font-semibold">FAQ</a>
       </nav>
 
-      <!-- Tombol Aksi Navigasi + Ganti Tema -->
+      <!-- Tombol Aksi Navigasi (Pintu Masuk 1: Konsultasi) + Ganti Tema -->
       <div class="flex items-center gap-2">
-        <a href="#kontak" class="hidden sm:inline-flex items-center px-4 py-2 min-h-[44px] rounded-lg border border-theme surface-card text-theme-primary hover:border-[#C19A6B] font-medium text-xs transition-colors">
-          <span>Konsultasi proyek</span>
+        <a href="#kontak" class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-crimson text-[#F7F2E9] font-medium text-xs hover:opacity-95 transition-opacity">
+          <span>Konsultasi Proyek</span>
         </a>
 
         <!-- Toggle Tema Tampilan -->
@@ -514,10 +375,10 @@
           aria-label="Ubah tema tampilan terang atau gelap"
           title="Ubah Mode Tampilan"
         >
-          <svg id="iconMoon" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" aria-hidden="true">
+          <svg id="iconMoon" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z" />
           </svg>
-          <svg id="iconSun" class="w-4 h-4 hidden text-[#D4B088]" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" aria-hidden="true">
+          <svg id="iconSun" class="w-4 h-4 hidden text-[#D4B088]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <circle cx="12" cy="12" r="5" />
             <path stroke-linecap="round" d="M12 1v2m0 18v2M4.22 4.22l1.42 1.42m12.72 12.72l1.42 1.42M1 12h2m18 0h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42" />
           </svg>
@@ -530,157 +391,277 @@
           class="md:hidden touch-target p-2 rounded-lg border border-theme surface-card text-theme-primary"
           aria-label="Buka menu navigasi"
           aria-expanded="false"
-          aria-controls="mobileMenu"
         >
-          <svg id="iconMenuOpen" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" aria-hidden="true">
+          <svg id="iconMenuOpen" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
           </svg>
-          <svg id="iconMenuClose" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" aria-hidden="true">
+          <svg id="iconMenuClose" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
           </svg>
         </button>
       </div>
     </div>
 
-    <!-- Drawer Mobile (label seragam dengan desktop) -->
+    <!-- Drawer Mobile -->
     <div id="mobileMenu" class="hidden md:hidden border-t border-theme surface-main px-4 py-3 space-y-1">
-      <a href="#proyek" class="mobile-link block py-3 text-sm font-medium text-theme-primary">Proyek</a>
-      <a href="#layanan" class="mobile-link block py-3 text-sm font-medium text-theme-primary">Layanan</a>
-      <a href="#tentang" class="mobile-link block py-3 text-sm font-medium text-theme-primary">Tentang</a>
-      <a href="#alur-kerja" class="mobile-link block py-3 text-sm font-medium text-theme-primary">Alur Kerja</a>
-      <a href="#faq" class="mobile-link block py-3 text-sm font-medium text-theme-primary">FAQ</a>
-      <a href="#kontak" class="mobile-link block py-3 text-sm font-semibold text-crimson">Konsultasi proyek</a>
+      <a href="#tentang" class="mobile-link block py-2.5 text-sm font-medium text-theme-primary">Tentang Saya &amp; Keahlian</a>
+      <a href="#layanan" class="mobile-link block py-2.5 text-sm font-medium text-theme-primary">Layanan</a>
+      <a href="#proyek" class="mobile-link block py-2.5 text-sm font-medium text-theme-primary">Studi Kasus &amp; Prototype</a>
+      <a href="#alur-kerja" class="mobile-link block py-2.5 text-sm font-medium text-theme-primary">Alur Kerja</a>
+      <a href="#faq" class="mobile-link block py-2.5 text-sm font-medium text-theme-primary">Pertanyaan Umum (FAQ)</a>
+      <a href="#kontak" class="mobile-link block py-2.5 text-sm font-semibold text-crimson">Mulai Konsultasi</a>
     </div>
   </header>
 
-  <main id="konten">
+  <main>
     <!-- ======================================================================
-         SECTION 1: HERO
+         SECTION 1: HERO (HUMAN-CENTERED EDITORIAL)
          ====================================================================== -->
-    <section id="beranda" class="surface-main pt-12 pb-16 sm:pt-16 sm:pb-20">
+    <section id="beranda" class="surface-main pt-14 pb-16 sm:pt-20 sm:pb-24">
       <div class="max-w-5xl mx-auto px-4 sm:px-6">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-
-          <!-- Sisi Kiri: Nama Besar, Role, Bio (Singkat/Panjang), & Jasa (7 Kolom) -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+          
+          <!-- Sisi Kiri: Perkenalan Personal & H1 Konkret (7 Kolom) -->
           <div class="lg:col-span-7">
-            <h1 style="--h:0" class="hero-in text-4xl sm:text-5xl font-semibold tracking-tight text-theme-primary leading-[1.1] mb-2">
-              Azriel Aria
-            </h1>
-
-            <p style="--h:1" class="hero-in font-mono text-xs sm:text-sm text-crimson font-medium mb-6">
-              Frontend &amp; Web Developer &middot; Automasi Python
+            <!-- Lokasi & Identitas Tenang (Tanpa Pill Berdenyut) -->
+            <p class="hero-in font-mono text-xs text-crimson font-medium tracking-wide mb-3" style="--h:0">
+              Azriel Aria Wirata Nugraha &bull; Surabaya, Jawa Timur
             </p>
 
-            <!-- Bagian Bio dengan toggle Singkat / Panjang -->
-            <div style="--h:2" class="hero-in max-w-xl mb-6">
-              <div class="flex items-center justify-between pb-2 mb-3 border-b border-theme">
-                <span class="font-mono text-xs text-theme-muted">Bio</span>
-                <div class="flex items-center gap-4" role="group" aria-label="Panjang bio">
-                  <button type="button" class="bio-tab" data-bio="short" aria-pressed="true">Singkat</button>
-                  <button type="button" class="bio-tab" data-bio="long" aria-pressed="false">Panjang</button>
-                </div>
-              </div>
+            <!-- H1 Konkret (Bobot 700, Spesifik, Bebas Klise) -->
+            <h1 style="--h:1" class="hero-in text-3xl sm:text-4xl lg:text-[2.65rem] font-semibold tracking-tight text-theme-primary leading-[1.18] mb-5">
+              Web Developer yang Merancang Landing Page Presisi, Aplikasi Web Ringan, dan Otomasi Python.
+            </h1>
 
-              <div id="bioShort" class="bio-panel space-y-2.5 text-sm sm:text-[15px] leading-relaxed">
-                <p class="font-medium text-theme-primary italic">&ldquo;Everyone starts somewhere.&rdquo;</p>
-                <p class="text-theme-muted">
-                  Saya <strong class="font-medium text-theme-primary">Azriel Aria Wirata Nugraha</strong>, mahasiswa Sistem dan Teknologi Informasi di UNTAG Surabaya. Saya membangun antarmuka web yang ringan, rapi, dan nyaman dipakai tanpa bergantung pada framework berat.
-                </p>
-              </div>
+            <p style="--h:2" class="hero-in text-theme-muted text-sm sm:text-base leading-relaxed max-w-xl mb-7">
+              Fokus pada performa cepat, antarmuka yang mudah dipahami, dan kode yang rapi. Saya membantu bisnis lokal dan kreator menghadirkan kehadiran web yang meyakinkan tanpa bloatware.
+            </p>
 
-              <div id="bioLong" class="bio-panel space-y-2.5 text-sm sm:text-[15px] leading-relaxed" hidden>
-                <p class="font-medium text-theme-primary italic">&ldquo;Everyone starts somewhere.&rdquo;</p>
-                <p class="text-theme-muted">
-                  Saya <strong class="font-medium text-theme-primary">Azriel Aria Wirata Nugraha</strong>, mahasiswa Sistem dan Teknologi Informasi di Universitas 17 Agustus 1945 (UNTAG) Surabaya. Saya memulai perjalanan coding dari fondasi HTML semantik, CSS, dan JavaScript agar benar-benar memahami cara kerja web di browser.
-                </p>
-                <p class="text-theme-muted">
-                  Di luar pengembangan frontend, saya juga menulis skrip Python untuk memangkas pekerjaan data yang berulang. Semua karya di halaman ini saya buat agar bisa langsung kamu coba tanpa berpindah halaman.
-                </p>
-              </div>
-            </div>
-
-            <!-- Penjelasan Jasa di bawah Bio -->
-            <div style="--h:3" class="hero-in max-w-xl pt-4 mb-7 border-t border-theme-light">
-              <p class="text-sm sm:text-base text-theme-primary leading-relaxed">
-                Saya membantu UMKM dan kreator membuat <span class="font-semibold">landing page</span>, <span class="font-semibold">web app ringan</span>, dan <span class="font-semibold">skrip automasi Python</span> yang siap pakai.
-              </p>
-            </div>
-
-            <!-- Satu aksi utama, satu aksi sekunder, CV sebagai tautan teks -->
-            <div style="--h:4" class="hero-in flex flex-wrap items-center gap-3">
-              <a href="#proyek" class="press inline-flex items-center justify-center min-h-[44px] px-5 py-3 rounded-lg bg-crimson text-[#F7F2E9] font-semibold text-xs sm:text-sm hover:opacity-95 transition-opacity">
-                <span>Coba karya saya</span>
+            <!-- Aksi Utama: Hanya 2 CTA + Unduh CV -->
+            <div style="--h:3" class="hero-in flex flex-wrap items-center gap-3">
+              <!-- Pintu Masuk 2: Konsultasi -->
+              <a href="#kontak" class="inline-flex items-center justify-center px-5 py-3 rounded-xl bg-crimson text-[#F7F2E9] font-semibold text-xs sm:text-sm hover:opacity-95 transition-opacity">
+                <span>Konsultasi Proyek</span>
               </a>
 
-              <a href="#kontak" class="press inline-flex items-center justify-center min-h-[44px] px-5 py-3 rounded-lg border border-theme surface-card text-theme-primary font-medium text-xs sm:text-sm hover:border-[#C19A6B] transition-colors">
-                <span>Konsultasi proyek</span>
+              <a href="#proyek" class="inline-flex items-center justify-center px-5 py-3 rounded-xl border border-theme surface-card text-theme-primary font-semibold text-xs sm:text-sm hover:border-[#C19A6B] transition-colors">
+                <span>Lihat Karya &amp; Prototype</span>
               </a>
 
-              <a href="assets/CV-Azriel-Aria.pdf" target="_blank" rel="noopener noreferrer" download="CV-Azriel-Aria.pdf" class="u-link inline-flex items-center justify-center min-h-[44px] px-2 py-2 text-theme-muted hover:text-theme-primary font-mono text-xs font-medium transition-colors">
+              <a href="assets/CV-Azriel-Aria.pdf" target="_blank" download="CV-Azriel-Aria.pdf" class="inline-flex items-center justify-center px-4 py-3 rounded-xl text-theme-muted hover:text-theme-primary font-mono text-xs font-medium transition-colors">
                 <span>Unduh CV (PDF) &rarr;</span>
               </a>
             </div>
           </div>
 
-          <!-- Sisi Kanan: Cuplikan Karya Photobooth (5 Kolom) -->
+          <!-- Sisi Kanan: Kartu Fokus Monogram & Identitas Desain (5 Kolom) -->
           <div class="lg:col-span-5">
-            <div style="--h:4" class="hero-in surface-card rounded-xl p-6 border border-theme">
-              <div class="flex items-center justify-between pb-3 mb-4 border-b border-theme">
-                <span class="font-mono text-xs text-theme-muted">Cuplikan karya</span>
-                <span class="font-mono text-[11px] text-crimson font-medium tabular-nums">01 / 04</span>
+            <div style="--h:4" class="hero-in surface-card rounded-2xl p-6 sm:p-7 border border-theme">
+              <div class="flex items-center justify-between pb-4 mb-4 border-b border-theme">
+                <span class="font-mono text-xs text-theme-muted ">Identitas Studio</span>
+                <span class="font-mono text-[11px] text-crimson font-medium">Surabaya, ID</span>
               </div>
 
-              <div class="flex items-center gap-5">
-                <canvas id="heroStripCanvas" width="96" height="276" class="w-16 h-auto rounded border border-theme shrink-0" role="img" aria-label="Cuplikan strip foto photobooth 3 slot"></canvas>
-                <div class="space-y-3 min-w-0">
-                  <div>
-                    <p class="font-semibold text-sm text-theme-primary leading-snug">Web Photobooth &amp; Strip Generator</p>
-                    <p class="text-xs text-theme-muted mt-1 leading-relaxed">Strip foto 3-slot langsung di browser, tanpa aplikasi tambahan.</p>
-                  </div>
-
-                  <div class="flex items-center gap-2" role="group" aria-label="Warna bingkai cuplikan">
-                    <button type="button" class="hero-sw w-11 h-11 rounded-lg border border-theme" data-c="#8E1B2C" aria-label="Bingkai merah marun" aria-pressed="true" style="background:#8E1B2C"></button>
-                    <button type="button" class="hero-sw w-11 h-11 rounded-lg border border-theme" data-c="#F7F2E9" aria-label="Bingkai gading" aria-pressed="false" style="background:#F7F2E9"></button>
-                    <button type="button" class="hero-sw w-11 h-11 rounded-lg border border-theme" data-c="#1E1714" aria-label="Bingkai tinta" aria-pressed="false" style="background:#1E1714"></button>
-                  </div>
-
-                  <a href="#proyek" class="u-link inline-flex items-center gap-1 font-mono text-xs font-semibold text-crimson min-h-[44px]">
-                    <span>Coba dengan kamera &rarr;</span>
-                  </a>
-                </div>
+              <!-- Monogram Display -->
+              <div class="py-4 flex items-center justify-center">
+                <svg viewBox="0 0 120 120" class="w-24 h-24" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Logo Monogram A">
+                  <path d="M49 42C39 42 32 45 27 50C33 49 39 49 45 52Z" class="logo-a-accent" stroke-width="0" />
+                  <path d="M71 42C81 42 88 45 93 50C87 49 81 49 75 52Z" class="logo-a-accent" stroke-width="0" />
+                  <path d="M60 12L22 106H37L60 48L83 106H98L60 12Z" class="logo-a-primary" />
+                  <line x1="60" y1="18" x2="60" y2="41" class="logo-a-accent" stroke-width="2.4" stroke-linecap="round" />
+                  <line x1="39" y1="76" x2="48" y2="76" class="logo-a-accent" stroke-width="2.8" stroke-linecap="round" />
+                  <line x1="72" y1="76" x2="81" y2="76" class="logo-a-accent" stroke-width="2.8" stroke-linecap="round" />
+                  <g class="logo-a-accent" stroke-linecap="round">
+                    <circle cx="60" cy="76" r="2.5" stroke-width="0" />
+                    <line x1="60" y1="66.5" x2="60" y2="71.5" stroke-width="2.1" />
+                    <line x1="60" y1="80.5" x2="60" y2="85.5" stroke-width="2.1" />
+                    <line x1="50.5" y1="76" x2="55.5" y2="76" stroke-width="2.1" />
+                    <line x1="64.5" y1="76" x2="69.5" y2="76" stroke-width="2.1" />
+                    <line x1="53.3" y1="69.3" x2="56.8" y2="72.8" stroke-width="1.7" />
+                    <line x1="63.2" y1="79.2" x2="66.7" y2="82.7" stroke-width="1.7" />
+                    <line x1="66.7" y1="69.3" x2="63.2" y2="72.8" stroke-width="1.7" />
+                    <line x1="56.8" y1="79.2" x2="53.3" y2="82.7" stroke-width="1.7" />
+                  </g>
+                </svg>
               </div>
+
+              <!-- Narasi Monogram yang Autentik -->
+              <p class="text-xs text-theme-muted leading-relaxed text-center pt-2 border-t border-theme">
+                Monogram "A" dirancang menggabungkan ketegasan tombak Sarissa, jambul pelindung Korintus, dan sinar Vergina. Menandai pendekatan rekayasa yang terencana dan presisi.
+              </p>
             </div>
           </div>
         </div>
 
-        <!-- Tautan Ringkas -->
-        <div class="mt-10 pt-4 border-t border-theme flex flex-wrap items-center gap-x-6 gap-y-2 text-xs text-theme-muted">
-          <span class="font-mono text-[11px]">Tautan:</span>
-          <a href="https://github.com/AzrielAria" target="_blank" rel="noopener noreferrer" class="u-link u-tight hover:text-theme-primary font-medium">GitHub / AzrielAria &rarr;</a>
-          <span>Sistem &amp; Teknologi Informasi, UNTAG</span>
+        <!-- Jalur Akses Terbuka -->
+        <div class="mt-12 pt-5 border-t border-theme flex flex-wrap items-center gap-x-6 gap-y-2 text-xs text-theme-muted">
+          <span class="font-mono  text-[11px]">Kanal Mandiri:</span>
+          <a href="https://github.com/AzrielAria" target="_blank" rel="noopener noreferrer" class="hover:text-theme-primary font-medium">GitHub / AzrielAria &rarr;</a>
+          <span>Universitas 17 Agustus 1945 (STI)</span>
+          <span>Surabaya, Indonesia</span>
         </div>
       </div>
     </section>
 
     <!-- ======================================================================
-         SECTION 2: PROYEK & PROTOTYPE (BUKTI KERJA DI AWAL)
+         SECTION 2: TENTANG SAYA & KEAHLIAN (DUA KOLOM BERSIH)
          ====================================================================== -->
-    <section id="proyek" class="surface-alt py-16 sm:py-20 border-y border-theme">
+    <section id="tentang" class="surface-alt py-14 sm:py-20 border-y border-theme">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6">
+        <h2 data-reveal class="text-2xl sm:text-3xl font-semibold tracking-tight text-theme-primary mb-8">Tentang Saya</h2>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <!-- Narasi Personal (7 Kolom) -->
+          <div data-reveal class="lg:col-span-7 space-y-4 text-sm text-theme-primary leading-relaxed">
+            <p>
+              Saya <strong>Azriel Aria Wirata Nugraha</strong>, pengembang web dan mahasiswa program studi Sistem dan Teknologi Informasi di <strong>Universitas 17 Agustus 1945 (UNTAG) Surabaya</strong>.
+            </p>
+            <p class="text-theme-muted">
+              Saya menyukai perancangan web yang lugas: struktur HTML semantik yang ramah mesin pencari, CSS yang responsif tanpa beban pustaka berlebih, dan logika JavaScript yang langsung menyelesaikan inti masalah.
+            </p>
+            <p class="text-theme-muted">
+              Selain membangun antarmuka web, saya menyusun skrip Python untuk otomatisasi tugas pengumpulan dan pembersihan data berulang. Bagi saya, perangkat lunak yang bermanfaat adalah yang memangkas waktu kerja manual dan membuat informasi mudah diakses.
+            </p>
+          </div>
+
+          <!-- Ringkasan Keahlian Berkelompok (5 Kolom, Tanpa Kartu Berulang 01-04) -->
+          <div data-reveal class="lg:col-span-5 surface-card rounded-2xl p-5 border border-theme space-y-4">
+            <h3 class="font-semibold text-sm text-theme-primary pb-2 border-b border-theme">Keahlian &amp; Lingkup Teknis</h3>
+            
+            <div class="space-y-3 text-xs">
+              <div>
+                <span class="font-semibold text-theme-primary block">Frontend Web</span>
+                <p class="text-theme-muted mt-0.5">HTML5 Semantik, CSS3, Tailwind CSS, JavaScript ES6+, WebRTC, Canvas API.</p>
+              </div>
+
+              <div class="pt-2 border-t border-theme-light">
+                <span class="font-semibold text-theme-primary block">UI/UX &amp; Prototyping</span>
+                <p class="text-theme-muted mt-0.5">Figma, perancangan User Flow, wireframing responsif untuk desktop dan mobile.</p>
+              </div>
+
+              <div class="pt-2 border-t border-theme-light">
+                <span class="font-semibold text-theme-primary block">Python &amp; Otomasi Data</span>
+                <p class="text-theme-muted mt-0.5">Python 3, ekstraksi data publik (Requests/BeautifulSoup), rekapitulasi CSV/Excel.</p>
+              </div>
+
+              <div class="pt-2 border-t border-theme-light">
+                <span class="font-semibold text-theme-primary block">Alur Kerja &amp; Deployment</span>
+                <p class="text-theme-muted mt-0.5">Git, GitHub Pages, Vercel, VS Code, audit Chrome DevTools.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SECTION 3: LAYANAN (SATU BARIS UTAMA + DAFTAR PENDUKUNG RAPAT)
+         ====================================================================== -->
+    <section id="layanan" class="surface-main py-14 sm:py-20">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6">
+        <div data-reveal class="mb-10">
+          <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight text-theme-primary">Layanan</h2>
+          <p class="text-theme-muted text-sm mt-2 max-w-xl">
+            Setiap layanan memiliki hasil akhir yang disebutkan sejak awal sebelum pengerjaan dimulai.
+          </p>
+        </div>
+
+        <div class="space-y-6">
+          <!-- 1. Layanan Utama: Baris Lebar Web Development -->
+          <div data-reveal class="surface-card rounded-2xl p-6 sm:p-8 border-2 border-[#8E1B2C]">
+            <div class="flex flex-col md:flex-row md:items-start justify-between gap-4 mb-4 pb-4 border-b border-theme">
+              <div>
+                <span class="font-mono text-xs font-semibold text-crimson ">Fokus Utama</span>
+                <h3 class="text-xl sm:text-2xl font-semibold text-theme-primary mt-1">Web Development</h3>
+              </div>
+              <p class="text-xs sm:text-sm text-theme-muted max-w-md">
+                Pembuatan landing page untuk penawaran produk, profil usaha UMKM, maupun antarmuka aplikasi web berbasis browser yang ringan dan mobile-friendly.
+              </p>
+            </div>
+
+            <!-- Deliverables Konkret -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs text-theme-primary">
+              <div class="flex items-start gap-2">
+                <span class="text-crimson font-semibold mt-0.5">&bull;</span>
+                <span><strong>Landing Page Konversi:</strong> Tampilan cepat dengan tombol tindakan WhatsApp yang terintegrasi.</span>
+              </div>
+              <div class="flex items-start gap-2">
+                <span class="text-crimson font-semibold mt-0.5">&bull;</span>
+                <span><strong>Website Profil Usaha:</strong> Rincian paket layanan, katalog produk, dan formulir kontak rapi.</span>
+              </div>
+              <div class="flex items-start gap-2">
+                <span class="text-crimson font-semibold mt-0.5">&bull;</span>
+                <span><strong>Fitur Web Mandiri:</strong> Implementasi interaktif seperti kamera WebRTC atau Canvas API.</span>
+              </div>
+              <div class="flex items-start gap-2">
+                <span class="text-crimson font-semibold mt-0.5">&bull;</span>
+                <span><strong>Panduan Hosting:</strong> Pendampingan publikasi ke GitHub Pages, Vercel, atau domain Anda.</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 2 & 3: Dua Layanan Pendukung dalam Grid Ramping -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <!-- UI/UX -->
+            <div data-reveal class="surface-card rounded-2xl p-6 border border-theme flex flex-col justify-between card-lift">
+              <div>
+                <span class="font-mono text-xs text-theme-muted font-medium">Layanan Pendukung</span>
+                <h3 class="text-lg font-semibold text-theme-primary mt-1 mb-2">UI/UX &amp; Prototyping</h3>
+                <p class="text-xs text-theme-muted leading-relaxed mb-4">
+                  Perancangan kerangka antarmuka dan prototipe interaktif di Figma untuk menguji tata letak sebelum mulai menulis kode.
+                </p>
+                <ul class="text-xs space-y-1.5 text-theme-primary">
+                  <li>&bull; Pemetaan alur perjalanan pengguna (User Flow)</li>
+                  <li>&bull; Wireframe kerangka halaman terstruktur</li>
+                  <li>&bull; Prototype Figma yang dapat diklik langsung</li>
+                </ul>
+              </div>
+            </div>
+
+            <!-- Python Automation -->
+            <div data-reveal class="surface-card rounded-2xl p-6 border border-theme flex flex-col justify-between card-lift">
+              <div>
+                <span class="font-mono text-xs text-theme-muted font-medium">Layanan Pendukung</span>
+                <h3 class="text-lg font-semibold text-theme-primary mt-1 mb-2">Automasi Python</h3>
+                <p class="text-xs text-theme-muted leading-relaxed mb-4">
+                  Pembuatan skrip Python mandiri untuk mengumpulkan data katalog publik dan menyusun rekap laporan spreadsheet tanpa salin-tempel manual.
+                </p>
+                <ul class="text-xs space-y-1.5 text-theme-primary">
+                  <li>&bull; Pengumpulan data web publik terjadwal</li>
+                  <li>&bull; Pembersihan data inkonsisten dan deduplikasi</li>
+                  <li>&bull; Ekspor file CSV atau Excel siap pakai</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Catatan Estimasi Lugas -->
+        <p data-reveal class="text-xs text-theme-muted mt-6 text-center">
+          Biaya menyesuaikan tingkat kesulitan dan kebutuhan spesifik proyek. Hubungi untuk estimasi awal tanpa ikatan.
+        </p>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SECTION 4: PROYEK & PROTOTYPE VISUAL (JUJUR & DAPAT DIUJI LANGSUNG)
+         ====================================================================== -->
+    <section id="proyek" class="surface-alt py-14 sm:py-20 border-y border-theme">
       <div class="max-w-5xl mx-auto px-4 sm:px-6">
         <div data-reveal class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
           <div>
             <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight text-theme-primary">Karya &amp; Prototype</h2>
             <p class="text-theme-muted text-sm mt-1 max-w-lg">
-              Setiap kartu memuat pratinjau yang bisa dicoba langsung tanpa membuka halaman lain.
+              Setiap kartu memuat pratinjau yang bisa dicoba langsung. Tanpa membuka halaman lain.
             </p>
           </div>
 
-          <!-- Filter Kategori -->
+          <!-- Filter Kategori (dengan atribut ARIA) -->
           <div class="flex flex-wrap gap-2" role="group" aria-label="Filter kategori proyek">
-            <button type="button" class="filter-btn active px-4 py-2 rounded-lg font-mono text-xs" data-filter="all" aria-pressed="true">Semua</button>
-            <button type="button" class="filter-btn px-4 py-2 rounded-lg font-mono text-xs" data-filter="web" aria-pressed="false">Web</button>
-            <button type="button" class="filter-btn px-4 py-2 rounded-lg font-mono text-xs" data-filter="uiux" aria-pressed="false">UI/UX</button>
-            <button type="button" class="filter-btn px-4 py-2 rounded-lg font-mono text-xs" data-filter="python" aria-pressed="false">Python</button>
+            <button type="button" class="filter-btn active px-3.5 py-1.5 rounded-lg font-mono text-xs" data-filter="all" aria-pressed="true">Semua</button>
+            <button type="button" class="filter-btn px-3.5 py-1.5 rounded-lg font-mono text-xs" data-filter="web" aria-pressed="false">Web</button>
+            <button type="button" class="filter-btn px-3.5 py-1.5 rounded-lg font-mono text-xs" data-filter="uiux" aria-pressed="false">UI/UX</button>
+            <button type="button" class="filter-btn px-3.5 py-1.5 rounded-lg font-mono text-xs" data-filter="python" aria-pressed="false">Python</button>
           </div>
         </div>
 
@@ -689,14 +670,14 @@
         <!-- Galeri: satu proyek unggulan + grid. Diisi oleh JavaScript dari array projects. -->
         <div id="projectsGrid" class="space-y-6">
           <noscript>
-            <div class="surface-card rounded-xl p-6 border border-theme space-y-4">
+            <div class="surface-card rounded-2xl p-5 border border-theme space-y-4">
               <h3 class="font-semibold text-base text-theme-primary">Daftar proyek</h3>
-              <p class="text-xs text-theme-muted">Pratinjau interaktif membutuhkan JavaScript. Berikut ringkasan tiap proyek.</p>
-              <ul class="editorial-list space-y-3 text-xs">
-                <li><span class="font-semibold text-theme-primary">Web Photobooth &amp; Strip Generator</span> &mdash; <span class="text-theme-muted">Strip foto di browser dengan WebRTC dan Canvas API.</span></li>
-                <li><span class="font-semibold text-theme-primary">Landing Page Kopi Seduh Nusantara</span> &mdash; <span class="text-theme-muted">Halaman penawaran dengan pesan WhatsApp yang disusun dari pilihan pengunjung.</span></li>
-                <li><span class="font-semibold text-theme-primary">Katalog &amp; Inventaris Ringan UMKM</span> &mdash; <span class="text-theme-muted">Pemantauan stok dengan status yang langsung berubah.</span></li>
-                <li><span class="font-semibold text-theme-primary">Pipeline Scraping &amp; Otomasi Data</span> &mdash; <span class="text-theme-muted">Alur Python untuk merapikan data mentah menjadi CSV.</span></li>
+              <p class="text-xs text-theme-muted">Pratinjau interaktif membutuhkan JavaScript. Berikut ringkasan proyek unggulan:</p>
+              <ul class="space-y-3 text-xs">
+                <li><span class="font-semibold text-theme-primary">1. KRONIK — Editorial Multi-Agent Research &amp; Dossier Workspace</span><p class="text-theme-muted">Next.js 16 + Supabase pgvector Hybrid RAG + Vercel AI SDK v7 (Live di kronik-dossier.vercel.app).</p></li>
+                <li><span class="font-semibold text-theme-primary">2. LEDGERGUARD — Idempotent Payment Ledger &amp; Webhook Chaos Studio</span><p class="text-theme-muted">Double-entry integer accounting, Idempotency-Key concurrency guard, HMAC-SHA256 &amp; DLQ replay (Live di ledgerguard-iota.vercel.app).</p></li>
+                <li><span class="font-semibold text-theme-primary">3. Next Editorial AI Starter Kit</span><p class="text-theme-muted">Boilerplate open-source Next.js 16 dengan keamanan produksi &amp; Editorial UI.</p></li>
+                <li><span class="font-semibold text-theme-primary">4. Web Photobooth &amp; Strip Generator</span><p class="text-theme-muted">Strip foto di browser dengan WebRTC dan Canvas API.</p></li>
               </ul>
             </div>
           </noscript>
@@ -705,295 +686,132 @@
     </section>
 
     <!-- ======================================================================
-         SECTION 3: LAYANAN
+         SECTION 5: ALUR KERJA (TIMELINE VERTIKAL TUNGGAL)
          ====================================================================== -->
-    <section id="layanan" class="surface-main py-16 sm:py-20">
-      <div class="max-w-5xl mx-auto px-4 sm:px-6">
-        <div data-reveal class="mb-8">
-          <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight text-theme-primary">Layanan</h2>
-          <p class="text-theme-muted text-sm mt-2 max-w-xl">
-            Setiap layanan menyebutkan hasil akhirnya sejak awal sebelum pengerjaan dimulai.
-          </p>
-        </div>
-
-        <div class="space-y-6">
-          <!-- 1. Layanan Utama: Web Development -->
-          <div data-reveal class="surface-card rounded-2xl p-6 sm:p-8 border-2 border-[#8E1B2C]">
-            <div class="flex flex-col md:flex-row md:items-start justify-between gap-4 mb-4 pb-4 border-b border-theme">
-              <div>
-                <span class="font-mono text-xs font-semibold text-crimson">Fokus utama</span>
-                <h3 class="text-xl sm:text-2xl font-semibold text-theme-primary mt-1">Web Development</h3>
-              </div>
-              <p class="text-xs sm:text-sm text-theme-muted max-w-md">
-                Landing page penawaran produk, website profil UMKM, dan aplikasi web berbasis browser yang ringan di ponsel.
-              </p>
-            </div>
-
-            <ul class="editorial-list grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs text-theme-primary">
-              <li><strong>Landing Page Konversi:</strong> Satu halaman ringan dengan tombol pesan WhatsApp yang sudah terisi.</li>
-              <li><strong>Website Profil Usaha:</strong> Rincian paket layanan, katalog produk, dan formulir kontak.</li>
-              <li><strong>Fitur Web Mandiri:</strong> Fitur interaktif di browser seperti kamera WebRTC atau Canvas API.</li>
-              <li><strong>Panduan Hosting:</strong> Pendampingan publikasi ke GitHub Pages, Vercel, atau domain Anda.</li>
-            </ul>
-          </div>
-
-          <!-- 2 & 3: Dua Layanan Pendukung -->
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <div data-reveal class="surface-card rounded-xl p-6 border border-theme flex flex-col justify-between card-lift">
-              <div>
-                <span class="font-mono text-xs text-theme-muted font-medium">Layanan pendukung</span>
-                <h3 class="text-lg font-semibold text-theme-primary mt-1 mb-2">UI/UX &amp; Prototyping</h3>
-                <p class="text-xs text-theme-muted leading-relaxed mb-4">
-                  Kerangka antarmuka dan prototipe Figma yang bisa diklik untuk menguji alur halaman sebelum masuk tahap coding.
-                </p>
-                <ul class="editorial-list text-xs space-y-2 text-theme-primary">
-                  <li>Pemetaan alur pengguna (User Flow)</li>
-                  <li>Wireframe halaman untuk desktop dan ponsel</li>
-                  <li>Prototype Figma yang bisa diklik langsung</li>
-                </ul>
-              </div>
-            </div>
-
-            <div data-reveal class="surface-card rounded-xl p-6 border border-theme flex flex-col justify-between card-lift">
-              <div>
-                <span class="font-mono text-xs text-theme-muted font-medium">Layanan pendukung</span>
-                <h3 class="text-lg font-semibold text-theme-primary mt-1 mb-2">Automasi Python</h3>
-                <p class="text-xs text-theme-muted leading-relaxed mb-4">
-                  Skrip Python mandiri untuk mengambil data katalog publik dan menyusun rekap spreadsheet tanpa salin-tempel manual.
-                </p>
-                <ul class="editorial-list text-xs space-y-2 text-theme-primary">
-                  <li>Pengambilan data web publik terjadwal</li>
-                  <li>Pembersihan data inkonsisten dan deduplikasi</li>
-                  <li>Ekspor file CSV atau Excel siap pakai</li>
-                </ul>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <p data-reveal class="text-xs text-theme-muted mt-6 text-center">
-          Biaya menyesuaikan lingkup proyek. Hubungi untuk estimasi awal tanpa ikatan.
-        </p>
-      </div>
-    </section>
-
-    <!-- ======================================================================
-         SECTION 4: TENTANG SAYA & KEAHLIAN
-         ====================================================================== -->
-    <section id="tentang" class="surface-alt py-16 sm:py-20 border-y border-theme">
-      <div class="max-w-5xl mx-auto px-4 sm:px-6">
-        <h2 data-reveal class="text-2xl sm:text-3xl font-semibold tracking-tight text-theme-primary mb-8">Tentang Saya</h2>
-
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          <!-- Narasi Personal (7 Kolom) -->
-          <div data-reveal class="lg:col-span-7 space-y-4 text-sm text-theme-primary leading-relaxed">
-            <p>
-              Saya <strong>Azriel Aria Wirata Nugraha</strong>, mahasiswa Sistem dan Teknologi Informasi di <strong>Universitas 17 Agustus 1945 (UNTAG) Surabaya</strong>.
-            </p>
-            <p class="text-theme-muted">
-              Saya menulis halaman web secara langsung dengan HTML semantik, CSS, dan JavaScript tanpa framework berat, sehingga file tetap kecil dan mudah dirawat.
-            </p>
-            <p class="text-theme-muted">
-              Untuk pekerjaan data yang berulang, saya membuat skrip Python yang mengambil, membersihkan, dan mengekspor data ke CSV atau Excel sekali jalan.
-            </p>
-            <div class="pt-3 border-t border-theme flex items-center gap-3">
-              <svg viewBox="0 0 120 120" class="w-8 h-8 shrink-0" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                <path d="M49 42C39 42 32 45 27 50C33 49 39 49 45 52Z" class="logo-a-accent" stroke-width="0" />
-                <path d="M71 42C81 42 88 45 93 50C87 49 81 49 75 52Z" class="logo-a-accent" stroke-width="0" />
-                <path d="M60 12L22 106H37L60 48L83 106H98L60 12Z" class="logo-a-primary" />
-                <circle cx="60" cy="76" r="2.5" class="logo-a-accent" stroke-width="0" />
-              </svg>
-              <p class="text-xs text-theme-muted">
-                Monogram "A" di pojok atas menggabungkan bentuk tombak Sarissa, jambul Korintus, dan sinar Vergina sebagai penanda karya saya.
-              </p>
-            </div>
-          </div>
-
-          <!-- Ringkasan Keahlian (5 Kolom) -->
-          <div data-reveal class="lg:col-span-5 surface-card rounded-xl p-6 border border-theme space-y-4">
-            <h3 class="font-semibold text-sm text-theme-primary pb-2 border-b border-theme">Keahlian &amp; Alat Kerja</h3>
-
-            <div class="space-y-3 text-xs">
-              <div>
-                <span class="font-semibold text-theme-primary block">Frontend Web</span>
-                <p class="text-theme-muted mt-1">HTML5 Semantik, CSS3, Tailwind CSS, JavaScript ES6+, WebRTC, Canvas API.</p>
-              </div>
-
-              <div class="pt-3 border-t border-theme-light">
-                <span class="font-semibold text-theme-primary block">UI/UX &amp; Prototyping</span>
-                <p class="text-theme-muted mt-1">Figma, User Flow, wireframing desktop dan mobile.</p>
-              </div>
-
-              <div class="pt-3 border-t border-theme-light">
-                <span class="font-semibold text-theme-primary block">Python &amp; Otomasi Data</span>
-                <p class="text-theme-muted mt-1">Python 3, Requests, BeautifulSoup, ekspor CSV/Excel.</p>
-              </div>
-
-              <div class="pt-3 border-t border-theme-light">
-                <span class="font-semibold text-theme-primary block">Deployment &amp; Audit</span>
-                <p class="text-theme-muted mt-1">Git, GitHub Pages, Vercel, VS Code, Chrome DevTools.</p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ======================================================================
-         SECTION 5: ALUR KERJA
-         ====================================================================== -->
-    <section id="alur-kerja" class="surface-main py-16 sm:py-20">
+    <section id="alur-kerja" class="surface-main py-14 sm:py-20">
       <div class="max-w-4xl mx-auto px-4 sm:px-6">
         <div data-reveal class="mb-10 text-center sm:text-left">
           <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight text-theme-primary">Alur Kerja</h2>
           <p class="text-theme-muted text-sm mt-2 max-w-lg">
-            Empat tahap pengerjaan dari kesepakatan awal sampai halaman siap dibuka.
+            Empat tahapan pengerjaan yang terstruktur agar progres pekerjaan berjalan jelas dan tepat waktu.
           </p>
         </div>
 
-        <ol class="relative pl-6 sm:pl-8 border-l border-theme space-y-8 ml-2 sm:ml-4">
-          <li data-reveal class="relative">
-            <span class="absolute -left-[31px] sm:-left-[39px] top-1 w-4 h-4 rounded-full bg-crimson border-4 border-[var(--bg-main)]" aria-hidden="true"></span>
+        <!-- Timeline Vertikal Sederhana -->
+        <div class="relative pl-6 sm:pl-8 border-l border-theme space-y-8 ml-2 sm:ml-4">
+          <!-- Step 1 -->
+          <div data-reveal class="relative">
+            <span class="absolute -left-[31px] sm:-left-[39px] top-1 w-4 h-4 rounded-full bg-crimson border-4 border-[var(--bg-main)]"></span>
             <div>
-              <span class="font-mono text-xs font-semibold text-crimson block mb-1">Tahap 1</span>
+              <span class="font-mono text-xs font-semibold text-crimson block mb-0.5">Tahap 1</span>
               <h3 class="font-semibold text-base text-theme-primary">Konsultasi Kebutuhan &amp; Kesepakatan</h3>
               <p class="text-xs sm:text-sm text-theme-muted mt-1 leading-relaxed">
-                Membahas tujuan website, fitur yang diperlukan, tenggat waktu, dan estimasi biaya sebelum pengerjaan dimulai.
+                Diskusi tujuan website, fitur yang diperlukan, tenggat waktu pengerjaan, dan estimasi biaya yang disepakati bersama.
               </p>
             </div>
-          </li>
+          </div>
 
-          <li data-reveal class="relative">
-            <span class="absolute -left-[31px] sm:-left-[39px] top-1 w-4 h-4 rounded-full bg-crimson border-4 border-[var(--bg-main)]" aria-hidden="true"></span>
+          <!-- Step 2 -->
+          <div data-reveal class="relative">
+            <span class="absolute -left-[31px] sm:-left-[39px] top-1 w-4 h-4 rounded-full bg-crimson border-4 border-[var(--bg-main)]"></span>
             <div>
-              <span class="font-mono text-xs font-semibold text-crimson block mb-1">Tahap 2</span>
+              <span class="font-mono text-xs font-semibold text-crimson block mb-0.5">Tahap 2</span>
               <h3 class="font-semibold text-base text-theme-primary">Penyusunan Desain &amp; Penulisan Kode</h3>
               <p class="text-xs sm:text-sm text-theme-muted mt-1 leading-relaxed">
-                Menyusun kerangka antarmuka lalu mengimplementasikan kode secara bertahap dengan tautan pratinjau yang bisa dicek berkala.
+                Pembuatan kerangka antarmuka (wireframe) dan implementasi kode secara bertahap dengan pratinjau langsung yang dapat dicek berkala.
               </p>
             </div>
-          </li>
+          </div>
 
-          <li data-reveal class="relative">
-            <span class="absolute -left-[31px] sm:-left-[39px] top-1 w-4 h-4 rounded-full bg-crimson border-4 border-[var(--bg-main)]" aria-hidden="true"></span>
+          <!-- Step 3 -->
+          <div data-reveal class="relative">
+            <span class="absolute -left-[31px] sm:-left-[39px] top-1 w-4 h-4 rounded-full bg-crimson border-4 border-[var(--bg-main)]"></span>
             <div>
-              <span class="font-mono text-xs font-semibold text-crimson block mb-1">Tahap 3</span>
+              <span class="font-mono text-xs font-semibold text-crimson block mb-0.5">Tahap 3</span>
               <h3 class="font-semibold text-base text-theme-primary">Uji Coba Bersama &amp; Penyesuaian</h3>
               <p class="text-xs sm:text-sm text-theme-muted mt-1 leading-relaxed">
-                Memeriksa tampilan di layar ponsel dan laptop, memperbaiki detail teks atau gambar, dan menguji setiap tombol.
+                Pemeriksaan tampilan di layar ponsel dan laptop, perbaikan detail teks/gambar, dan penyesuaian fungsionalitas.
               </p>
             </div>
-          </li>
+          </div>
 
-          <li data-reveal class="relative">
-            <span class="absolute -left-[31px] sm:-left-[39px] top-1 w-4 h-4 rounded-full bg-crimson border-4 border-[var(--bg-main)]" aria-hidden="true"></span>
+          <!-- Step 4 -->
+          <div data-reveal class="relative">
+            <span class="absolute -left-[31px] sm:-left-[39px] top-1 w-4 h-4 rounded-full bg-crimson border-4 border-[var(--bg-main)]"></span>
             <div>
-              <span class="font-mono text-xs font-semibold text-crimson block mb-1">Tahap 4</span>
+              <span class="font-mono text-xs font-semibold text-crimson block mb-0.5">Tahap 4</span>
               <h3 class="font-semibold text-base text-theme-primary">Publikasi (Live) &amp; Serah Terima</h3>
               <p class="text-xs sm:text-sm text-theme-muted mt-1 leading-relaxed">
-                Website dipublikasikan ke hosting pilihan Anda atau skrip diserahkan lengkap dengan petunjuk pemakaian.
+                Website dipublikasikan online ke server/hosting pilihan Anda atau skrip diserahkan lengkap dengan petunjuk pemakaian.
               </p>
             </div>
-          </li>
-        </ol>
+          </div>
+        </div>
       </div>
     </section>
 
     <!-- ======================================================================
-         SECTION 6: FAQ (TRANSISI GRID-TEMPLATE-ROWS 240MS)
+         SECTION 6: FAQ (ACCORDION BERSIH TANPA PANEL BERLEBIHAN)
          ====================================================================== -->
-    <section id="faq" class="surface-alt py-16 sm:py-20 border-y border-theme">
+    <section id="faq" class="surface-alt py-14 sm:py-20 border-y border-theme">
       <div class="max-w-4xl mx-auto px-4 sm:px-6">
         <div data-reveal class="mb-8 text-center sm:text-left">
           <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight text-theme-primary">Pertanyaan yang Sering Diajukan</h2>
           <p class="text-theme-muted text-sm mt-1 max-w-lg">
-            Waktu pengerjaan, revisi, pembayaran, dan hal yang perlu disiapkan sebelum mulai.
+            Informasi mengenai waktu pengerjaan, sistem revisi, dan proses publikasi website.
           </p>
         </div>
 
         <div data-reveal class="divide-y divide-theme border-y border-theme">
           <!-- FAQ 1 -->
           <div class="py-4">
-            <button type="button" class="faq-btn w-full min-h-[44px] flex items-center justify-between text-left gap-4 font-semibold text-sm sm:text-base text-theme-primary hover:text-crimson transition-colors" aria-expanded="false" aria-controls="faq-ans-1">
+            <button type="button" class="faq-btn w-full flex items-center justify-between text-left gap-4 font-semibold text-sm sm:text-base text-theme-primary hover:text-crimson transition-colors" aria-expanded="false" aria-controls="faq-ans-1">
               <span>Berapa lama estimasi pengerjaan website atau skrip automasi?</span>
-              <span class="faq-icon text-theme-muted shrink-0" aria-hidden="true">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+              <span class="faq-icon text-theme-muted shrink-0 transition-transform duration-200">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
               </span>
             </button>
-            <div id="faq-ans-1" class="faq-panel">
-              <div>
-                <p class="pt-3 text-xs sm:text-sm text-theme-muted leading-relaxed">
-                  Untuk landing page responsif atau website profil usaha, waktu pengerjaan berkisar antara 3 sampai 7 hari kerja. Untuk skrip automasi data Python, waktu pengerjaan berkisar 2 sampai 5 hari kerja tergantung sumber data yang diolah.
-                </p>
-              </div>
+            <div id="faq-ans-1" class="faq-content hidden pt-3 text-xs sm:text-sm text-theme-muted leading-relaxed">
+              Untuk landing page responsif atau website profil usaha, waktu pengerjaan berkisar antara 3 sampai 7 hari kerja. Untuk skrip automasi data Python, waktu pengerjaan berkisar 2 sampai 5 hari kerja tergantung sumber data yang diolah.
             </div>
           </div>
 
           <!-- FAQ 2 -->
           <div class="py-4">
-            <button type="button" class="faq-btn w-full min-h-[44px] flex items-center justify-between text-left gap-4 font-semibold text-sm sm:text-base text-theme-primary hover:text-crimson transition-colors" aria-expanded="false" aria-controls="faq-ans-2">
+            <button type="button" class="faq-btn w-full flex items-center justify-between text-left gap-4 font-semibold text-sm sm:text-base text-theme-primary hover:text-crimson transition-colors" aria-expanded="false" aria-controls="faq-ans-2">
               <span>Bagaimana ketentuan revisi setelah proyek selesai?</span>
-              <span class="faq-icon text-theme-muted shrink-0" aria-hidden="true">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+              <span class="faq-icon text-theme-muted shrink-0 transition-transform duration-200">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
               </span>
             </button>
-            <div id="faq-ans-2" class="faq-panel">
-              <div>
-                <p class="pt-3 text-xs sm:text-sm text-theme-muted leading-relaxed">
-                  Setiap proyek mencakup penyesuaian minor gratis (seperti pergantian teks, gambar, atau perbaikan bug tampilan) selama 14 hari kerja setelah situs aktif atau file diserahkan.
-                </p>
-              </div>
+            <div id="faq-ans-2" class="faq-content hidden pt-3 text-xs sm:text-sm text-theme-muted leading-relaxed">
+              Setiap proyek mencakup penyesuaian minor gratis (seperti pergantian teks, gambar, atau perbaikan bug tampilan) selama 14 hari kerja setelah situs aktif atau file diserahkan.
             </div>
           </div>
 
           <!-- FAQ 3 -->
           <div class="py-4">
-            <button type="button" class="faq-btn w-full min-h-[44px] flex items-center justify-between text-left gap-4 font-semibold text-sm sm:text-base text-theme-primary hover:text-crimson transition-colors" aria-expanded="false" aria-controls="faq-ans-3">
+            <button type="button" class="faq-btn w-full flex items-center justify-between text-left gap-4 font-semibold text-sm sm:text-base text-theme-primary hover:text-crimson transition-colors" aria-expanded="false" aria-controls="faq-ans-3">
               <span>Bagaimana skema pembayaran yang digunakan?</span>
-              <span class="faq-icon text-theme-muted shrink-0" aria-hidden="true">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+              <span class="faq-icon text-theme-muted shrink-0 transition-transform duration-200">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
               </span>
             </button>
-            <div id="faq-ans-3" class="faq-panel">
-              <div>
-                <p class="pt-3 text-xs sm:text-sm text-theme-muted leading-relaxed">
-                  Untuk kerja sama langsung, pembayaran memakai skema termin: uang muka (DP) 30%&ndash;50% di awal sebagai komitmen pengerjaan, dan pelunasan dibayarkan setelah hasil final teruji di staging preview.
-                </p>
-              </div>
+            <div id="faq-ans-3" class="faq-content hidden pt-3 text-xs sm:text-sm text-theme-muted leading-relaxed">
+              Untuk kerja sama langsung, pembayaran memakai skema termin: uang muka (DP) 30%&ndash;50% di awal sebagai komitmen pengerjaan, dan pelunasan dibayarkan setelah hasil final teruji di staging preview.
             </div>
           </div>
 
           <!-- FAQ 4 -->
           <div class="py-4">
-            <button type="button" class="faq-btn w-full min-h-[44px] flex items-center justify-between text-left gap-4 font-semibold text-sm sm:text-base text-theme-primary hover:text-crimson transition-colors" aria-expanded="false" aria-controls="faq-ans-4">
+            <button type="button" class="faq-btn w-full flex items-center justify-between text-left gap-4 font-semibold text-sm sm:text-base text-theme-primary hover:text-crimson transition-colors" aria-expanded="false" aria-controls="faq-ans-4">
               <span>Apakah dibantu proses publikasi (hosting) sampai website bisa dibuka?</span>
-              <span class="faq-icon text-theme-muted shrink-0" aria-hidden="true">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+              <span class="faq-icon text-theme-muted shrink-0 transition-transform duration-200">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
               </span>
             </button>
-            <div id="faq-ans-4" class="faq-panel">
-              <div>
-                <p class="pt-3 text-xs sm:text-sm text-theme-muted leading-relaxed">
-                  Ya, dibantu hingga website aktif. Saya dapat membantu publikasi ke GitHub Pages, Vercel, maupun menghubungkannya ke alamat domain (.com, .id, dll) milik Anda.
-                </p>
-              </div>
-            </div>
-          </div>
-
-          <!-- FAQ 5 (baru, R3) -->
-          <div class="py-4">
-            <button type="button" class="faq-btn w-full min-h-[44px] flex items-center justify-between text-left gap-4 font-semibold text-sm sm:text-base text-theme-primary hover:text-crimson transition-colors" aria-expanded="false" aria-controls="faq-ans-5">
-              <span>Apa yang perlu saya siapkan sebelum mulai?</span>
-              <span class="faq-icon text-theme-muted shrink-0" aria-hidden="true">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
-              </span>
-            </button>
-            <div id="faq-ans-5" class="faq-panel">
-              <div>
-                <p class="pt-3 text-xs sm:text-sm text-theme-muted leading-relaxed">
-                  Cukup gambaran tujuan website atau data yang ingin diolah, serta materi dasar seperti daftar layanan, kontak, dan foto jika ada. Jika belum lengkap, kita susun bersama saat tahap konsultasi awal.
-                </p>
-              </div>
+            <div id="faq-ans-4" class="faq-content hidden pt-3 text-xs sm:text-sm text-theme-muted leading-relaxed">
+              Ya, dibantu hingga website aktif. Saya dapat membantu publikasi ke GitHub Pages, Vercel, maupun menghubungkannya ke alamat domain (.com, .id, dll) milik Anda.
             </div>
           </div>
         </div>
@@ -1001,23 +819,23 @@
     </section>
 
     <!-- ======================================================================
-         SECTION 7: KONTAK
+         SECTION 7: KONTAK (PINTU MASUK UTAMA 3)
          ====================================================================== -->
-    <footer id="kontak" class="bg-[#1E1714] text-[#F7F2E9] border-t border-[#3E322B] pt-16 pb-12">
+    <footer id="kontak" class="bg-[#1E1714] text-[#F7F2E9] border-t border-[#3E322B] pt-14 pb-12">
       <div class="max-w-5xl mx-auto px-4 sm:px-6">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 pb-12 border-b border-[#3E322B]">
-
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 pb-12 border-b border-[#3E322B]">
+          
           <!-- Sisi Kiri: Pesan Personal & Akses WhatsApp / Email (6 Kolom) -->
           <div class="lg:col-span-6 space-y-5">
             <div>
-              <span class="font-mono text-xs text-[#D4B088] block mb-1">Hubungi langsung</span>
+              <span class="font-mono text-xs text-[#D4B088]  block mb-1">Hubungi Langsung</span>
               <h2 class="text-2xl sm:text-3xl font-semibold text-[#F7F2E9]">
                 Ingin berdiskusi mengenai proyek web atau automasi?
               </h2>
             </div>
 
             <p class="text-xs sm:text-sm text-[#C7B9AE] leading-relaxed">
-              Sampaikan gambaran situs, kendala pengolahan data, atau fitur yang ingin Anda kembangkan. Anda bisa mengirim pesan lewat WhatsApp atau formulir di samping.
+              Sampaikan gambaran situs, kendala pengolahan data, atau fitur yang ingin Anda kembangkan. Anda bisa mengirim pesan via WhatsApp atau formulir pesan di samping.
             </p>
 
             <div class="pt-2">
@@ -1026,7 +844,7 @@
                 href="#"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="press inline-flex items-center gap-2 min-h-[44px] px-5 py-3 rounded-lg bg-[#8E1B2C] hover:bg-[#731422] text-[#F7F2E9] font-semibold text-xs sm:text-sm transition-colors"
+                class="inline-flex items-center gap-2.5 px-5 py-3 rounded-xl bg-[#8E1B2C] hover:bg-[#731422] text-[#F7F2E9] font-semibold text-xs sm:text-sm transition-colors"
               >
                 <svg class="w-4 h-4 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true">
                   <path d="M20.52 3.48A11.86 11.86 0 0 0 12.07 0C5.5 0 .16 5.34.16 11.91c0 2.1.55 4.15 1.59 5.95L0 24l6.31-1.65a11.88 11.88 0 0 0 5.76 1.47h.01c6.57 0 11.91-5.34 11.91-11.91 0-3.18-1.24-6.17-3.47-8.43ZM12.08 21.8h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.89 6.99c0 5.46-4.44 9.89-9.89 9.89Zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.07.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.19 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35Z"/>
@@ -1035,45 +853,33 @@
               </a>
             </div>
 
-            <div class="pt-2 text-xs text-[#C7B9AE] space-y-2">
-              <div class="flex flex-wrap items-center gap-3">
-                <p>Email: <a id="directEmailLink" href="mailto:azrielaria@gmail.com" class="u-link u-tight text-[#D4B088]">azrielaria@gmail.com</a></p>
-                <button
-                  type="button"
-                  id="copyEmailBtn"
-                  class="inline-flex items-center gap-2 min-h-[44px] px-3 py-2 rounded-lg border border-[#3E322B] bg-[#261E1A] text-[#F7F2E9] hover:border-[#D4B088] font-mono text-xs transition-colors"
-                >
-                  <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
-                  <span>Salin email</span>
-                </button>
-              </div>
-              <p>GitHub: <a href="https://github.com/AzrielAria" target="_blank" rel="noopener noreferrer" class="u-link u-tight text-[#D4B088]">github.com/AzrielAria</a></p>
+            <div class="pt-2 text-xs text-[#C7B9AE] space-y-1">
+              <p>Email: <a id="directEmailLink" href="#" class="text-[#D4B088] underline">azrielaria@gmail.com</a></p>
+              <p>GitHub: <a href="https://github.com/AzrielAria" target="_blank" rel="noopener noreferrer" class="text-[#D4B088] underline">github.com/AzrielAria</a></p>
             </div>
           </div>
 
-          <!-- Sisi Kanan: Formulir Ringkas dengan Validasi Inline (6 Kolom) -->
+          <!-- Sisi Kanan: Formulir Ringkas (6 Kolom) -->
           <div class="lg:col-span-6">
-            <form id="inquiryForm" novalidate class="p-6 rounded-xl bg-[#261E1A] border border-[#3E322B] space-y-4">
-              <span class="font-mono text-xs text-[#D4B088] block">Formulir pesan</span>
+            <form id="inquiryForm" class="p-5 sm:p-6 rounded-2xl bg-[#261E1A] border border-[#3E322B] space-y-4">
+              <span class="font-mono text-xs text-[#D4B088] block mb-1">Formulir Pesan</span>
 
               <div>
-                <label for="clientName" class="block font-mono text-[11px] text-[#C7B9AE] mb-1">Nama atau instansi</label>
+                <label for="clientName" class="block font-mono text-[11px] text-[#C7B9AE] mb-1">Nama atau Instansi</label>
                 <input
                   type="text"
                   id="clientName"
                   required
-                  aria-describedby="errClientName"
                   placeholder="Nama Anda / Usaha"
-                  class="w-full min-h-[44px] px-4 py-2 rounded-lg bg-[#1E1714] border border-[#3E322B] text-xs text-[#F7F2E9] placeholder-[#9B8D84] focus:border-[#D4B088]"
+                  class="w-full px-3.5 py-2 rounded-xl bg-[#1E1714] border border-[#3E322B] text-xs text-[#F7F2E9] placeholder-[#7A6B63] focus:border-[#D4B088]"
                 />
-                <p id="errClientName" class="hidden text-xs text-[#F2A7B2] mt-1" role="alert"></p>
               </div>
 
               <div>
-                <label for="projectType" class="block font-mono text-[11px] text-[#C7B9AE] mb-1">Kebutuhan proyek</label>
+                <label for="projectType" class="block font-mono text-[11px] text-[#C7B9AE] mb-1">Kebutuhan Proyek</label>
                 <select
                   id="projectType"
-                  class="w-full min-h-[44px] px-4 py-2 rounded-lg bg-[#1E1714] border border-[#3E322B] text-xs text-[#F7F2E9] focus:border-[#D4B088]"
+                  class="w-full px-3.5 py-2 rounded-xl bg-[#1E1714] border border-[#3E322B] text-xs text-[#F7F2E9] focus:border-[#D4B088]"
                 >
                   <option value="Landing Page Bisnis">Landing Page Bisnis</option>
                   <option value="Website Profil Usaha / UMKM">Website Profil Usaha / UMKM</option>
@@ -1084,22 +890,20 @@
               </div>
 
               <div>
-                <label for="projectBrief" class="block font-mono text-[11px] text-[#C7B9AE] mb-1">Gambaran kebutuhan</label>
+                <label for="projectBrief" class="block font-mono text-[11px] text-[#C7B9AE] mb-1">Gambaran Kebutuhan</label>
                 <textarea
                   id="projectBrief"
                   rows="3"
                   required
-                  aria-describedby="errProjectBrief"
                   placeholder="Ceritakan ringkas kebutuhan website atau proses kerja yang ingin dipermudah..."
-                  class="w-full px-4 py-3 rounded-lg bg-[#1E1714] border border-[#3E322B] text-xs text-[#F7F2E9] placeholder-[#9B8D84] focus:border-[#D4B088]"
+                  class="w-full px-3.5 py-2 rounded-xl bg-[#1E1714] border border-[#3E322B] text-xs text-[#F7F2E9] placeholder-[#7A6B63] focus:border-[#D4B088]"
                 ></textarea>
-                <p id="errProjectBrief" class="hidden text-xs text-[#F2A7B2] mt-1" role="alert"></p>
               </div>
 
               <div class="pt-1 flex flex-wrap gap-2">
                 <button
                   type="submit"
-                  class="flex-1 min-h-[44px] py-3 px-4 rounded-lg bg-[#8E1B2C] hover:bg-[#731422] text-[#F7F2E9] font-semibold text-xs transition-colors flex items-center justify-center gap-2"
+                  class="flex-1 py-2.5 px-4 rounded-xl bg-[#8E1B2C] hover:bg-[#731422] text-[#F7F2E9] font-semibold text-xs transition-colors flex items-center justify-center gap-1.5"
                 >
                   <span>Kirim ke WhatsApp</span>
                 </button>
@@ -1107,23 +911,19 @@
                 <button
                   type="button"
                   id="emailDraftBtn"
-                  class="min-h-[44px] py-3 px-4 rounded-lg border border-[#3E322B] text-[#D4B088] hover:border-[#D4B088] font-medium text-xs transition-colors flex items-center justify-center gap-2"
+                  class="py-2.5 px-3.5 rounded-xl border border-[#3E322B] text-[#D4B088] hover:border-[#D4B088] font-medium text-xs transition-colors flex items-center justify-center gap-1.5"
                   title="Buka aplikasi email Anda"
                 >
                   <span>Draft Email</span>
                 </button>
               </div>
-
-              <p class="font-mono text-[11px] text-[#C7B9AE]">
-                Pesan akan dibuka di aplikasi WhatsApp Anda untuk diperiksa sebelum dikirim.
-              </p>
             </form>
           </div>
         </div>
 
         <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[#C7B9AE]">
           <p>&copy; <span id="currentYear"></span> Azriel Aria Wirata Nugraha.</p>
-          <p class="font-mono text-[11px] text-[#D4B088]">Surabaya &middot; STI UNTAG</p>
+          <p class="font-mono text-[11px] text-[#D4B088]">Surabaya &bull; STI UNTAG</p>
         </div>
       </div>
     </footer>
@@ -1142,7 +942,7 @@
           </div>
           <h3 id="modalTitle" class="text-xl font-semibold text-theme-primary"></h3>
         </div>
-        <button id="closeModalBtn" type="button" class="touch-target p-2 rounded-lg border border-theme text-theme-primary hover:border-crimson" aria-label="Tutup detail proyek">
+        <button id="closeModalBtn" type="button" class="touch-target p-1.5 rounded-lg border border-theme text-theme-primary hover:border-crimson" aria-label="Tutup detail proyek">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
         </button>
       </div>
@@ -1157,19 +957,19 @@
 
       <div class="text-xs sm:text-sm leading-relaxed">
         <div id="panel-ringkasan" class="tabpanel space-y-3" role="tabpanel" aria-labelledby="tab-ringkasan">
-          <div class="p-4 rounded-lg bg-crimson-soft border border-[#8E1B2C]/20">
+          <div class="p-3.5 rounded-xl bg-crimson-soft border border-[#8E1B2C]/20">
             <p class="font-mono text-[11px] font-semibold text-crimson mb-1">Masalah yang diangkat</p>
             <p id="modalProblem" class="text-theme-primary"></p>
           </div>
-          <div class="p-4 rounded-lg bg-camel-soft border border-[#C19A6B]/30">
+          <div class="p-3.5 rounded-xl bg-camel-soft border border-[#C19A6B]/30">
             <p class="font-mono text-[11px] font-semibold text-theme-primary mb-1">Solusi yang dirancang</p>
             <p id="modalSolution" class="text-theme-primary"></p>
           </div>
           <div>
             <p class="font-mono text-[11px] font-semibold text-theme-muted mb-2">Fitur utama</p>
-            <ul id="modalFeatures" class="editorial-list space-y-2 text-theme-primary text-xs"></ul>
+            <ul id="modalFeatures" class="space-y-1.5 text-theme-primary text-xs"></ul>
           </div>
-          <div id="modalStack" class="flex flex-wrap gap-2"></div>
+          <div id="modalStack" class="flex flex-wrap gap-1.5"></div>
         </div>
 
         <div id="panel-cara" class="tabpanel" role="tabpanel" aria-labelledby="tab-cara" hidden>
@@ -1190,11 +990,11 @@
 
       <div class="pt-4 mt-4 border-t border-theme flex flex-wrap items-center justify-between gap-3">
         <div class="flex items-center gap-2">
-          <button type="button" id="prevProjectBtn" class="dbtn inline-flex items-center gap-2">
+          <button type="button" id="prevProjectBtn" class="dbtn inline-flex items-center gap-1.5">
             <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M15 5l-7 7 7 7"/></svg>
             <span>Sebelumnya</span>
           </button>
-          <button type="button" id="nextProjectBtn" class="dbtn inline-flex items-center gap-2">
+          <button type="button" id="nextProjectBtn" class="dbtn inline-flex items-center gap-1.5">
             <span>Berikutnya</span>
             <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
           </button>
@@ -1207,28 +1007,14 @@
     </div>
   </div>
 
-  <!-- Notifikasi Toast -->
-  <div id="toast" class="toast" role="status" aria-live="polite" aria-atomic="true"></div>
-
-  <!-- Tombol Ke Atas (muncul setelah scroll 600px) -->
-  <button
-    id="toTopBtn"
-    type="button"
-    class="to-top touch-target px-3 rounded-lg border border-theme surface-card text-theme-primary hover:border-[#C19A6B]"
-    aria-label="Kembali ke atas"
-    title="Kembali ke atas"
-  >
-    <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7"/></svg>
-  </button>
-
-  <!-- Tombol WhatsApp Mobile -->
+  <!-- Tombol WhatsApp Mobile (Hanya di layar kecil, tenang tanpa pulse) -->
   <div class="fixed bottom-5 right-5 z-30 sm:hidden">
     <a
       id="mobileWaFab"
       href="#"
       target="_blank"
       rel="noopener noreferrer"
-      class="flex items-center gap-2 min-h-[44px] px-4 py-2 rounded-full bg-[#8E1B2C] border border-[#C19A6B] text-[#F7F2E9] font-semibold text-xs shadow-lg"
+      class="flex items-center gap-2 px-3.5 py-2.5 rounded-full bg-[#8E1B2C] border border-[#C19A6B] text-[#F7F2E9] font-semibold text-xs shadow-lg"
       aria-label="Kirim pesan WhatsApp"
     >
       <svg class="w-4 h-4 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true">
@@ -1239,11 +1025,11 @@
   </div>
 
   <!-- ========================================================================
-       JAVASCRIPT TUNGGAL (IIFE)
+       JAVASCRIPT DENGAN SITE_CONFIG TERPUSAT & KONTEN JUJUR
        ======================================================================== -->
   <script>
     (function () {
-      // 1. KONFIGURASI TUNGGAL (TIDAK DIUBAH)
+      // 1. OBJEK KONFIGURASI TUNGGAL (SUMBER DATA SEMUA LINK & TEKS)
       const SITE_CONFIG = {
         name: 'Azriel Aria Wirata Nugraha',
         whatsapp: '6285163114969',
@@ -1252,8 +1038,7 @@
         github: 'https://github.com/AzrielAria',
       };
 
-      const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
+      // Tautkan nomor WA & Email ke tombol DOM
       function getWhatsAppUrl(msg) {
         const text = msg || 'Halo Azriel Aria, saya ingin berdiskusi mengenai proyek web / automasi.';
         return `https://wa.me/${SITE_CONFIG.whatsapp}?text=${encodeURIComponent(text)}`;
@@ -1272,31 +1057,9 @@
         directEmailLink.textContent = SITE_CONFIG.email;
       }
 
+      // Tahun Copyright Dinamis
       const yearEl = document.getElementById('currentYear');
       if (yearEl) yearEl.textContent = new Date().getFullYear();
-
-      // 1b. NOTIFIKASI TOAST & SALIN EMAIL
-      const toastEl = document.getElementById('toast');
-      let toastTimer = null;
-      function showToast(msg) {
-        if (!toastEl) return;
-        toastEl.textContent = msg;
-        toastEl.classList.add('is-visible');
-        clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => toastEl.classList.remove('is-visible'), 2500);
-      }
-
-      const copyEmailBtn = document.getElementById('copyEmailBtn');
-      if (copyEmailBtn) {
-        copyEmailBtn.addEventListener('click', async () => {
-          try {
-            await navigator.clipboard.writeText(SITE_CONFIG.email);
-            showToast('Email disalin: ' + SITE_CONFIG.email);
-          } catch (e) {
-            showToast('Gagal menyalin otomatis. Salin manual: ' + SITE_CONFIG.email);
-          }
-        });
-      }
 
       // 2. SISTEM TEMA TERANG / GELAP
       const htmlEl = document.documentElement;
@@ -1327,6 +1090,7 @@
       if (themeToggleBtn) {
         themeToggleBtn.addEventListener('click', () => {
           const isDark = htmlEl.getAttribute('data-theme') === 'dark';
+          // Tahan transisi sesaat agar warna tidak beranimasi di seluruh halaman
           htmlEl.classList.add('theme-switching');
           applyTheme(isDark ? 'light' : 'dark');
           requestAnimationFrame(() => requestAnimationFrame(() => htmlEl.classList.remove('theme-switching')));
@@ -1355,71 +1119,123 @@
         }
       }
 
-      if (mobileMenuBtn) mobileMenuBtn.addEventListener('click', () => toggleMobileMenu());
+      if (mobileMenuBtn) {
+        mobileMenuBtn.addEventListener('click', () => toggleMobileMenu());
+      }
       document.querySelectorAll('.mobile-link').forEach((link) => {
         link.addEventListener('click', () => toggleMobileMenu(true));
       });
 
-      // 3a. TOGGLE BIO (SINGKAT / PANJANG)
-      const bioTabs = document.querySelectorAll('.bio-tab');
-      const bioShort = document.getElementById('bioShort');
-      const bioLong = document.getElementById('bioLong');
-      if (bioTabs.length && bioShort && bioLong) {
-        bioTabs.forEach((tab) => {
-          tab.addEventListener('click', () => {
-            const mode = tab.getAttribute('data-bio');
-            bioTabs.forEach((t) => t.setAttribute('aria-pressed', String(t === tab)));
-            bioShort.hidden = mode !== 'short';
-            bioLong.hidden = mode !== 'long';
-          });
-        });
-      }
-
-      // 3b. CUPLIKAN STRIP PHOTOBOOTH DI HERO
-      const heroCanvas = document.getElementById('heroStripCanvas');
-      if (heroCanvas) {
-        let heroCol = '#8E1B2C';
-        const drawHeroStrip = () => {
-          const x = heroCanvas.getContext('2d');
-          x.fillStyle = heroCol;
-          x.fillRect(0, 0, 96, 276);
-          for (let i = 0; i < 3; i++) {
-            const y = 10 + i * 88;
-            x.fillStyle = ['#C19A6B', '#8E1B2C', '#5A4D46'][i];
-            x.fillRect(10, y, 76, 76);
-            x.fillStyle = '#F7F2E9';
-            x.beginPath(); x.arc(48, y + 30, 12, 0, Math.PI * 2); x.fill();
-            x.beginPath(); x.ellipse(48, y + 76, 24, 20, 0, Math.PI, Math.PI * 2); x.fill();
-          }
-        };
-        drawHeroStrip();
-        const heroSwatches = document.querySelectorAll('.hero-sw');
-        heroSwatches.forEach((b) => b.addEventListener('click', () => {
-          heroCol = b.dataset.c;
-          heroSwatches.forEach((o) => {
-            o.setAttribute('aria-pressed', o === b);
-            o.style.outline = o === b ? '2px solid var(--accent-camel)' : '';
-            o.style.outlineOffset = o === b ? '2px' : '';
-          });
-          drawHeroStrip();
-        }));
-        if (heroSwatches[0]) {
-          heroSwatches[0].style.outline = '2px solid var(--accent-camel)';
-          heroSwatches[0].style.outlineOffset = '2px';
-        }
-      }
-
-      // 4. DATA PROYEK: satu sumber untuk kartu, modal, dan pratinjau
+﻿      // 4. DATA PROYEK: satu sumber untuk kartu, modal, dan pratinjau
+      //    status: 'Live Production' | 'Open Source' | 'Prototype' | 'Konsep'
       const projects = [
+        {
+          id: 'kronik-dossier',
+          title: 'KRONIK — Editorial Multi-Agent Research & Dossier Workspace',
+          subtitle: 'Ruang kerja riset AI 4-tahap (Planner, Hybrid RAG pgvector + FTS, Critic, Editorial Synthesizer) dengan sitasi klik-highlight anti-halusinasi.',
+          status: 'Live Production',
+          kind: 'prototype-nyata',
+          categoryLabel: 'Fullstack AI &bull; Next.js 16 &bull; pgvector',
+          categories: ['web', 'uiux'],
+          featured: true,
+          problem: 'Sebagian besar aplikasi riset AI hanya berupa chatbot wrapper yang rentan halusinasi, sulit diaudit sumbernya, dan membakar token dengan memasukkan seluruh dokumen sekaligus.',
+          solution: 'Pipeline multi-agent 4 tahap over live Server-Sent Events (SSE) dengan persetujuan outline Human-in-the-Loop, Hybrid Search (pgvector HNSW + Postgres FTS RRF k=60), audit klaim oleh Critic Agent, dan publikasi bergaya majalah editorial.',
+          highlights: [
+            'Hybrid RAG menggabungkan cosine similarity pgvector 768-dim dan full-text search Postgres via Reciprocal Rank Fusion (k=60) dalam fungsi RPC SECURITY INVOKER agar RLS tetap ditegakkan.',
+            'Citation Guard otomatis memverifikasi setiap penanda [1]..[N], membuang sitasi fiktif sebelum revisi disimpan, dan menyorot paragraf sumber asli dengan offset karakter presisi.',
+            'Keamanan berlapis: SSRF DNS & private IPv4/IPv6 blocker untuk URL ingest, cek magic bytes %PDF-, validasi Zod .strict(), HttpOnly SSR cookie via Next.js 16 proxy.ts, dan CSP/HSTS headers.'
+          ],
+          features: [
+            '1-Click Live Recruiter Demo tanpa login wall.',
+            'Ingest PDF (per halaman via unpdf), Markdown, catatan, dan URL publik anti-SSRF.',
+            'Human-in-the-Loop (HITL) outline editor & live 4-stage SSE execution trace.',
+            'Export Markdown, Print-to-PDF, Revision Switcher, dan Public Share Edition (/d/[slug]).'
+          ],
+          snippet: `// Reciprocal Rank Fusion (k = 60) + Citation Hallucination Guard
+export function verifyAndSanitizeCitations(markdown, citations) {
+  const validKeys = new Set(citations.map((c) => c.key));
+  const sanitized = markdown.replace(/\\[(\\d+)\\](?!\\()/g, (m, num) =>
+    validKeys.has(Number(num)) ? m : ''
+  );
+  return sanitized;
+}`,
+          limits: 'Live Demo berjalan pada Deterministic Hybrid RAG Parity Mode (tanpa perlu API key); sambungkan Supabase & Gemini API Key lewat .env untuk persistensi & LLM penuh.',
+          liveUrl: 'https://kronik-dossier.vercel.app',
+          demoFile: 'https://kronik-dossier.vercel.app/workspace/d0000000-0000-4000-8000-000000000001',
+          codeUrl: 'https://github.com/AzrielAria/kronik-dossier',
+          stack: ['Next.js 16', 'TypeScript', 'Vercel AI SDK v7', 'Supabase pgvector', 'GSAP + Lenis', 'Vitest']
+        },
+        {
+          id: 'ledgerguard',
+          title: 'LEDGERGUARD — Idempotent Payment Ledger & Webhook Chaos Studio',
+          subtitle: 'Simulasi infrastruktur pembayaran fintech: akuntansi double-entry integer, anti double-charge 5x klik serentak, HMAC-SHA256, dan Dead-Letter Queue replay.',
+          status: 'Live Production',
+          kind: 'prototype-nyata',
+          categoryLabel: 'Fintech Backend &bull; Concurrency &bull; Security',
+          categories: ['web'],
+          featured: false,
+          problem: 'Sistem pembayaran nyata sering mengalami double-charge akibat klik ganda/retry jaringan, saldo meleset akibat floating-point, dan kehilangan event saat webhook partner sedang HTTP 500.',
+          solution: 'Mesin akuntansi double-entry berbasis integer minor units (Σ debit + credit = 0) dengan promise-coalesced Idempotency-Key + SHA-256 payload fingerprinting, tanda tangan webhook HMAC-SHA256 (timingSafeEqual), exponential backoff, dan 1-click DLQ replay.',
+          highlights: [
+            '10 request serentak (Promise.all) dengan Idempotency-Key yang sama digabungkan ke 1 commit atomik — 9 sisanya menerima replay tanpa memotong saldo ganda.',
+            'Penggunaan ulang Idempotency-Key dengan nominal berbeda langsung ditolak HTTP 422 (SHA-256 fingerprint mismatch).',
+            'Dilengkapi Interactive Chaos Simulator di browser: uji 5x Double-Click Attack, Webhook 500 Storm ke DLQ, dan mutasi 1-byte HMAC Tamper langsung.'
+          ],
+          features: [
+            'Interactive Chaos Simulator 1-klik langsung di /studio.',
+            'Postgres ACID RPC (SELECT ... FOR UPDATE urutan UUID anti-deadlock) + strict RLS.',
+            'Verifikasi HMAC-SHA256 constant-time (crypto.timingSafeEqual) dengan toleransi replay 300 detik.',
+            '10/10 automated Vitest concurrency, overdraft, dan cryptographic tamper tests.'
+          ],
+          snippet: `// Constant-time HMAC-SHA256 verification (Stripe-style t=<unix>,v1=<sig>)
+const expected = createHmac('sha256', secret)
+  .update(\`\${timestamp}.\${payload}\`, 'utf8')
+  .digest('hex');
+const valid = timingSafeEqual(Buffer.from(provided), Buffer.from(expected));`,
+          limits: 'Mode sandbox menggunakan in-memory engine yang identik dengan Postgres ACID RPC di supabase/migrations agar rekruter bisa langsung menjalankan Chaos Simulator tanpa setup database.',
+          liveUrl: 'https://ledgerguard-iota.vercel.app/studio',
+          demoFile: 'https://ledgerguard-iota.vercel.app/studio',
+          codeUrl: 'https://github.com/AzrielAria/ledgerguard',
+          stack: ['Next.js 16', 'TypeScript', 'PostgreSQL ACID', 'HMAC-SHA256', 'Vitest']
+        },
+        {
+          id: 'next-editorial-ai-starter',
+          title: 'Next Editorial AI Starter Kit',
+          subtitle: 'Boilerplate open-source siap produksi: Next.js 16, Editorial UI (GSAP + Lenis), Supabase SSR proxy, CSP/HSTS, SSRF Guard, Rate Limiter, dan CI.',
+          status: 'Open Source',
+          kind: 'prototype-nyata',
+          categoryLabel: 'Open Source &bull; Architecture Template',
+          categories: ['web', 'uiux'],
+          featured: false,
+          problem: 'Memulai proyek Fullstack modern sering menghabiskan 2–3 hari pertama hanya untuk mengulang konfigurasi keamanan header, cookie SSR, validasi env, dan sinkronisasi animasi scroll.',
+          solution: 'Template bersih hasil ekstraksi proyek flagship dengan pemisahan layer Controller–Service–Repository, security headers lengkap, SSRF IPv4/IPv6 guard, sliding-window rate limiter, dan GitHub Actions CI.',
+          highlights: [
+            'Menggunakan Next.js 16 proxy.ts untuk refresh sesi @supabase/ssr dengan flag cookie HttpOnly, SameSite=Lax, dan Secure.',
+            'Sinkronisasi single-loop GSAP ticker + Lenis (autoRaf: false, lagSmoothing(0)) yang patuh prefers-reduced-motion.',
+            'Dilengkapi Vitest 5 native tsconfigPaths dan GitHub Actions CI siap pakai.'
+          ],
+          features: [
+            'Palet Minimalist Editorial + 5 UI State primitives aksesibel WCAG AA.',
+            'Header keamanan produksi (CSP, HSTS, X-Frame-Options: DENY, nosniff).',
+            'Drop-in SSRF URL Guard & Sliding-Window Rate Limiter.'
+          ],
+          snippet: `// Single-loop GSAP ticker driving Lenis smooth scroll
+gsap.ticker.add((time) => lenisRef.current?.lenis?.raf(time * 1000));
+gsap.ticker.lagSmoothing(0);`,
+          limits: 'Template fondasi murni tanpa logika domain bisnis agar mudah di-clone untuk SaaS, proyek klien, maupun hackathon.',
+          demoFile: '',
+          codeUrl: 'https://github.com/AzrielAria/next-editorial-ai-starter',
+          stack: ['Next.js 16', 'Tailwind v4', 'Supabase SSR', 'GSAP + Lenis', 'GitHub Actions']
+        },
         {
           id: 'photobooth-web',
           title: 'Web Photobooth & Strip Generator',
           subtitle: 'Strip foto di browser: kamera langsung, hitung mundur, dan unduh PNG tanpa unggahan.',
           status: 'Konsep',
           kind: 'simulasi',
-          categoryLabel: 'Web &middot; Canvas API',
+          categoryLabel: 'Web &bull; Canvas API',
           categories: ['web', 'uiux'],
-          featured: true,
+          featured: false,
           problem: 'Penyelenggara acara pop-up membutuhkan photobooth instan yang bisa langsung diakses lewat browser tanpa instalasi aplikasi tambahan dari app store.',
           solution: 'Aplikasi photobooth web mandiri dengan akses kamera, hitungan mundur otomatis, pilihan warna dan bentuk bingkai, serta ekspor strip PNG langsung di sisi klien.',
           highlights: [
@@ -1456,7 +1272,7 @@ stream.getTracks().forEach((t) => t.stop()); // lampu kamera mati`,
           subtitle: 'Halaman penawaran dengan pesan WhatsApp yang disusun dari pilihan pengunjung.',
           status: 'Konsep',
           kind: 'simulasi',
-          categoryLabel: 'Web &middot; UI/UX',
+          categoryLabel: 'Web &bull; UI/UX',
           categories: ['web', 'uiux'],
           featured: false,
           problem: 'Banyak pelaku usaha kopi lokal mengandalkan akun media sosial yang terpencar tanpa tautan pemesanan terpusat yang informatif.',
@@ -1491,7 +1307,7 @@ function buildMessage(name, qty) {
           subtitle: 'Pantau stok bahan baku dengan status yang langsung berubah saat angka diubah.',
           status: 'Konsep',
           kind: 'simulasi',
-          categoryLabel: 'Web &middot; UI/UX',
+          categoryLabel: 'Web &bull; UI/UX',
           categories: ['web', 'uiux'],
           featured: false,
           problem: 'Staf operasional usaha mikro sering kesulitan melacak stok yang menipis karena software pergudangan bawaan terlalu rumit dioperasikan.',
@@ -1525,7 +1341,7 @@ const restock = items.filter((i) => i.status !== 'Tersedia').length;`,
           subtitle: 'Alur Python yang merapikan data mentah menjadi baris bersih siap ekspor CSV.',
           status: 'Konsep',
           kind: 'simulasi',
-          categoryLabel: 'Python &middot; Data Automation',
+          categoryLabel: 'Python &bull; Data Automation',
           categories: ['python'],
           featured: false,
           problem: 'Penyusunan rekap harga pasar kompetitor memakan jam kerja mingguan staf dan berisiko tinggi terjadi kesalahan entri manual.',
@@ -1561,8 +1377,9 @@ with open("harga.csv", "w", newline="") as f:
         }
       ];
 
-      // 4a. Cek berkas demo penuh (HEAD)
+      // 4a. Cek berkas demo penuh (HEAD). Tautan live URL eksternal langsung aktif.
       projects.forEach((p) => {
+        if (p.liveUrl) { p.demoOk = true; return; }
         p.demoOk = false;
         if (!p.demoFile) return;
         (async () => {
@@ -1579,9 +1396,44 @@ with open("harga.csv", "w", newline="") as f:
         });
       }
 
-      // 4b. Sampul SVG wireframe (16:10)
+      // 4b. Sampul SVG wireframe (16:10, tanpa gambar atau font eksternal, warna ikut tema)
       const S = 'stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"';
       const COVERS = {
+        'kronik-dossier': {
+          label: 'Wireframe split-pane KRONIK: panel trace 4 agen di kiri dan dossier editorial dengan sitasi merah yang tersorot di kanan.',
+          svg: `<rect class="draw" pathLength="1" x="18" y="18" width="284" height="164" rx="8" fill="var(--bg-card)" ${S}/>
+            <path d="M18 42H302M126 42V182" fill="none" ${S}/>
+            <rect x="28" y="54" width="88" height="20" rx="3" fill="var(--accent-crimson-soft)" stroke="var(--accent-crimson)" stroke-width="1.5"/>
+            <rect x="28" y="82" width="88" height="20" rx="3" fill="var(--bg-card)" ${S}/>
+            <rect x="28" y="110" width="88" height="20" rx="3" fill="var(--bg-card)" ${S}/>
+            <rect x="28" y="138" width="88" height="20" rx="3" fill="var(--accent-camel-soft)" ${S}/>
+            <path d="M142 60h110M142 74h140M142 86h124M142 104h136M142 116h92" fill="none" ${S}/>
+            <rect x="240" y="109" width="18" height="12" rx="2" fill="var(--accent-crimson)"/>
+            <rect x="142" y="134" width="144" height="36" rx="4" fill="var(--accent-crimson-soft)" stroke="var(--accent-crimson)" stroke-width="1.5"/>
+            <path d="M152 148h88M152 158h112" fill="none" ${S}/>`
+        },
+        'ledgerguard': {
+          label: 'Wireframe LEDGERGUARD: saldo akun integer, aliran double-entry debit kredit seimbang, dan antrean webhook DLQ.',
+          svg: `<rect class="draw" pathLength="1" x="18" y="18" width="284" height="164" rx="8" fill="var(--bg-card)" ${S}/>
+            <rect x="30" y="32" width="120" height="44" rx="5" fill="var(--accent-camel-soft)" ${S}/>
+            <rect x="170" y="32" width="120" height="44" rx="5" fill="var(--bg-card)" ${S}/>
+            <path d="M42 48h48M42 62h68M182 48h52M182 62h64" fill="none" ${S}/>
+            <path d="M150 54h20M164 49l6 5-6 5" fill="none" stroke="var(--accent-crimson)" stroke-width="2" stroke-linecap="round"/>
+            <rect x="30" y="92" width="260" height="26" rx="4" fill="var(--accent-crimson-soft)" stroke="var(--accent-crimson)" stroke-width="1.5"/>
+            <path d="M42 105h92M220 105h58" fill="none" ${S}/>
+            <rect x="30" y="128" width="260" height="38" rx="4" fill="var(--bg-card)" ${S}/>
+            <circle cx="46" cy="147" r="5" fill="#4F7A5A"/>
+            <path d="M60 143h104M60 153h72M232 147h44" fill="none" ${S}/>`
+        },
+        'next-editorial-ai-starter': {
+          label: 'Wireframe arsitektur modular Next Editorial AI Starter dengan layer proxy, security headers, dan desain editorial.',
+          svg: `<rect class="draw" pathLength="1" x="24" y="20" width="272" height="160" rx="8" fill="var(--bg-card)" ${S}/>
+            <rect x="40" y="36" width="240" height="30" rx="4" fill="var(--accent-crimson-soft)" stroke="var(--accent-crimson)" stroke-width="1.5"/>
+            <path d="M54 51h96M228 51h36" fill="none" ${S}/>
+            <rect x="40" y="78" width="114" height="84" rx="4" fill="var(--accent-camel-soft)" ${S}/>
+            <rect x="166" y="78" width="114" height="84" rx="4" fill="var(--bg-card)" ${S}/>
+            <path d="M52 98h64M52 114h84M52 130h56M178 98h68M178 114h82M178 130h60" fill="none" ${S}/>`
+        },
         'landing-umkm': {
           label: 'Wireframe halaman produk kopi di layar ponsel: judul, tiga kartu varian biji, dan tombol pesan, dengan gelembung pesan di sampingnya.',
           svg: `<rect class="draw" pathLength="1" x="112" y="10" width="96" height="180" rx="12" fill="var(--bg-card)" ${S}/>
@@ -1638,8 +1490,48 @@ with open("harga.csv", "w", newline="") as f:
       const DEMOS = {};
       const rp = (n) => 'Rp ' + n.toLocaleString('id-ID');
       const mkBtn = (label, cls, attrs) => `<button type="button" class="dbtn ${cls || ''}" ${attrs || ''}>${label}</button>`;
+      const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-      // Landing kopi
+      // KRONIK mini-preview: klik sitasi [1]/[2] untuk melihat sorotan bukti sumber asli
+      DEMOS['kronik-dossier'] = (el) => {
+        const CITES = {
+          1: { src: 'Contoh Sumber · Catatan Evaluasi', rrf: '0.0361', quote: 'Pencarian gabungan kata kunci dan makna membantu menjaga kode error dan istilah spesifik tetap ditemukan bersama paragraf konteksnya.' },
+          2: { src: 'Contoh Sumber · Audit Sitasi', rrf: '0.0342', quote: 'Pemeriksaan sitasi menghapus nomor rujukan yang tidak memiliki potongan sumber cocok sebelum draf disimpan.' }
+        };
+        let active = 1;
+        el.innerHTML = `<p class="dlabel">Pratinjau Dossier (Data Contoh) &bull; Klik sitasi</p>
+          <p class="mt-2 text-xs leading-relaxed text-theme-primary">Pencarian gabungan menjaga kecocokan kata kunci sekaligus konteks ${mkBtn('[1]', 'chip !min-h-0 !py-0.5 !px-1.5 font-mono text-[11px]', 'data-c="1" aria-pressed="true"')} dan setiap klaim ditautkan ke potongan bukti sebelum terbit ${mkBtn('[2]', 'chip !min-h-0 !py-0.5 !px-1.5 font-mono text-[11px]', 'data-c="2" aria-pressed="false"')}.</p>
+          <div class="msgbox mt-2.5 text-xs" aria-live="polite" data-box></div>
+          <div class="flex flex-wrap gap-2 mt-3"><a href="https://kronik-dossier.vercel.app/workspace/d0000000-0000-4000-8000-000000000001" target="_blank" rel="noopener noreferrer" class="dbtn primary flex-1 text-center">Buka Live Studio ↗</a></div>`;
+        const box = el.querySelector('[data-box]'), btns = el.querySelectorAll('[data-c]');
+        const paint = () => {
+          const c = CITES[active];
+          box.innerHTML = `<span class="block font-mono text-[10px] text-crimson mb-1">Bukti [${active}] &bull; ${c.src} &bull; RRF ${c.rrf}</span>&ldquo;${c.quote}&rdquo;`;
+          btns.forEach((b) => b.setAttribute('aria-pressed', +b.dataset.c === active));
+        };
+        btns.forEach((b) => b.addEventListener('click', () => { active = +b.dataset.c; paint(); }));
+        paint();
+        return { destroy() {} };
+      };
+
+      // LEDGERGUARD mini-preview: uji simulasi 5x double-click idempotency
+      DEMOS['ledgerguard'] = (el) => {
+        let fired = false;
+        el.innerHTML = `<p class="dlabel">Simulasi Race Condition &bull; Idempotency-Key</p>
+          <div class="msgbox mt-2 text-xs font-mono" aria-live="polite" data-out>Σ Entries = $0.00 (BALANCED) · Siap uji 5x klik serentak.</div>
+          <div class="flex flex-wrap gap-2 mt-3">${mkBtn('Simulasi 5x Double-Click', 'primary flex-1', 'data-fire')}<a href="https://ledgerguard-iota.vercel.app/studio" target="_blank" rel="noopener noreferrer" class="dbtn">Chaos Studio ↗</a></div>`;
+        const out = el.querySelector('[data-out]'), fire = el.querySelector('[data-fire]');
+        fire.addEventListener('click', () => {
+          fired = !fired;
+          out.textContent = fired
+            ? '5 request paralel → 1 COMMITTED ($150.00), 4 REPLAYED · $0.00 double-charge!'
+            : 'Σ Entries = $0.00 (BALANCED) · Siap uji 5x klik serentak.';
+          fire.textContent = fired ? 'Atur ulang' : 'Simulasi 5x Double-Click';
+        });
+        return { destroy() {} };
+      };
+
+      // Landing kopi: varian + jumlah -> total dan pesan siap salin
       DEMOS['landing-umkm'] = (el) => {
         const V = [['Gayo', 85000], ['Toraja', 90000], ['Bajawa', 80000]];
         let sel = 0, qty = 1, t;
@@ -1669,14 +1561,13 @@ with open("harga.csv", "w", newline="") as f:
           let ok = true;
           try { await navigator.clipboard.writeText(msg); } catch (e) { ok = false; }
           copy.textContent = ok ? 'Tersalin' : 'Salin manual';
-          if (ok) showToast('Pesan WhatsApp disalin.');
           clearTimeout(t); t = setTimeout(() => { copy.textContent = 'Salin pesan'; }, 1500);
         });
         paint();
         return { destroy() { clearTimeout(t); } };
       };
 
-      // Inventaris
+      // Inventaris: tombol + dan - memperbarui status dan ringkasan restok
       DEMOS['katalog-inventaris'] = (el) => {
         const BASE = [['Biji Gayo 1kg', 24], ['Gula aren cair', 8], ['Susu UHT 1L', 0], ['Gelas kertas', 120], ['Sirup vanila', 6]];
         const sOf = (n) => (n === 0 ? 'Habis' : n <= 10 ? 'Terbatas' : 'Tersedia');
@@ -1706,7 +1597,7 @@ with open("harga.csv", "w", newline="") as f:
         return { destroy() {} };
       };
 
-      // Python
+      // Python: data mentah dibersihkan baris demi baris, tabel bersih terbentuk bertahap
       DEMOS['python-automation'] = (el) => {
         const RAW = [['  Gayo ', 'Rp 85.000 '], ['Toraja', ' Rp 90.000'], ['gayo  ', 'Rp 85.000'], ['Bajawa ', 'Rp 80.000 '], ['Paket 5kg', 'Rp 1.250.000 ']];
         let timers = [], busy = false;
@@ -1751,7 +1642,7 @@ with open("harga.csv", "w", newline="") as f:
         return { destroy: stop, pause() { if (busy) reset(); } };
       };
 
-      // Photobooth
+      // Photobooth: kamera nyata bila diizinkan, simulasi bila tidak
       DEMOS['photobooth-web'] = (el) => {
         const COLS = ['#8E1B2C', '#F7F2E9', '#1E1714'], NAMES = ['merah marun', 'gading', 'tinta'];
         const SHAPES = [['Kotak', 2], ['Membulat', 24], ['Lingkaran', 48]];
@@ -1847,7 +1738,7 @@ with open("harga.csv", "w", newline="") as f:
         };
       };
 
-      // 5. GALERI PROYEK
+      // 5. GALERI: satu proyek unggulan + grid, pratinjau di-mount saat terlihat
       const projectsGrid = document.getElementById('projectsGrid');
       const filterBtns = document.querySelectorAll('.filter-btn');
       const filterStatus = document.getElementById('filterStatus');
@@ -1868,7 +1759,7 @@ with open("harga.csv", "w", newline="") as f:
       }
       function cardHtml(p, lead, anim) {
         const stack = p.stack.slice(0, 3).map((t) => `<span class="tag11">${t}</span>`).join('');
-        const cls = `surface-card ${lead ? 'rounded-2xl md:grid md:grid-cols-2 md:gap-8 md:items-center' : 'rounded-xl flex flex-col'} p-6 border border-theme card-lift`;
+        const cls = `surface-card rounded-2xl p-6 border border-theme card-lift ${lead ? 'md:grid md:grid-cols-2 md:gap-8 md:items-center' : 'flex flex-col'}`;
         const attr = anim === 'reveal' ? 'data-reveal' : anim === 'fade' ? 'style="animation: fade var(--dur-1) var(--ease) both"' : '';
         return `<article id="proyek-${p.id}" class="${cls}" ${attr}>
           ${slot(p, lead)}
@@ -1876,8 +1767,8 @@ with open("harga.csv", "w", newline="") as f:
             <div class="flex items-center justify-between gap-2"><span class="font-mono text-xs text-theme-muted">${p.categoryLabel}</span>${badge(p)}</div>
             <h3 class="${lead ? 'text-xl' : 'text-lg'} font-semibold text-theme-primary leading-snug">${p.title}</h3>
             <p class="text-xs sm:text-sm text-theme-muted leading-relaxed">${p.subtitle}</p>
-            <div class="flex flex-wrap gap-2">${stack}</div>
-            <div class="mt-auto pt-2"><button type="button" data-id="${p.id}" class="open-modal-btn dbtn primary" aria-haspopup="dialog">Lihat detail</button></div>
+            <div class="flex flex-wrap gap-1.5">${stack}</div>
+            <div class="mt-auto pt-2 flex flex-wrap items-center gap-2"><button type="button" data-id="${p.id}" class="open-modal-btn dbtn primary" aria-haspopup="dialog">Lihat detail</button>${p.liveUrl ? `<a href="${p.liveUrl}" target="_blank" rel="noopener noreferrer" class="dbtn inline-flex items-center">Live Demo ↗</a>` : ''}${p.codeUrl && p.codeUrl !== 'https://github.com/AzrielAria' ? `<a href="${p.codeUrl}" target="_blank" rel="noopener noreferrer" class="dbtn inline-flex items-center">GitHub</a>` : ''}</div>
           </div></article>`;
       }
 
@@ -1901,6 +1792,7 @@ with open("harga.csv", "w", newline="") as f:
         });
         staggerAndObserve(projectsGrid);
 
+        // Mount pratinjau hanya saat kartu terlihat; hentikan saat keluar layar
         const slots = [...projectsGrid.querySelectorAll('.demo-slot')];
         if (!('IntersectionObserver' in window)) { slots.forEach(mountSlot); return; }
         demoObserver = new IntersectionObserver((entries) => {
@@ -1908,10 +1800,10 @@ with open("harga.csv", "w", newline="") as f:
             const m = mounted.find((x) => x.slot === en.target);
             const cover = en.target.querySelector('.cover');
             if (en.isIntersecting && cover) cover.classList.add('drawn');
-            if (en.isIntersecting && en.intersectionRatio >= 0.35 && !m) mountSlot(en.target);
+            if (en.isIntersecting && en.intersectionRatio >= 0.4 && !m) mountSlot(en.target);
             if (!en.isIntersecting && m && m.inst.pause) m.inst.pause();
           });
-        }, { threshold: [0, 0.35] });
+        }, { threshold: [0, 0.4] });
         slots.forEach((s) => demoObserver.observe(s));
       }
 
@@ -1940,96 +1832,7 @@ with open("harga.csv", "w", newline="") as f:
         });
       });
 
-      // 6a. MODUL SCROLL HALUS (rAF, ease-out, 500-900ms, batal otomatis saat scroll manual)
-      let scrollRaf = null;
-      let navLock = false;
-
-      function cancelSmooth() {
-        if (scrollRaf) { cancelAnimationFrame(scrollRaf); scrollRaf = null; }
-        navLock = false;
-      }
-      window.addEventListener('wheel', cancelSmooth, { passive: true });
-      window.addEventListener('touchstart', cancelSmooth, { passive: true });
-      window.addEventListener('keydown', (e) => {
-        if (['ArrowUp', 'ArrowDown', 'PageUp', 'PageDown', 'Home', 'End', ' '].includes(e.key)) cancelSmooth();
-      });
-
-      function focusTarget(el) {
-        if (!el) return;
-        if (!el.hasAttribute('tabindex')) el.setAttribute('tabindex', '-1');
-        try { el.focus({ preventScroll: true }); } catch (e) { el.focus(); }
-      }
-
-      function smoothTo(targetY, onDone) {
-        cancelSmooth();
-        const maxY = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
-        const dest = Math.min(maxY, Math.max(0, Math.round(targetY)));
-        const startY = window.scrollY;
-        const diff = dest - startY;
-        if (Math.abs(diff) < 2) {
-          window.scrollTo({ top: dest, left: 0, behavior: 'instant' });
-          flushVisibleReveals();
-          if (onDone) onDone();
-          return;
-        }
-        // Tetap jalankan scroll halus saat pengguna mengklik tombol navigasi;
-        // percepat sedikit bila sistem mengaktifkan prefers-reduced-motion.
-        const baseDur = Math.min(850, Math.max(480, Math.round(Math.abs(diff) * 0.45)));
-        const dur = prefersReduced ? Math.min(360, baseDur) : baseDur;
-        const t0 = performance.now();
-        navLock = true;
-        const stepFrame = (now) => {
-          const p = Math.min(1, (now - t0) / dur);
-          const ease = 1 - Math.pow(1 - p, 3);
-          window.scrollTo({ top: startY + diff * ease, left: 0, behavior: 'instant' });
-          if (p < 1) {
-            scrollRaf = requestAnimationFrame(stepFrame);
-          } else {
-            scrollRaf = null;
-            navLock = false;
-            flushVisibleReveals();
-            if (onDone) onDone();
-          }
-        };
-        scrollRaf = requestAnimationFrame(stepFrame);
-      }
-
-      function scrollToSection(id) {
-        const el = document.getElementById(id);
-        if (!el) return;
-        const navLink = navLinks.find((l) => l.getAttribute('href') === `#${id}`);
-        if (navLink) moveIndicator(navLink);
-        else if (id === 'beranda') moveIndicator(null);
-        const y = id === 'beranda' ? 0 : el.getBoundingClientRect().top + window.scrollY - 64;
-        smoothTo(y, () => focusTarget(el));
-      }
-
-      // Tangani semua tautan jangkar internal (#bagian)
-      document.addEventListener('click', (e) => {
-        const a = e.target.closest('a[href^="#"]');
-        if (!a) return;
-        const href = a.getAttribute('href');
-        if (!href || href === '#' || href.startsWith('#proyek-')) return;
-        const id = href.slice(1);
-        const target = document.getElementById(id);
-        if (!target) return;
-        e.preventDefault();
-        scrollToSection(id);
-      });
-
-      // Tombol Ke Atas (muncul setelah scroll 600px)
-      const toTopBtn = document.getElementById('toTopBtn');
-      if (toTopBtn) {
-        const syncTopBtn = () => toTopBtn.classList.toggle('is-visible', window.scrollY > 600);
-        window.addEventListener('scroll', syncTopBtn, { passive: true });
-        syncTopBtn();
-        toTopBtn.addEventListener('click', () => {
-          moveIndicator(null);
-          smoothTo(0, () => focusTarget(document.getElementById('beranda')));
-        });
-      }
-
-      // 6b. MODAL: tab, prev/next, focus trap, deep link #proyek-<id>
+      // 6. MODAL: tab, prev/next, focus trap, deep link #proyek-<id>
       const modal = document.getElementById('caseStudyModal');
       const closeModalBtn = document.getElementById('closeModalBtn');
       const tabs = [...document.querySelectorAll('.tab')];
@@ -2060,7 +1863,7 @@ with open("harga.csv", "w", newline="") as f:
         document.getElementById('modalProblem').textContent = project.problem;
         document.getElementById('modalSolution').textContent = project.solution;
         document.getElementById('modalFeatures').innerHTML = project.features
-          .map((f) => `<li>${f}</li>`).join('');
+          .map((f) => `<li class="flex items-start gap-2"><span class="text-crimson font-semibold">&bull;</span><span>${f}</span></li>`).join('');
         document.getElementById('modalStack').innerHTML = project.stack.map((s) => `<span class="tag11">${s}</span>`).join('');
         document.getElementById('modalHighlights').innerHTML = project.highlights.map((h) => `<li>${h}</li>`).join('');
         document.getElementById('modalCode').textContent = project.snippet;
@@ -2118,7 +1921,6 @@ with open("harga.csv", "w", newline="") as f:
         const btn = e.currentTarget; let ok = true;
         try { await navigator.clipboard.writeText(current.snippet); } catch (err) { ok = false; }
         btn.textContent = ok ? 'Tersalin' : 'Salin manual';
-        if (ok) showToast('Cuplikan kode disalin.');
         setTimeout(() => { btn.textContent = 'Salin kode'; }, 1500);
       });
 
@@ -2136,55 +1938,34 @@ with open("harga.csv", "w", newline="") as f:
         else if (!modal.contains(document.activeElement)) { e.preventDefault(); first.focus(); }
       });
 
-      function routeHash(useSmooth) {
+      function routeHash() {
         const m = /^#proyek-([a-z0-9-]+)$/.exec(location.hash);
         const p = m && projects.find((x) => x.id === m[1]);
-        if (p) {
-          const card = document.getElementById(`proyek-${p.id}`) || document.getElementById('proyek');
-          if (useSmooth && card) {
-            const y = card.getBoundingClientRect().top + window.scrollY - 80;
-            smoothTo(y, () => openModal(p));
-          } else {
-            openModal(p);
-          }
-        } else {
-          closeModal(true);
-        }
+        if (p) openModal(p);
+        else closeModal(true);
       }
-      window.addEventListener('hashchange', () => routeHash(true));
+      window.addEventListener('hashchange', routeHash);
 
-      // 6c. REVEAL SAAT SCROLL (sekali, dengan batas akhir 1 detik bila loncat jauh)
+      // 6b. Motion: reveal saat scroll (sekali), entrance hero, indikator nav
       let revealObserver = null;
       function finishReveal(el) { el.removeAttribute('data-reveal'); el.classList.remove('in'); el.style.removeProperty('--i'); }
-      function triggerReveal(el) {
-        if (!el.hasAttribute('data-reveal')) return;
-        if (revealObserver) revealObserver.unobserve(el);
-        el.classList.add('in');
-        const delay = (parseInt(el.style.getPropertyValue('--i'), 10) || 0) * 60;
-        setTimeout(() => finishReveal(el), 480 + delay + 60);
-      }
       function observeReveal(el) {
         if (prefersReduced || !revealObserver) { finishReveal(el); return; }
         revealObserver.observe(el);
       }
-      function flushVisibleReveals() {
-        const vh = window.innerHeight;
-        document.querySelectorAll('[data-reveal]').forEach((el) => {
-          const rect = el.getBoundingClientRect();
-          if (rect.top < vh * 1.05 && rect.bottom > 0) triggerReveal(el);
-        });
-      }
       if ('IntersectionObserver' in window && !prefersReduced) {
         revealObserver = new IntersectionObserver((entries) => {
-          entries.forEach((en) => { if (en.isIntersecting) triggerReveal(en.target); });
-        }, { rootMargin: '0px 0px -6% 0px', threshold: 0 });
-        // Batas akhir 1 detik setelah berhenti scroll agar tidak ada elemen tertinggal
-        let scrollEndTimer = null;
-        window.addEventListener('scroll', () => {
-          clearTimeout(scrollEndTimer);
-          scrollEndTimer = setTimeout(flushVisibleReveals, 1000);
-        }, { passive: true });
+          entries.forEach((en) => {
+            if (!en.isIntersecting) return;
+            const el = en.target;
+            revealObserver.unobserve(el);
+            el.classList.add('in');
+            const delay = (parseInt(el.style.getPropertyValue('--i'), 10) || 0) * 60;
+            setTimeout(() => finishReveal(el), 480 + delay + 60);
+          });
+        }, { rootMargin: '0px 0px -8% 0px', threshold: 0 });
       }
+      // Stagger maksimal 4 item x 60ms per kelompok saudara
       function staggerAndObserve(root) {
         root.querySelectorAll('[data-reveal]').forEach((el) => {
           const sibs = [...el.parentElement.children].filter((c) => c.hasAttribute('data-reveal'));
@@ -2194,18 +1975,13 @@ with open("harga.csv", "w", newline="") as f:
       }
       staggerAndObserve(document);
 
-      // 6d. INDIKATOR NAV AKTIF
       const navInd = document.getElementById('navInd');
       const navLinks = [...document.querySelectorAll('nav .nav-link')];
       let activeLink = null;
       function moveIndicator(link) {
         if (!navInd) return;
-        navLinks.forEach((l) => {
-          l.classList.toggle('active', l === link);
-          if (l === link) l.setAttribute('aria-current', 'true');
-          else l.removeAttribute('aria-current');
-        });
-        if (!link) { navInd.classList.remove('on'); activeLink = null; return; }
+        navLinks.forEach((l) => { l.classList.toggle('active', l === link); if (l === link) l.setAttribute('aria-current', 'true'); else l.removeAttribute('aria-current'); });
+        if (!link) { navInd.classList.remove('on'); return; }
         activeLink = link;
         navInd.style.transform = `translateX(${link.offsetLeft}px) scaleX(${link.offsetWidth})`;
         navInd.classList.add('on');
@@ -2213,110 +1989,76 @@ with open("harga.csv", "w", newline="") as f:
       if (navInd && 'IntersectionObserver' in window) {
         const sections = navLinks.map((l) => document.querySelector(l.getAttribute('href'))).filter(Boolean);
         const navIO = new IntersectionObserver((entries) => {
-          if (navLock) return;
-          entries.forEach((en) => {
-            if (en.isIntersecting) moveIndicator(navLinks.find((l) => l.getAttribute('href') === `#${en.target.id}`));
-          });
+          entries.forEach((en) => { if (en.isIntersecting) moveIndicator(navLinks.find((l) => l.getAttribute('href') === `#${en.target.id}`)); });
         }, { rootMargin: '-40% 0px -55% 0px', threshold: 0 });
         sections.forEach((s) => navIO.observe(s));
         window.addEventListener('resize', () => { if (activeLink) moveIndicator(activeLink); });
         const hero = document.getElementById('beranda');
-        if (hero) {
-          new IntersectionObserver((en) => {
-            if (!navLock && en[0].isIntersecting) moveIndicator(null);
-          }, { rootMargin: '-40% 0px -55% 0px' }).observe(hero);
-        }
+        if (hero) new IntersectionObserver((en) => { if (en[0].isIntersecting) moveIndicator(null); }, { rootMargin: '-40% 0px -55% 0px' }).observe(hero);
       }
 
-      // Render awal galeri + deep link
+      // 7. Render awal + deep link
       renderProjects('all', 'reveal');
       if (/^#proyek-/.test(location.hash)) {
-        routeHash(true);
+        const sec = document.getElementById('proyek');
+        if (sec) sec.scrollIntoView();
+        routeHash();
       }
 
-      // 7. ACCORDION FAQ (grid-template-rows 240ms)
+      // 7. ACCORDION FAQ
       const faqButtons = document.querySelectorAll('.faq-btn');
       faqButtons.forEach((btn) => {
         btn.addEventListener('click', () => {
-          const panel = document.getElementById(btn.getAttribute('aria-controls'));
+          const content = btn.nextElementSibling;
           const isExpanded = btn.getAttribute('aria-expanded') === 'true';
+          const icon = btn.querySelector('.faq-icon');
 
           faqButtons.forEach((otherBtn) => {
             if (otherBtn !== btn) {
               otherBtn.setAttribute('aria-expanded', 'false');
-              const otherPanel = document.getElementById(otherBtn.getAttribute('aria-controls'));
-              if (otherPanel) otherPanel.classList.remove('is-open');
+              otherBtn.nextElementSibling.classList.add('hidden');
+              const otherIcon = otherBtn.querySelector('.faq-icon');
+              if (otherIcon) otherIcon.style.transform = 'rotate(0deg)';
             }
           });
 
-          btn.setAttribute('aria-expanded', String(!isExpanded));
-          if (panel) panel.classList.toggle('is-open', !isExpanded);
+          if (isExpanded) {
+            btn.setAttribute('aria-expanded', 'false');
+            content.classList.add('hidden');
+            if (icon) icon.style.transform = 'rotate(0deg)';
+          } else {
+            btn.setAttribute('aria-expanded', 'true');
+            content.classList.remove('hidden');
+            if (icon) icon.style.transform = 'rotate(180deg)';
+          }
         });
       });
 
-      // 8. FORMULIR PESAN & VALIDASI INLINE
+      // 8. FORMULIR PESAN & KONSULTASI
       const inquiryForm = document.getElementById('inquiryForm');
       const emailDraftBtn = document.getElementById('emailDraftBtn');
-      const nameInput = document.getElementById('clientName');
-      const briefInput = document.getElementById('projectBrief');
-      const errName = document.getElementById('errClientName');
-      const errBrief = document.getElementById('errProjectBrief');
-
-      function setFieldError(input, errEl, msg) {
-        if (!input || !errEl) return;
-        if (msg) {
-          input.setAttribute('aria-invalid', 'true');
-          errEl.textContent = msg;
-          errEl.classList.remove('hidden');
-        } else {
-          input.removeAttribute('aria-invalid');
-          errEl.textContent = '';
-          errEl.classList.add('hidden');
-        }
-      }
-
-      function validateForm() {
-        let firstInvalid = null;
-        if (!nameInput.value.trim()) {
-          setFieldError(nameInput, errName, 'Isi nama Anda atau nama usaha terlebih dulu.');
-          firstInvalid = firstInvalid || nameInput;
-        } else {
-          setFieldError(nameInput, errName, '');
-        }
-        if (!briefInput.value.trim()) {
-          setFieldError(briefInput, errBrief, 'Ceritakan ringkas kebutuhan proyek Anda.');
-          firstInvalid = firstInvalid || briefInput;
-        } else {
-          setFieldError(briefInput, errBrief, '');
-        }
-        if (firstInvalid) { firstInvalid.focus(); return false; }
-        return true;
-      }
-
-      if (nameInput) nameInput.addEventListener('input', () => { if (nameInput.value.trim()) setFieldError(nameInput, errName, ''); });
-      if (briefInput) briefInput.addEventListener('input', () => { if (briefInput.value.trim()) setFieldError(briefInput, errBrief, ''); });
 
       function buildMessage() {
-        const name = nameInput.value.trim() || 'Calon Klien';
+        const name = document.getElementById('clientName').value.trim() || 'Calon Klien';
         const type = document.getElementById('projectType').value;
-        const brief = briefInput.value.trim() || 'Ingin berdiskusi mengenai proyek.';
+        const brief = document.getElementById('projectBrief').value.trim() || 'Ingin berdiskusi mengenai proyek.';
         return `Halo Azriel Aria,\n\nSaya ${name} ingin mendiskusikan kebutuhan proyek:\n- Layanan: ${type}\n- Catatan: ${brief}\n\nMohon informasi estimasi pengerjaan. Terima kasih.`;
       }
 
       if (inquiryForm) {
         inquiryForm.addEventListener('submit', (e) => {
           e.preventDefault();
-          if (!validateForm()) return;
-          window.open(getWhatsAppUrl(buildMessage()), '_blank', 'noopener,noreferrer');
+          const msg = buildMessage();
+          window.open(getWhatsAppUrl(msg), '_blank');
         });
       }
 
       if (emailDraftBtn) {
         emailDraftBtn.addEventListener('click', () => {
-          if (!validateForm()) return;
           const type = document.getElementById('projectType').value;
+          const msg = buildMessage();
           const subject = encodeURIComponent(`Konsultasi: ${type}`);
-          const body = encodeURIComponent(buildMessage());
+          const body = encodeURIComponent(msg);
           window.location.href = `mailto:${SITE_CONFIG.email}?subject=${subject}&body=${body}`;
         });
       }
