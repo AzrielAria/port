@@ -1165,6 +1165,47 @@ export function checkClaimsAgainstSources(markdown, citations, verdicts) {
           stack: ['Next.js 16', 'TypeScript', 'Vercel AI SDK v7', 'Supabase pgvector', 'Vitest', 'Playwright']
         },
         {
+          id: 'go-vote',
+          title: 'GOVOTE — Platform E-Voting Blockchain HIMASISTA × SISTEKIN',
+          subtitle: 'Proyek tim e-voting jarak jauh berbasis blockchain & live chart untuk pemilihan Ketua HIMASISTA (UNTAG Surabaya): 45/52 mahasiswa berpartisipasi (86,5%) secara transparan dan anti-manipulasi.',
+          status: 'Live Production',
+          kind: 'prototype-nyata',
+          categoryLabel: 'Team Project &bull; Blockchain &bull; E-Voting',
+          categories: ['web', 'uiux'],
+          featured: false,
+          problem: 'Prodi SISTEKIN sempat buntu saat jadwal pemilihan Ketua Himpunan (HIMASISTA) sudah memasuki masa libur dan banyak mahasiswa berada di luar kota. Di sisi lain, pemilihan tetap harus 100% adil, sementara pemilih ingin memantau live chart perolehan suara secara langsung dan memastikan hasil akhir jujur tanpa celah manipulasi.',
+          solution: 'Bersama tim, kami mencetuskan GOVOTE (go-vote.tech) — platform e-voting jarak jauh berbasis blockchain (smart contract EVM) dengan otentikasi NIM + kode akses 6 digit sekali pakai, pemantauan live chart real-time, serta halaman audit publik. Jika ada satu suara saja yang dimanipulasi, ketidakcocokan data on-chain langsung terlihat oleh seluruh pemilih sehingga ketidakadilan segera terdeteksi.',
+          highlights: [
+            'Dipakai langsung pada pemilihan resmi Ketua HIMASISTA × SISTEKIN UNTAG Surabaya periode 2026/2027 dengan partisipasi 45 dari 52 mahasiswa DPT (86,5%) walau berlangsung di hari libur.',
+            'Integritas berbasis Blockchain: seluruh 45 ballot tercatat on-chain pada smart contract 0x9F9FBf9527cE20F7E8F144733e5665aB9955CB17 (plafon kontrak 52 DPT) dengan Public Key Hash terbuka.',
+            'Audit terbuka untuk seluruh pemilih: mahasiswa menerima Kode Bukti anonim (tanpa menampilkan nama kandidat) dan bisa menjalankan "Verifikasi Ulang Hasil" di browser untuk mencocokkan seluruh 45 suara terhadap data on-chain.'
+          ],
+          features: [
+            'Bilik suara jarak jauh 3 langkah: masuk NIM & kode akses 6 digit sekali pakai, konfirmasi kandidat, dan simpan Kode Bukti anonim.',
+            'Live chart perolehan suara real-time dan indikator partisipasi pemilih (45/52 suara • 86,5%).',
+            'Halaman Audit Publik (/audit): cek keabsahan Kode Bukti / Kode Anonim serta hitung ulang otomatis di sisi klien (client-side recount).',
+            'Konsol Panitia multi-peran (Ketua, Operator, Saksi) untuk mengelola DPT, kandidat, fase pemilihan, dan audit saksi.'
+          ],
+          snippet: `// Verifikasi ulang ballot on-chain di sisi pemilih (deteksi manipulasi 1 suara)
+async function verifyElectionIntegrity(slug, expectedChainHash) {
+  const res = await fetch(\`/api/audit/elections/\${slug}/ballots\`);
+  const { ballots, contractAddress } = await res.json();
+  const recomputedHash = await hashBallotLedger(ballots);
+  return {
+    authentic: recomputedHash === expectedChainHash,
+    totalBallots: ballots.length,
+    contractAddress,
+  };
+}`,
+          limits: 'Dikembangkan sebagai proyek tim untuk pemilihan resmi HIMASISTA × SISTEKIN UNTAG Surabaya (periode 2026/2027, status selesai). Repositori kode bersifat privat, namun hasil resmi dan verifikasi smart contract terbuka untuk diaudit publik di go-vote.tech/audit.',
+          liveUrl: 'https://www.go-vote.tech/',
+          demoFile: 'https://www.go-vote.tech/',
+          demoLabel: 'Buka go-vote.tech ↗',
+          codeUrl: 'https://www.go-vote.tech/audit/pemilihan-ketua-himasista',
+          codeLabel: 'Audit On-Chain',
+          stack: ['React + Vite', 'Blockchain (EVM)', 'Tailwind CSS', 'Radix UI', 'Live Charts']
+        },
+        {
           id: 'ledgerguard',
           title: 'LEDGERGUARD — Payment Reliability & Transaction Trace Explorer',
           subtitle: 'Observabilitas & keandalan pembayaran: Rel Transaksi interaktif 5→1, Transaction Trace Explorer, Webhook Inspector dengan verifikasi HMAC nyata, dan API Playground.',
@@ -1411,6 +1452,23 @@ with open("harga.csv", "w", newline="") as f:
             <rect x="142" y="134" width="144" height="36" rx="4" fill="var(--accent-crimson-soft)" stroke="var(--accent-crimson)" stroke-width="1.5"/>
             <path d="M152 148h88M152 158h112" fill="none" ${S}/>`
         },
+        'go-vote': {
+          label: 'Wireframe GOVOTE: grafik batang live chart perolehan suara di kiri dan rantai blok blockchain terverifikasi di kanan.',
+          svg: `<rect class="draw" pathLength="1" x="18" y="18" width="284" height="164" rx="8" fill="var(--bg-card)" ${S}/>
+            <path d="M18 44H302" fill="none" ${S}/>
+            <path d="M32 31h72M242 31h46" fill="none" ${S}/>
+            <rect x="30" y="58" width="136" height="44" rx="4" fill="var(--accent-crimson-soft)" stroke="var(--accent-crimson)" stroke-width="1.5"/>
+            <rect x="40" y="78" width="92" height="12" rx="2" fill="var(--accent-crimson)"/>
+            <rect x="30" y="112" width="136" height="44" rx="4" fill="var(--bg-card)" ${S}/>
+            <rect x="40" y="132" width="48" height="12" rx="2" fill="var(--accent-camel)"/>
+            <rect x="186" y="58" width="102" height="28" rx="4" fill="var(--accent-camel-soft)" ${S}/>
+            <path d="M237 86v14" fill="none" ${S}/>
+            <rect x="186" y="100" width="102" height="28" rx="4" fill="var(--bg-card)" ${S}/>
+            <path d="M237 128v10" fill="none" ${S}/>
+            <rect x="186" y="138" width="102" height="26" rx="4" fill="var(--bg-card)" ${S}/>
+            <circle cx="202" cy="151" r="4.5" fill="#4F7A5A"/>
+            <path d="M214 151h60" fill="none" ${S}/>`
+        },
         'ledgerguard': {
           label: 'Wireframe LEDGERGUARD: saldo akun integer, aliran double-entry debit kredit seimbang, dan antrean webhook DLQ.',
           svg: `<rect class="draw" pathLength="1" x="18" y="18" width="284" height="164" rx="8" fill="var(--bg-card)" ${S}/>
@@ -1509,6 +1567,36 @@ with open("harga.csv", "w", newline="") as f:
           btns.forEach((b) => b.setAttribute('aria-pressed', +b.dataset.c === active));
         };
         btns.forEach((b) => b.addEventListener('click', () => { active = +b.dataset.c; paint(); }));
+        paint();
+        return { destroy() {} };
+      };
+
+      // GOVOTE mini-preview: live chart 45/52 suara + simulasi deteksi manipulasi 1 suara on-chain
+      DEMOS['go-vote'] = (el) => {
+        let tampered = false;
+        el.innerHTML = `<p class="dlabel">Live Chart HIMASISTA &times; SISTEKIN &bull; 45/52 DPT (86,5%)</p>
+          <div class="mt-2 space-y-2 text-xs" data-bars></div>
+          <div class="msgbox mt-2.5 text-xs font-mono" aria-live="polite" data-chain></div>
+          <div class="flex flex-wrap gap-2 mt-3">${mkBtn('Uji Manipulasi 1 Suara', 'primary flex-1', 'data-tamper')}<a href="https://www.go-vote.tech/audit/pemilihan-ketua-himasista" target="_blank" rel="noopener noreferrer" class="dbtn">Audit On-Chain ↗</a></div>`;
+        const bars = el.querySelector('[data-bars]'), chain = el.querySelector('[data-chain]'), btn = el.querySelector('[data-tamper]');
+        const paint = () => {
+          const p1 = tampered ? 29 : 30, p2 = tampered ? 16 : 15;
+          const pct1 = ((p1 / 45) * 100).toFixed(1), pct2 = ((p2 / 45) * 100).toFixed(1);
+          bars.innerHTML = `
+            <div>
+              <div class="flex justify-between font-mono text-[11px] mb-1"><span>Paslon 01</span><span class="tabular-nums">${p1} suara (${pct1}%)</span></div>
+              <div class="h-2 rounded-full bg-theme-muted/20 overflow-hidden"><div class="h-full rounded-full transition-all duration-300" style="width:${pct1}%;background:var(--accent-crimson)"></div></div>
+            </div>
+            <div>
+              <div class="flex justify-between font-mono text-[11px] mb-1"><span>Paslon 02</span><span class="tabular-nums">${p2} suara (${pct2}%)</span></div>
+              <div class="h-2 rounded-full bg-theme-muted/20 overflow-hidden"><div class="h-full rounded-full transition-all duration-300" style="width:${pct2}%;background:var(--accent-camel)"></div></div>
+            </div>`;
+          chain.innerHTML = tampered
+            ? '<span class="text-crimson font-semibold">⚠ MANIPULASI TERDETEKSI!</span> Hash lokal ≠ Smart Contract 0x9F9F…CB17. Seluruh pemilih langsung tahu pemilihan tidak adil.'
+            : '<span style="color:#4F7A5A" class="font-semibold">✓ ON-CHAIN COCOK</span> · 45/45 ballot sah · Kontrak 0x9F9F…CB17';
+          btn.textContent = tampered ? 'Pulihkan & Verifikasi' : 'Uji Manipulasi 1 Suara';
+        };
+        btn.addEventListener('click', () => { tampered = !tampered; paint(); });
         paint();
         return { destroy() {} };
       };
@@ -1767,7 +1855,7 @@ with open("harga.csv", "w", newline="") as f:
             <h3 class="${lead ? 'text-xl' : 'text-lg'} font-semibold text-theme-primary leading-snug">${p.title}</h3>
             <p class="text-xs sm:text-sm text-theme-muted leading-relaxed">${p.subtitle}</p>
             <div class="flex flex-wrap gap-1.5">${stack}</div>
-            <div class="mt-auto pt-2 flex flex-wrap items-center gap-2"><button type="button" data-id="${p.id}" class="open-modal-btn dbtn primary" aria-haspopup="dialog">Lihat detail</button>${p.liveUrl ? `<a href="${p.liveUrl}" target="_blank" rel="noopener noreferrer" class="dbtn inline-flex items-center">Live Demo ↗</a>` : ''}${p.codeUrl && p.codeUrl !== 'https://github.com/AzrielAria' ? `<a href="${p.codeUrl}" target="_blank" rel="noopener noreferrer" class="dbtn inline-flex items-center">GitHub</a>` : ''}</div>
+            <div class="mt-auto pt-2 flex flex-wrap items-center gap-2"><button type="button" data-id="${p.id}" class="open-modal-btn dbtn primary" aria-haspopup="dialog">Lihat detail</button>${p.liveUrl ? `<a href="${p.liveUrl}" target="_blank" rel="noopener noreferrer" class="dbtn inline-flex items-center">Live Demo ↗</a>` : ''}${p.codeUrl && p.codeUrl !== 'https://github.com/AzrielAria' ? `<a href="${p.codeUrl}" target="_blank" rel="noopener noreferrer" class="dbtn inline-flex items-center">${p.codeLabel || 'GitHub'}</a>` : ''}</div>
           </div></article>`;
       }
 
@@ -1872,8 +1960,9 @@ with open("harga.csv", "w", newline="") as f:
         cover.hidden = !cover.innerHTML;
         requestAnimationFrame(() => { const c = cover.querySelector('.cover'); if (c) c.classList.add('drawn'); });
         const demo = document.getElementById('modalDemoLink');
-        demo.hidden = !project.demoOk; if (project.demoOk) demo.href = project.demoFile;
-        document.getElementById('modalCodeLink').href = project.codeUrl;
+        demo.hidden = !project.demoOk; if (project.demoOk) { demo.href = project.demoFile; demo.textContent = project.demoLabel || 'Demo penuh'; }
+        const codeLink = document.getElementById('modalCodeLink');
+        codeLink.href = project.codeUrl; codeLink.textContent = project.codeLabel || 'GitHub';
         setTab('ringkasan');
         modal.querySelector('.modal-panel').scrollTop = 0;
       }
