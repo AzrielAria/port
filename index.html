@@ -249,24 +249,28 @@
     }
 
     /* ==========================================================================
-       GALERI PROYEK, SAMPUL, DAN PRATINJAU
+       GALERI PROYEK, VISUAL GAMBAR 16:10, DAN PRATINJAU INTERAKTIF
        ========================================================================== */
-    .demo-slot { position: relative; height: var(--demo-h, 416px); border: 1px solid var(--border-color); border-radius: 8px; background: var(--bg-main); overflow: hidden; }
-    .demo-slot.tall { --demo-h: 572px; }
-    @media (min-width: 768px) { .demo-slot.tall { --demo-h: 424px; } }
-    .demo-cover { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; padding: 16px; }
-    .demo-body { position: absolute; inset: 0; padding: 16px; overflow-y: auto; background: var(--bg-main); animation: fade var(--dur-1) var(--ease) both; }
+    .demo-slot { position: relative; aspect-ratio: 16 / 10; border: 1px solid var(--border-color); border-radius: 12px; background: var(--bg-main); overflow: hidden; }
+    .demo-slot.is-interactive { aspect-ratio: auto; height: 390px; }
+    .demo-slot.tall.is-interactive { height: 424px; }
+    .proj-visual { position: relative; width: 100%; height: 100%; margin: 0; background: var(--bg-main); cursor: pointer; }
+    .proj-visual img { width: 100%; height: 100%; object-fit: cover; object-position: top center; display: block; transition: transform var(--dur-2) var(--ease); }
+    @media (hover: hover) and (pointer: fine) {
+      .card-lift:hover .proj-visual img { transform: scale(1.025); }
+    }
+    .proj-visual-bar { position: absolute; left: 10px; right: 10px; bottom: 10px; display: flex; align-items: center; justify-content: flex-end; gap: 8px; pointer-events: none; }
+    .mode-pill { pointer-events: auto; min-height: 36px; padding: 0 12px; border-radius: 999px; border: 1px solid rgba(247, 242, 233, 0.22); background: rgba(30, 23, 20, 0.88); color: #F7F2E9; font: 500 11px/1 'JetBrains Mono', monospace; display: inline-flex; align-items: center; gap: 6px; backdrop-filter: blur(6px); box-shadow: 0 4px 12px rgba(0, 0, 0, 0.22); }
+    .mode-pill:hover { background: var(--accent-crimson); border-color: var(--accent-crimson); }
+    .demo-body { position: absolute; inset: 0; padding: 14px 16px 52px; overflow-y: auto; background: var(--bg-main); animation: fade var(--dur-1) var(--ease) both; }
+    .demo-body[hidden] { display: none; }
     .tag11 { font: 400 11px/1.4 'JetBrains Mono', monospace; padding: 2px 8px; border-radius: 4px; background: var(--accent-camel-soft); color: var(--text-primary); }
-    .badge11 { font: 600 11px/1.4 'JetBrains Mono', monospace; padding: 2px 8px; border-radius: 4px; border: 1px solid var(--border-color); color: var(--text-muted); }
+    .badge11 { font: 600 11px/1.4 'JetBrains Mono', monospace; padding: 2px 8px; border-radius: 4px; border: 1px solid var(--border-color); color: var(--text-muted); white-space: nowrap; flex-shrink: 0; }
     .badge11[data-kind="prototype"] { border-color: var(--accent-crimson); color: var(--accent-crimson); }
 
-    /* Sampul SVG (wireframe garis, memakai warna tema) */
-    .cover { width: 100%; height: 100%; max-height: 100%; color: var(--text-muted); }
-    .cover .draw { stroke-dasharray: 1; stroke-dashoffset: 0; }
-    .js .cover:not(.drawn) .draw { stroke-dashoffset: 1; }
-    .js .cover.drawn .draw { animation: draw var(--dur-3) var(--ease) both; }
-    @keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
-    .modal-cover { height: 160px; margin-bottom: 16px; border: 1px solid var(--border-color); border-radius: 12px; background: var(--bg-main); padding: 8px; }
+    /* Sampul visual di modal studi kasus */
+    .modal-cover { margin-bottom: 16px; border: 1px solid var(--border-color); border-radius: 12px; background: var(--bg-main); overflow: hidden; aspect-ratio: 16 / 10; max-height: 340px; width: 100%; }
+    .modal-cover img { width: 100%; height: 100%; object-fit: cover; object-position: top center; display: block; }
 
     /* Kontrol pratinjau */
     .dlabel { font: 500 11px/1.4 'JetBrains Mono', monospace; color: var(--text-muted); }
@@ -1162,6 +1166,7 @@ export function checkClaimsAgainstSources(markdown, citations, verdicts) {
           liveUrl: 'https://kronik-dossier.vercel.app',
           demoFile: 'https://kronik-dossier.vercel.app/workspace/d0000000-0000-4000-8000-000000000001',
           codeUrl: 'https://github.com/AzrielAria/kronik-dossier',
+          image: 'assets/projects/kronik-dossier.jpg',
           stack: ['Next.js 16', 'TypeScript', 'Vercel AI SDK v7', 'Supabase pgvector', 'Vitest', 'Playwright']
         },
         {
@@ -1203,6 +1208,7 @@ async function verifyElectionIntegrity(slug, expectedChainHash) {
           demoLabel: 'Buka go-vote.tech ↗',
           codeUrl: 'https://www.go-vote.tech/audit/pemilihan-ketua-himasista',
           codeLabel: 'Audit On-Chain',
+          image: 'assets/projects/go-vote.jpg',
           stack: ['React + Vite', 'Blockchain (EVM)', 'Tailwind CSS', 'Radix UI', 'Live Charts']
         },
         {
@@ -1236,6 +1242,7 @@ const valid = timingSafeEqual(Buffer.from(provided), Buffer.from(expected));`,
           liveUrl: 'https://ledgerguard-iota.vercel.app/studio',
           demoFile: 'https://ledgerguard-iota.vercel.app/studio',
           codeUrl: 'https://github.com/AzrielAria/ledgerguard',
+          image: 'assets/projects/ledgerguard.jpg',
           stack: ['Next.js 16', 'TypeScript', 'PostgreSQL ACID', 'HMAC-SHA256', 'Vitest', 'Playwright']
         },
         {
@@ -1265,6 +1272,7 @@ gsap.ticker.lagSmoothing(0);`,
           limits: 'Template fondasi murni tanpa logika domain bisnis agar mudah di-clone untuk SaaS, proyek klien, maupun hackathon.',
           demoFile: '',
           codeUrl: 'https://github.com/AzrielAria/next-editorial-ai-starter',
+          image: 'assets/projects/next-editorial-ai-starter.jpg',
           stack: ['Next.js 16', 'Tailwind v4', 'Supabase SSR', 'GSAP + Lenis', 'GitHub Actions']
         },
         {
@@ -1304,6 +1312,7 @@ stream.getTracks().forEach((t) => t.stop()); // lampu kamera mati`,
           limits: 'Pratinjau ini hanya menyusun 3 foto per strip; belum ada filter warna foto, pilihan resolusi, atau cetak.',
           demoFile: 'demos/photobooth/index.html',
           codeUrl: 'https://github.com/AzrielAria',
+          image: 'assets/projects/photobooth-web.jpg',
           stack: ['JavaScript', 'WebRTC', 'Canvas API', 'HTML5']
         },
         {
@@ -1339,6 +1348,7 @@ function buildMessage(name, qty) {
           limits: 'Konsep dengan data contoh; belum ada halaman live, pembayaran, atau pesanan nyata.',
           demoFile: 'demos/landing-umkm/index.html',
           codeUrl: 'https://github.com/AzrielAria',
+          image: 'assets/projects/landing-umkm.jpg',
           stack: ['HTML5', 'Tailwind CSS', 'Figma', 'Mobile first']
         },
         {
@@ -1373,6 +1383,7 @@ const restock = items.filter((i) => i.status !== 'Tersedia').length;`,
           limits: 'Data contoh dan tidak disimpan; pencarian dan ekspor CSV belum ada di pratinjau ini.',
           demoFile: 'demos/katalog-inventaris/index.html',
           codeUrl: 'https://github.com/AzrielAria',
+          image: 'assets/projects/katalog-inventaris.jpg',
           stack: ['HTML5', 'JavaScript', 'Tailwind CSS', 'Data modeling']
         },
         {
@@ -1413,6 +1424,7 @@ with open("harga.csv", "w", newline="") as f:
           limits: 'Pratinjau hanya mensimulasikan alur dengan data contoh; tidak mengambil data dari situs sungguhan.',
           demoFile: 'demos/python-automation/index.html',
           codeUrl: 'https://github.com/AzrielAria',
+          image: 'assets/projects/python-automation.jpg',
           stack: ['Python 3', 'BeautifulSoup', 'Requests', 'CSV']
         }
       ];
@@ -1842,7 +1854,14 @@ with open("harga.csv", "w", newline="") as f:
         return `<span class="badge11" data-badge="${p.id}" data-kind="${p.kind === 'simulasi' ? 'konsep' : 'prototype'}">${p.status}</span>`;
       }
       function slot(p, tall) {
-        return `<div class="demo-slot ${tall ? 'tall' : ''}" data-demo="${p.id}"><div class="demo-cover">${coverSvg(p.id)}</div></div>`;
+        const hasDemo = Boolean(DEMOS[p.id]);
+        const imgHtml = p.image
+          ? `<figure class="proj-visual" data-open-id="${p.id}"><img src="${p.image}" alt="Tampilan antarmuka ${p.title}" loading="${tall ? 'eager' : 'lazy'}" decoding="async" /></figure>`
+          : `<div class="demo-cover">${coverSvg(p.id)}</div>`;
+        const toggleHtml = hasDemo
+          ? `<div class="proj-visual-bar"><button type="button" class="mode-pill" data-toggle-demo="${p.id}" aria-pressed="false"><span>▶</span><span>Coba Interaktif</span></button></div>`
+          : '';
+        return `<div class="demo-slot ${tall ? 'tall' : ''}" data-demo="${p.id}">${imgHtml}<div class="demo-body" hidden></div>${toggleHtml}</div>`;
       }
       function cardHtml(p, lead, anim) {
         const stack = p.stack.slice(0, 3).map((t) => `<span class="tag11">${t}</span>`).join('');
@@ -1877,37 +1896,60 @@ with open("harga.csv", "w", newline="") as f:
         projectsGrid.querySelectorAll('.open-modal-btn').forEach((b) => {
           b.addEventListener('click', () => openModal(projects.find((x) => x.id === b.getAttribute('data-id')), b));
         });
+        projectsGrid.querySelectorAll('.proj-visual[data-open-id]').forEach((fig) => {
+          fig.addEventListener('click', () => openModal(projects.find((x) => x.id === fig.getAttribute('data-open-id')), fig));
+        });
+        projectsGrid.querySelectorAll('[data-toggle-demo]').forEach((btn) => {
+          btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const slotEl = btn.closest('.demo-slot');
+            if (!slotEl) return;
+            const body = slotEl.querySelector('.demo-body');
+            const visual = slotEl.querySelector('.proj-visual');
+            const active = btn.getAttribute('aria-pressed') === 'true';
+            if (!active) {
+              mountSlot(slotEl);
+              if (body) body.hidden = false;
+              if (visual) visual.hidden = true;
+              slotEl.classList.add('is-interactive');
+              btn.setAttribute('aria-pressed', 'true');
+              btn.innerHTML = '<span>🖼</span><span>Lihat Gambar</span>';
+            } else {
+              const m = mounted.find((x) => x.slot === slotEl);
+              if (m && m.inst.pause) m.inst.pause();
+              if (body) body.hidden = true;
+              if (visual) visual.hidden = false;
+              slotEl.classList.remove('is-interactive');
+              btn.setAttribute('aria-pressed', 'false');
+              btn.innerHTML = '<span>▶</span><span>Coba Interaktif</span>';
+            }
+          });
+        });
         staggerAndObserve(projectsGrid);
 
-        // Mount pratinjau hanya saat kartu terlihat; hentikan saat keluar layar
+        // Hentikan pratinjau interaktif jika kartu keluar layar
         const slots = [...projectsGrid.querySelectorAll('.demo-slot')];
-        if (!('IntersectionObserver' in window)) { slots.forEach(mountSlot); return; }
-        demoObserver = new IntersectionObserver((entries) => {
-          entries.forEach((en) => {
-            const m = mounted.find((x) => x.slot === en.target);
-            const cover = en.target.querySelector('.cover');
-            if (en.isIntersecting && cover) cover.classList.add('drawn');
-            if (en.isIntersecting && en.intersectionRatio >= 0.4 && !m) mountSlot(en.target);
-            if (!en.isIntersecting && m && m.inst.pause) m.inst.pause();
-          });
-        }, { threshold: [0, 0.4] });
-        slots.forEach((s) => demoObserver.observe(s));
+        if ('IntersectionObserver' in window) {
+          demoObserver = new IntersectionObserver((entries) => {
+            entries.forEach((en) => {
+              if (!en.isIntersecting) {
+                const m = mounted.find((x) => x.slot === en.target);
+                if (m && m.inst.pause) m.inst.pause();
+              }
+            });
+          }, { threshold: 0 });
+          slots.forEach((s) => demoObserver.observe(s));
+        }
       }
 
       function mountSlot(slotEl) {
         const id = slotEl.getAttribute('data-demo');
         if (!DEMOS[id] || mounted.some((x) => x.slot === slotEl)) return;
-        const body = document.createElement('div');
-        body.className = 'demo-body';
-        slotEl.appendChild(body);
+        const body = slotEl.querySelector('.demo-body');
+        if (!body) return;
+        body.innerHTML = '';
         const inst = DEMOS[id](body) || { destroy() {} };
         mounted.push({ slot: slotEl, inst });
-        const cover = slotEl.querySelector('.demo-cover');
-        if (cover) {
-          const drop = () => cover.remove();
-          body.addEventListener('animationend', drop, { once: true });
-          setTimeout(drop, 400);
-        }
       }
 
       filterBtns.forEach((btn) => {
@@ -1956,9 +1998,10 @@ with open("harga.csv", "w", newline="") as f:
         document.getElementById('modalCode').textContent = project.snippet;
         document.getElementById('modalLimits').textContent = project.limits;
         const cover = document.getElementById('modalCover');
-        cover.innerHTML = coverSvg(project.id);
+        cover.innerHTML = project.image
+          ? `<img src="${project.image}" alt="Pratinjau visual ${project.title}" />`
+          : coverSvg(project.id);
         cover.hidden = !cover.innerHTML;
-        requestAnimationFrame(() => { const c = cover.querySelector('.cover'); if (c) c.classList.add('drawn'); });
         const demo = document.getElementById('modalDemoLink');
         demo.hidden = !project.demoOk; if (project.demoOk) { demo.href = project.demoFile; demo.textContent = project.demoLabel || 'Demo penuh'; }
         const codeLink = document.getElementById('modalCodeLink');

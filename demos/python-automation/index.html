@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Python Automation & Data Pipeline — Visual Demonstrator</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: #F7F2E9; color: #1E1714; }
+    .mono { font-family: 'JetBrains Mono', monospace; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between">
+  <!-- Top Bar -->
+  <header class="border-b border-[#D9CBB3] bg-[#FFFDF8] px-4 py-3">
+    <div class="max-w-4xl mx-auto flex items-center justify-between">
+      <a href="../../index.html" class="inline-flex items-center gap-2 text-xs font-semibold text-[#8E1B2C] hover:underline">
+        <span>&larr; Kembali ke Portofolio Azriel Aria</span>
+      </a>
+      <span class="mono text-[11px] px-2.5 py-1 rounded bg-[#C19A6B]/20 text-[#1E1714] font-medium">Visual Demonstrator &bull; Python Pipeline</span>
+    </div>
+  </header>
+
+  <main class="max-w-4xl mx-auto p-4 sm:p-6 w-full flex-1">
+    <div class="mb-6">
+      <h1 class="text-2xl sm:text-3xl font-bold tracking-tight text-[#1E1714]">Pipeline Scraping &amp; Otomasi Data</h1>
+      <p class="text-xs sm:text-sm text-[#5A4D46] mt-1">
+        Simulasi alur kerja skrip Python: ekstraksi data katalog publik, pembersihan inkonsistensi string/angka, dan ekspor spreadsheet terstruktur.
+      </p>
+    </div>
+
+    <!-- Terminal Runner Box -->
+    <div class="bg-[#1E1714] border border-[#3D312B] rounded-2xl overflow-hidden shadow-lg mb-6">
+      <div class="px-4 py-2.5 bg-[#261E1A] border-b border-[#3D312B] flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <span class="w-3 h-3 rounded-full bg-[#8E1B2C]"></span>
+          <span class="w-3 h-3 rounded-full bg-[#C19A6B]"></span>
+          <span class="w-3 h-3 rounded-full bg-emerald-500/70"></span>
+          <span class="mono text-xs text-[#C7B9AE] ml-2">bash &mdash; python pipeline_scraper.py</span>
+        </div>
+        <button id="runScriptBtn" class="mono text-[11px] px-3 py-1 rounded-lg bg-[#8E1B2C] text-[#F7F2E9] font-bold hover:bg-[#731422] transition-colors">
+          Jalankan Skrip
+        </button>
+      </div>
+
+      <div id="terminalLog" class="p-4 mono text-xs leading-relaxed text-[#F7F2E9] h-48 overflow-y-auto space-y-1">
+        <p class="text-[#C7B9AE]">// Tekan tombol 'Jalankan Skrip' di kanan atas untuk memulai simulasi proses...</p>
+      </div>
+    </div>
+
+    <!-- Results Table (Initially Hidden until run) -->
+    <div id="resultsCard" class="bg-[#FFFDF8] border border-[#D9CBB3] rounded-2xl p-5 hidden">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-4 pb-3 border-b border-[#D9CBB3]">
+        <div>
+          <h3 class="font-bold text-sm text-[#1E1714]">Hasil Normalisasi Data (Output Bersih)</h3>
+          <p class="text-xs text-[#5A4D46]">5 data katalog berhasil diekstrak dan dibersihkan dari duplikasi.</p>
+        </div>
+        <button id="downloadCsvBtn" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#8E1B2C] text-[#F7F2E9] text-xs font-semibold hover:bg-[#731422] transition-colors">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+          </svg>
+          <span>Unduh CSV Hasil</span>
+        </button>
+      </div>
+
+      <div class="overflow-x-auto">
+        <table class="w-full text-left text-xs border-collapse">
+          <thead>
+            <tr class="border-b border-[#D9CBB3] bg-[#EADFCB] text-[#1E1714]">
+              <th class="p-2.5 font-semibold">Nama Produk</th>
+              <th class="p-2.5 font-semibold">Kategori</th>
+              <th class="p-2.5 font-semibold">Harga Asli (Raw)</th>
+              <th class="p-2.5 font-semibold text-[#8E1B2C]">Harga Bersih (Int)</th>
+              <th class="p-2.5 font-semibold">Rating</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-[#D9CBB3]">
+            <tr>
+              <td class="p-2.5 font-medium">Biji Kopi Gayo 250g</td>
+              <td class="p-2.5 text-[#5A4D46]">Kopi</td>
+              <td class="p-2.5 mono text-[#5A4D46]">"Rp 85.000,-"</td>
+              <td class="p-2.5 mono font-bold text-[#8E1B2C]">85000</td>
+              <td class="p-2.5">4.9 / 5.0</td>
+            </tr>
+            <tr>
+              <td class="p-2.5 font-medium">Pouch Foil 250gr (50pcs)</td>
+              <td class="p-2.5 text-[#5A4D46]">Kemasan</td>
+              <td class="p-2.5 mono text-[#5A4D46]">"IDR 45,000"</td>
+              <td class="p-2.5 mono font-bold text-[#8E1B2C]">45000</td>
+              <td class="p-2.5">4.8 / 5.0</td>
+            </tr>
+            <tr>
+              <td class="p-2.5 font-medium">Manual Grinder Keramik</td>
+              <td class="p-2.5 text-[#5A4D46]">Alat Seduh</td>
+              <td class="p-2.5 mono text-[#5A4D46]">"120.000 IDR"</td>
+              <td class="p-2.5 mono font-bold text-[#8E1B2C]">120000</td>
+              <td class="p-2.5">4.7 / 5.0</td>
+            </tr>
+            <tr>
+              <td class="p-2.5 font-medium">Paper Filter V60 (100 lbr)</td>
+              <td class="p-2.5 text-[#5A4D46]">Alat Seduh</td>
+              <td class="p-2.5 mono text-[#5A4D46]">"Rp35000"</td>
+              <td class="p-2.5 mono font-bold text-[#8E1B2C]">35000</td>
+              <td class="p-2.5">5.0 / 5.0</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+
+  <footer class="text-center py-4 border-t border-[#D9CBB3] text-xs text-[#5A4D46]">
+    <p>&copy; Azriel Aria &bull; Simulasi Automasi Data Python &bull; BeautifulSoup &amp; Pandas Pattern</p>
+  </footer>
+
+  <script>
+    const runBtn = document.getElementById('runScriptBtn');
+    const logEl = document.getElementById('terminalLog');
+    const resultsCard = document.getElementById('resultsCard');
+    const downloadCsvBtn = document.getElementById('downloadCsvBtn');
+
+    const logs = [
+      '[1/5] Inisialisasi HTTP session (headers: User-Agent: Mozilla/5.0)...',
+      '[2/5] Mengambil 12 halaman katalog publik target (HTTP 200 OK)...',
+      '[3/5] Parsing elemen DOM via BeautifulSoup(html, "html.parser")...',
+      '[4/5] Normalisasi format: strip karakter non-numerik harga & deduplikasi...',
+      '[5/5] Selesai: 4 record unik divalidasi dan siap diekspor ke CSV.'
+    ];
+
+    runBtn.addEventListener('click', async () => {
+      runBtn.disabled = true;
+      runBtn.textContent = 'Memproses...';
+      logEl.innerHTML = '';
+      resultsCard.classList.add('hidden');
+
+      for (let i = 0; i < logs.length; i++) {
+        const p = document.createElement('p');
+        p.textContent = logs[i];
+        if (i === logs.length - 1) {
+          p.className = 'text-emerald-400 font-semibold';
+        } else {
+          p.className = 'text-[#C7B9AE]';
+        }
+        logEl.appendChild(p);
+        logEl.scrollTop = logEl.scrollHeight;
+        await new Promise(r => setTimeout(r, 600));
+      }
+
+      resultsCard.classList.remove('hidden');
+      runBtn.disabled = false;
+      runBtn.textContent = 'Jalankan Ulang';
+    });
+
+    downloadCsvBtn.addEventListener('click', () => {
+      const csv = 'Nama Produk,Kategori,Harga Bersih,Rating\n' +
+        '"Biji Kopi Gayo 250g","Kopi",85000,4.9\n' +
+        '"Pouch Foil 250gr (50pcs)","Kemasan",45000,4.8\n' +
+        '"Manual Grinder Keramik","Alat Seduh",120000,4.7\n' +
+        '"Paper Filter V60 (100 lbr)","Alat Seduh",35000,5.0\n';
+
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = `katalog_bersih_${Date.now()}.csv`;
+      link.click();
+    });
+  </script>
+</body>
+</html>
