@@ -7,6 +7,8 @@
   <meta name="description" content="Portofolio Azriel Aria Wirata Nugraha — Web Developer, UI/UX Designer, dan Otomasi Python di Surabaya. Menampilkan KRONIK, GOVOTE, LEDGERGUARD, dan Next Editorial AI Starter Kit." />
   <meta name="author" content="Azriel Aria Wirata Nugraha" />
   <meta name="theme-color" content="#8E1B2C" />
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="shortcut icon" href="assets/favicon.svg" />
   <meta property="og:title" content="Azriel Aria Wirata Nugraha — Web Developer &amp; Otomasi Python" />
   <meta property="og:description" content="Membangun website yang ringan, antarmuka editorial yang rapi, dan otomasi pekerjaan berulang dengan Python." />
   <meta property="og:type" content="website" />
@@ -83,6 +85,19 @@
       backdrop-filter: blur(10px);
       border-bottom-color: rgba(247, 242, 233, 0.14);
     }
+    .scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      z-index: 60;
+      background: linear-gradient(90deg, #E8C99B, #F7F2E9);
+      transform-origin: 0 50%;
+      transform: scaleX(0);
+      pointer-events: none;
+      will-change: transform;
+    }
     .header-inner {
       height: 68px;
       display: flex;
@@ -96,24 +111,46 @@
       gap: 10px;
       text-decoration: none;
       color: var(--ivory);
-      font-weight: 600;
-      font-size: 15px;
-      letter-spacing: -0.01em;
+      font-weight: 700;
+      font-size: 16px;
+      letter-spacing: -0.02em;
+    }
+    .brand-link svg {
+      transition: transform 280ms var(--ease);
+    }
+    @media (hover: hover) and (pointer: fine) {
+      .brand-link:hover svg { transform: translateY(-1px) scale(1.04); }
     }
     .nav-desktop {
+      position: relative;
       display: none;
       align-items: center;
       gap: 28px;
     }
     @media (min-width: 768px) { .nav-desktop { display: flex; } }
     .nav-desktop a {
+      position: relative;
+      padding: 6px 0;
       color: rgba(247, 242, 233, 0.84);
       text-decoration: none;
       font-size: 13px;
       font-weight: 500;
-      transition: color 150ms var(--ease);
+      transition: color 180ms var(--ease);
     }
-    .nav-desktop a:hover { color: #FFFFFF; }
+    .nav-desktop a:hover, .nav-desktop a.is-active { color: #FFFFFF; }
+    .nav-indicator {
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      height: 1.5px;
+      width: 1px;
+      background: #E8C99B;
+      transform-origin: 0 50%;
+      opacity: 0;
+      pointer-events: none;
+      transition: transform 320ms var(--ease), opacity 200ms var(--ease);
+    }
+    .nav-indicator.is-visible { opacity: 1; }
 
     .btn-header-pill {
       display: inline-flex;
@@ -718,17 +755,21 @@
     }
     .btn-outline:hover { border-color: var(--ink); }
 
-    /* Modal Detail Proyek */
+    /* Modal Detail Proyek — smooth spring GPU transition */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      z-index: 60;
+      z-index: 70;
       background: rgba(30, 23, 20, 0.78);
+      backdrop-filter: blur(4px);
       display: flex;
       align-items: center;
       justify-content: center;
       padding: 16px;
+      opacity: 0;
+      transition: opacity 220ms var(--ease);
     }
+    .modal-backdrop.is-open { opacity: 1; }
     .modal-backdrop[hidden] { display: none; }
     .modal-box {
       width: 100%;
@@ -740,7 +781,27 @@
       border-radius: 16px;
       border: 1px solid var(--rule);
       padding: 24px;
+      transform: translateY(16px) scale(0.98);
+      transition: transform 280ms var(--ease);
+      will-change: transform;
     }
+    .modal-backdrop.is-open .modal-box { transform: none; }
+    .hero-bg-img { will-change: transform; }
+    .faq-item summary::after {
+      content: "+";
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 16px;
+      font-weight: 400;
+      color: var(--crimson);
+      transition: transform 220ms var(--ease);
+      flex-shrink: 0;
+    }
+    .faq-item[open] summary::after { transform: rotate(45deg); }
+    @keyframes cardFilterIn {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: none; }
+    }
+    .filter-enter { animation: cardFilterIn 360ms var(--ease) both; }
     @media (min-width: 640px) { .modal-box { padding: 30px; } }
     .modal-shot {
       width: 100%;
@@ -775,21 +836,22 @@
   </style>
 </head>
 <body>
+  <!-- Reading Progress Hairline -->
+  <div id="scrollProgress" class="scroll-progress" aria-hidden="true"></div>
+
   <!-- Sticky Top Navigation -->
   <header id="siteHeader" class="site-header">
     <div class="container header-inner">
       <a href="#beranda" class="brand-link" aria-label="Beranda Azriel Aria">
-        <svg viewBox="0 0 120 120" width="28" height="28" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-          <path d="M49 42C39 42 32 45 27 50C33 49 39 49 45 52Z" fill="#E8C99B" />
-          <path d="M71 42C81 42 88 45 93 50C87 49 81 49 75 52Z" fill="#E8C99B" />
-          <path d="M60 12L22 106H37L60 48L83 106H98L60 12Z" fill="#F7F2E9" />
-          <line x1="60" y1="18" x2="60" y2="41" stroke="#E8C99B" stroke-width="2.4" stroke-linecap="round" />
-          <circle cx="60" cy="76" r="3" fill="#E8C99B" />
+        <svg viewBox="0 0 100 100" width="30" height="30" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <polygon points="50,12 12,88 26,88 50,40 74,88 88,88" fill="#F7F2E9" />
+          <polygon points="38,67 69,56 73,67 34,79" fill="#C8A274" />
         </svg>
         <span>Azriel Aria</span>
       </a>
 
-      <nav class="nav-desktop" aria-label="Navigasi utama">
+      <nav class="nav-desktop" id="desktopNav" aria-label="Navigasi utama">
+        <span id="navIndicator" class="nav-indicator" aria-hidden="true"></span>
         <a href="#proyek">Proyek</a>
         <a href="#tentang">Tentang</a>
         <a href="#layanan">Layanan</a>
@@ -1068,10 +1130,10 @@
   <!-- Slim Warm Ink Footer -->
   <footer class="band-ink" style="border-top:1px solid var(--rule-dark);padding:24px 0;">
     <div class="container" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;font-size:12.5px;color:rgba(247,242,233,0.72);">
-      <span style="display:inline-flex;align-items:center;gap:8px;color:var(--ivory);font-weight:600;">
-        <svg viewBox="0 0 120 120" width="20" height="20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-          <path d="M60 12L22 106H37L60 48L83 106H98L60 12Z" fill="#F7F2E9" />
-          <circle cx="60" cy="76" r="4" fill="#C19A6B" />
+      <span style="display:inline-flex;align-items:center;gap:8px;color:var(--ivory);font-weight:700;letter-spacing:-0.015em;">
+        <svg viewBox="0 0 100 100" width="22" height="22" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <polygon points="50,12 12,88 26,88 50,40 74,88 88,88" fill="#F7F2E9" />
+          <polygon points="38,67 69,56 73,67 34,79" fill="#C8A274" />
         </svg>
         Azriel Aria
       </span>
@@ -1287,13 +1349,14 @@
     const featuredGrid = document.getElementById('featuredGrid');
     const labGrid = document.getElementById('labGrid');
 
-    function renderGalleries(filter) {
+    function renderGalleries(filter, animateFilter) {
       const feat = filter === 'all' ? FEATURED_WORKS : FEATURED_WORKS.filter(w => w.categories.includes(filter));
       const labs = filter === 'all' ? LAB_WORKS : LAB_WORKS.filter(w => w.categories.includes(filter));
+      const animCls = animateFilter ? ' filter-enter' : '';
 
       featuredGrid.innerHTML = feat.length
-        ? feat.map(w => `
-          <article class="work-card">
+        ? feat.map((w, idx) => `
+          <article class="work-card${animCls}" style="${animateFilter ? `animation-delay:${idx * 55}ms` : ''}">
             <button type="button" class="mat-frame ${w.mat}" data-open="${w.id}" aria-label="Lihat detail proyek ${w.title}">
               <div class="shot-wrap">
                 <img src="${w.image}" alt="Tampilan ${w.title}" class="shot-img" loading="lazy" decoding="async" />
@@ -1317,8 +1380,8 @@
         : `<p style="grid-column:1/-1;font-size:14px;color:var(--muted);">Belum ada karya pilihan di kategori ini — lihat bagian Eksperimen &amp; prototipe di bawah.</p>`;
 
       labGrid.innerHTML = labs.length
-        ? labs.map(w => `
-          <button type="button" class="lab-card" data-open="${w.id}">
+        ? labs.map((w, idx) => `
+          <button type="button" class="lab-card${animCls}" style="${animateFilter ? `animation-delay:${idx * 50}ms` : ''}" data-open="${w.id}">
             <div class="lab-thumb">
               <img src="${w.image}" alt="Pratinjau ${w.title}" loading="lazy" decoding="async" />
             </div>
@@ -1332,23 +1395,28 @@
       document.querySelectorAll('[data-open]').forEach(el => {
         el.addEventListener('click', () => openModal(el.getAttribute('data-open'), el));
       });
+      if (animateFilter && window.ScrollTrigger) {
+        window.ScrollTrigger.refresh();
+      }
     }
 
     document.querySelectorAll('.filter-pill').forEach(btn => {
       btn.addEventListener('click', () => {
         document.querySelectorAll('.filter-pill').forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
-        renderGalleries(btn.getAttribute('data-filter'));
+        renderGalleries(btn.getAttribute('data-filter'), true);
       });
     });
 
-    // Modal handling
+    // Modal handling with smooth GPU spring + Lenis pause
     const modal = document.getElementById('projectModal');
     const closeModalBtn = document.getElementById('closeModalBtn');
     let lastTrigger = null;
+    let modalCloseTimer = null;
 
     function openModal(id, trigger) {
       const work = ALL_WORKS.find(w => w.id === id);
       if (!work) return;
+      clearTimeout(modalCloseTimer);
       lastTrigger = trigger || document.activeElement;
       document.getElementById('mMeta').textContent = work.stack.join(' · ');
       document.getElementById('mTitle').textContent = work.fullTitle;
@@ -1368,14 +1436,22 @@
       codeBtn.hidden = work.codeUrl === work.liveUrl;
       modal.hidden = false;
       document.body.style.overflow = 'hidden';
+      if (window.__lenis) window.__lenis.stop();
+      requestAnimationFrame(() => modal.classList.add('is-open'));
       closeModalBtn.focus();
     }
 
     function closeModal() {
       if (modal.hidden) return;
-      modal.hidden = true;
+      modal.classList.remove('is-open');
       document.body.style.overflow = '';
-      if (lastTrigger && typeof lastTrigger.focus === 'function') lastTrigger.focus();
+      if (window.__lenis) window.__lenis.start();
+      const finish = () => {
+        modal.hidden = true;
+        if (lastTrigger && typeof lastTrigger.focus === 'function') lastTrigger.focus();
+      };
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) finish();
+      else modalCloseTimer = setTimeout(finish, 230);
     }
 
     closeModalBtn.addEventListener('click', closeModal);
@@ -1418,7 +1494,216 @@
       window.location.href = `mailto:azrielaria@gmail.com?subject=${encodeURIComponent('Diskusi Proyek — ' + type)}&body=${encodeURIComponent(buildContactText())}`;
     });
 
-    renderGalleries('all');
+    renderGalleries('all', false);
+  </script>
+
+  <!-- Single-Loop GSAP + ScrollTrigger + Lenis Editorial Motion (ui-ux-editorial §2) -->
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js"></script>
+  <script>
+    window.addEventListener('DOMContentLoaded', () => {
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const navLinks = [...document.querySelectorAll('#desktopNav a')];
+      const navInd = document.getElementById('navIndicator');
+      let currentActiveLink = null;
+
+      function moveNavIndicator(link) {
+        if (!navInd) return;
+        navLinks.forEach(a => a.classList.toggle('is-active', a === link));
+        if (!link) { navInd.classList.remove('is-visible'); currentActiveLink = null; return; }
+        currentActiveLink = link;
+        navInd.style.transform = `translateX(${link.offsetLeft}px) scaleX(${link.offsetWidth})`;
+        navInd.classList.add('is-visible');
+      }
+      window.addEventListener('resize', () => { if (currentActiveLink) moveNavIndicator(currentActiveLink); }, { passive: true });
+
+      // Reading progress fallback & section observer (always works even without CDN)
+      const progressBar = document.getElementById('scrollProgress');
+      const updateProgressFallback = () => {
+        if (!progressBar) return;
+        const max = document.documentElement.scrollHeight - window.innerHeight;
+        const ratio = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+        progressBar.style.transform = `scaleX(${ratio})`;
+      };
+      window.addEventListener('scroll', updateProgressFallback, { passive: true });
+      updateProgressFallback();
+
+      const observedSections = navLinks
+        .map(link => ({ link, sec: document.querySelector(link.getAttribute('href')) }))
+        .filter(item => item.sec);
+      if ('IntersectionObserver' in window) {
+        const secIO = new IntersectionObserver(entries => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              const found = observedSections.find(o => o.sec === entry.target);
+              if (found) moveNavIndicator(found.link);
+            }
+          });
+        }, { rootMargin: '-38% 0px -54% 0px', threshold: 0 });
+        observedSections.forEach(o => secIO.observe(o.sec));
+        const heroEl = document.getElementById('beranda');
+        if (heroEl) {
+          new IntersectionObserver(entries => {
+            if (entries[0].isIntersecting) moveNavIndicator(null);
+          }, { rootMargin: '-35% 0px -55% 0px' }).observe(heroEl);
+        }
+      }
+
+      if (reduced || !window.gsap || !window.ScrollTrigger || !window.Lenis) return;
+
+      const { gsap, ScrollTrigger, Lenis } = window;
+      gsap.registerPlugin(ScrollTrigger);
+
+      // 1. Single-loop Lenis driven strictly by gsap.ticker (autoRaf: false, lagSmoothing: 0)
+      const lenis = new Lenis({
+        autoRaf: false,
+        lerp: 0.085,
+        smoothWheel: true,
+        touchMultiplier: 1.4
+      });
+      window.__lenis = lenis;
+      lenis.on('scroll', ScrollTrigger.update);
+      gsap.ticker.add(time => { lenis.raf(time * 1000); });
+      gsap.ticker.lagSmoothing(0);
+
+      // Silky anchor smooth scrolling via Lenis
+      document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', e => {
+          const id = anchor.getAttribute('href');
+          if (!id || id === '#') return;
+          const target = document.querySelector(id);
+          if (!target) return;
+          e.preventDefault();
+          lenis.scrollTo(target, { offset: id === '#beranda' ? 0 : -68, duration: 1.15 });
+        });
+      });
+
+      // 2. GPU-only GSAP Context choreography (transform & opacity strictly)
+      const ctx = gsap.context(() => {
+        // Hero entrance stagger
+        gsap.from('.hero-content > *', {
+          y: 26,
+          opacity: 0,
+          duration: 0.85,
+          stagger: 0.09,
+          ease: 'power3.out',
+          clearProps: 'transform,opacity'
+        });
+
+        // Hero Mountain woodblock gentle depth parallax
+        gsap.to('.hero-bg-img', {
+          yPercent: 12,
+          scale: 1.13,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: '#beranda',
+            start: 'top top',
+            end: 'bottom top',
+            scrub: true
+          }
+        });
+
+        // Section headings reveal
+        gsap.utils.toArray('.sec-kicker, .sec-heading').forEach(el => {
+          gsap.from(el, {
+            y: 20,
+            opacity: 0,
+            duration: 0.72,
+            ease: 'power3.out',
+            clearProps: 'transform,opacity',
+            scrollTrigger: { trigger: el, start: 'top 88%', once: true }
+          });
+        });
+
+        // 01 Karya pilihan — 2x2 editorial mat cards + subtle inner zoom settle
+        gsap.from('.work-card', {
+          y: 34,
+          opacity: 0,
+          duration: 0.82,
+          stagger: 0.11,
+          ease: 'power3.out',
+          clearProps: 'transform,opacity',
+          scrollTrigger: { trigger: '#featuredGrid', start: 'top 84%', once: true }
+        });
+        gsap.from('.work-card .shot-img', {
+          scale: 1.07,
+          duration: 1.05,
+          stagger: 0.11,
+          ease: 'power2.out',
+          clearProps: 'transform',
+          scrollTrigger: { trigger: '#featuredGrid', start: 'top 84%', once: true }
+        });
+
+        // 02 Lab — 4 compact cards
+        gsap.from('.lab-card', {
+          y: 26,
+          opacity: 0,
+          duration: 0.7,
+          stagger: 0.08,
+          ease: 'power3.out',
+          clearProps: 'transform,opacity',
+          scrollTrigger: { trigger: '#labGrid', start: 'top 86%', once: true }
+        });
+
+        // 03 Profil skill rows
+        gsap.from('.skill-row', {
+          y: 18,
+          opacity: 0,
+          duration: 0.65,
+          stagger: 0.08,
+          ease: 'power2.out',
+          clearProps: 'transform,opacity',
+          scrollTrigger: { trigger: '.skill-list', start: 'top 85%', once: true }
+        });
+
+        // 04 Layanan dark rows
+        gsap.from('.service-row', {
+          y: 24,
+          opacity: 0,
+          duration: 0.75,
+          stagger: 0.1,
+          ease: 'power3.out',
+          clearProps: 'transform,opacity',
+          scrollTrigger: { trigger: '.service-list', start: 'top 84%', once: true }
+        });
+
+        // 05 Proses 4 columns
+        gsap.from('.process-step', {
+          y: 24,
+          opacity: 0,
+          duration: 0.72,
+          stagger: 0.09,
+          ease: 'power3.out',
+          clearProps: 'transform,opacity',
+          scrollTrigger: { trigger: '.process-grid', start: 'top 85%', once: true }
+        });
+
+        // 06 FAQ & 07 Contact card
+        gsap.from('.faq-item', {
+          y: 18,
+          opacity: 0,
+          duration: 0.62,
+          stagger: 0.07,
+          ease: 'power2.out',
+          clearProps: 'transform,opacity',
+          scrollTrigger: { trigger: '.faq-list', start: 'top 86%', once: true }
+        });
+
+        gsap.from('.contact-card', {
+          y: 28,
+          opacity: 0,
+          duration: 0.8,
+          ease: 'power3.out',
+          clearProps: 'transform,opacity',
+          scrollTrigger: { trigger: '#kontak', start: 'top 82%', once: true }
+        });
+      });
+
+      // Controlled refresh once images & fonts settle
+      window.addEventListener('load', () => { ScrollTrigger.refresh(); });
+      window.addEventListener('pagehide', () => { ctx.revert(); lenis.destroy(); });
+    });
   </script>
 </body>
 </html>
