@@ -17,8 +17,6 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.175.0/build/three.module.js" crossorigin />
-  <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.175.0/build/three.core.js" crossorigin />
 
   <script type="importmap">
     {
@@ -1301,6 +1299,306 @@
       .hero-coord-city { display: none; }
     }
 
+    /* Editorial Accents — Cohesive Magazine Texture & Visual Density */
+    .proof-band {
+      background: var(--ink);
+      color: var(--ivory);
+      border-top: 1px solid rgba(193, 154, 107, 0.24);
+      border-bottom: 1px solid rgba(193, 154, 107, 0.2);
+    }
+    .proof-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    @media (min-width: 900px) {
+      .proof-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    }
+    .proof-item {
+      padding: 22px 18px;
+      border-bottom: 1px solid rgba(247, 242, 233, 0.1);
+      border-right: 1px solid rgba(247, 242, 233, 0.1);
+    }
+    .proof-item:nth-child(2n) { border-right: 0; }
+    .proof-item:nth-last-child(-n+2) { border-bottom: 0; }
+    @media (min-width: 900px) {
+      .proof-item {
+        padding: 26px 24px;
+        border-bottom: 0;
+        border-right: 1px solid rgba(247, 242, 233, 0.12);
+      }
+      .proof-item:nth-child(2n) { border-right: 1px solid rgba(247, 242, 233, 0.12); }
+      .proof-item:last-child { border-right: 0; }
+      .proof-item:first-child { padding-left: 0; }
+    }
+    .proof-num {
+      margin: 0;
+      font-family: 'Newsreader', Georgia, serif;
+      font-style: italic;
+      font-weight: 400;
+      font-size: clamp(1.85rem, 3vw, 2.45rem);
+      line-height: 1;
+      color: #E8C99B;
+      font-variant-numeric: tabular-nums;
+    }
+    .proof-label {
+      margin: 8px 0 0;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ivory);
+    }
+    .proof-sub {
+      margin: 4px 0 0;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10.5px;
+      color: rgba(247, 242, 233, 0.56);
+      letter-spacing: 0.02em;
+    }
+
+    /* Subtle Drafting-Paper Micro-Dot Pattern for Lab & Process */
+    .band-drafting {
+      background-image: radial-gradient(rgba(30, 23, 20, 0.09) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+
+    /* Oversized Quiet Editorial Folio Numeral in Section Corners */
+    .sec-folio {
+      position: absolute;
+      right: clamp(16px, 4vw, 56px);
+      top: 18px;
+      font-family: 'Newsreader', Georgia, serif;
+      font-style: italic;
+      font-weight: 400;
+      font-size: clamp(5.5rem, 11vw, 9.5rem);
+      line-height: 0.85;
+      letter-spacing: -0.04em;
+      color: rgba(193, 154, 107, 0.14);
+      pointer-events: none;
+      user-select: none;
+      z-index: 0;
+    }
+    .band-ink .sec-folio, .band-crimson .sec-folio {
+      color: rgba(232, 201, 155, 0.09);
+    }
+    .sec-pad > .container { position: relative; z-index: 1; }
+
+    /* Monograph Plate Caption Inside Karya Pilihan Mat Frames */
+    .mat-caption {
+      margin-top: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.11em;
+      text-transform: uppercase;
+      color: rgba(247, 242, 233, 0.82);
+    }
+    .mat-camel .mat-caption, .mat-sand .mat-caption {
+      color: rgba(30, 23, 20, 0.72);
+    }
+
+    /* Profile Dossier Metadata Card & Tactile Skill Chips */
+    .profile-dossier {
+      margin-top: 24px;
+      padding: 16px 18px;
+      border-radius: 12px;
+      background: var(--surface);
+      border: 1px solid var(--rule);
+      border-left: 3px solid var(--crimson);
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+    .dossier-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 6px 16px;
+      padding-bottom: 8px;
+      border-bottom: 1px dashed var(--rule);
+      font-size: 12.5px;
+    }
+    .dossier-row:last-child { padding-bottom: 0; border-bottom: 0; }
+    .dossier-key {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10.5px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--crimson);
+    }
+    .dossier-val {
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .skill-chips {
+      margin-top: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .skill-chip {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--rule);
+      background: var(--surface);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: var(--ink);
+      transition: border-color 160ms var(--ease), color 160ms var(--ease), background-color 160ms var(--ease);
+    }
+    .skill-chip:hover {
+      border-color: var(--crimson);
+      color: var(--crimson);
+      background: #FFFFFF;
+    }
+
+    /* Quiet Editorial Discipline Ticker Strip */
+    .marquee-band {
+      background: var(--sand);
+      border-top: 1px solid var(--rule);
+      border-bottom: 1px solid rgba(247, 242, 233, 0.12);
+      overflow: hidden;
+      padding: 15px 0;
+    }
+    .marquee-track {
+      display: flex;
+      align-items: center;
+      width: max-content;
+      animation: editorialMarquee 34s linear infinite;
+      will-change: transform;
+    }
+    .marquee-band:hover .marquee-track { animation-play-state: paused; }
+    .marquee-group {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      padding-right: 24px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    .marquee-sep {
+      color: var(--crimson);
+      font-size: 9px;
+    }
+    @keyframes editorialMarquee {
+      from { transform: translate3d(0, 0, 0); }
+      to { transform: translate3d(-50%, 0, 0); }
+    }
+
+    /* Enhanced Service Rows with Hover Hairline & Deliverable Pills */
+    .service-row {
+      position: relative;
+      padding-left: 14px;
+      transition: background-color 200ms var(--ease);
+    }
+    .service-row::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 24px;
+      bottom: 24px;
+      width: 2px;
+      background: var(--camel);
+      transform: scaleY(0);
+      transform-origin: top center;
+      transition: transform 260ms var(--ease);
+    }
+    @media (hover: hover) and (pointer: fine) {
+      .service-row:hover { background: rgba(247, 242, 233, 0.03); }
+      .service-row:hover::before { transform: scaleY(1); }
+    }
+    .service-pills {
+      margin-top: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .service-pill {
+      padding: 3px 9px;
+      border-radius: 999px;
+      border: 1px solid rgba(193, 154, 107, 0.34);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10.5px;
+      color: #E8C99B;
+    }
+
+    /* Connected Timeline Rail & Duration Badges on 05 / Alur Kerja */
+    .process-step {
+      position: relative;
+      padding-top: 24px;
+    }
+    .process-step::before {
+      content: "◆";
+      position: absolute;
+      top: -6px;
+      left: 0;
+      font-size: 10px;
+      line-height: 1;
+      color: var(--crimson);
+      background: var(--ivory);
+      padding-right: 6px;
+    }
+    .process-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .process-head .process-num { margin: 0; }
+    .process-duration {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10.5px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      padding: 3px 8px;
+      border-radius: 999px;
+      border: 1px solid var(--rule);
+      background: var(--surface);
+    }
+
+    /* Subtle Floating Back-to-Top Editorial Pill */
+    .back-top-btn {
+      position: fixed;
+      right: 20px;
+      bottom: 22px;
+      z-index: 45;
+      width: 44px;
+      height: 44px;
+      border-radius: 999px;
+      border: 1px solid rgba(193, 154, 107, 0.52);
+      background: rgba(30, 23, 20, 0.9);
+      color: var(--ivory);
+      font-size: 16px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      backdrop-filter: blur(6px);
+      opacity: 0;
+      transform: translateY(12px);
+      pointer-events: none;
+      transition: opacity 220ms var(--ease), transform 220ms var(--ease), background-color 160ms var(--ease);
+    }
+    .back-top-btn.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+    .back-top-btn:hover {
+      background: var(--crimson);
+      border-color: var(--crimson);
+    }
+
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
     }
@@ -1426,8 +1724,37 @@
       </div>
     </section>
 
+    <!-- Architectural Proof & Metrics Strip -->
+    <section class="proof-band" aria-label="Ringkasan pencapaian proyek">
+      <div class="container">
+        <div class="proof-grid">
+          <div class="proof-item">
+            <p class="proof-num">04</p>
+            <p class="proof-label">Aplikasi Produksi &amp; Web3</p>
+            <p class="proof-sub">KRONIK · GOVOTE · LedgerGuard · Starter</p>
+          </div>
+          <div class="proof-item">
+            <p class="proof-num">86,5%</p>
+            <p class="proof-label">Partisipasi E-Voting Live</p>
+            <p class="proof-sub">45 / 52 mahasiswa aktif di go-vote.tech</p>
+          </div>
+          <div class="proof-item">
+            <p class="proof-num">50+</p>
+            <p class="proof-label">Unit Test &amp; Audit Keamanan</p>
+            <p class="proof-sub">Vitest · Playwright · HMAC · SSRF Guard</p>
+          </div>
+          <div class="proof-item">
+            <p class="proof-num">04</p>
+            <p class="proof-label">Demo Interaktif Langsung</p>
+            <p class="proof-sub">WebRTC · UMKM · Inventaris · Python</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- 01 / PROYEK — Karya pilihan (2x2 Editorial Mat-Framed Grid) -->
     <section id="proyek" class="sec-pad band-ivory">
+      <span class="sec-folio" aria-hidden="true">01</span>
       <div class="container">
         <div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:20px;">
           <div>
@@ -1462,7 +1789,8 @@
     </div>
 
     <!-- 02 / LAB — Eksperimen & prototipe (2x2 Spacious Clear Cards) -->
-    <section id="lab" class="sec-pad band-sand">
+    <section id="lab" class="sec-pad band-sand band-drafting">
+      <span class="sec-folio" aria-hidden="true">02</span>
       <div class="container">
         <div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px;">
           <div style="max-width:560px;">
@@ -1498,6 +1826,7 @@
 
     <!-- 03 / PROFIL — Tentang saya -->
     <section id="tentang" class="sec-pad band-ivory">
+      <span class="sec-folio" aria-hidden="true">03</span>
       <div class="container split-12">
         <div>
           <p class="sec-kicker">03 / PROFIL</p>
@@ -1508,7 +1837,23 @@
           <p style="margin:14px 0 0;font-size:14px;line-height:1.7;color:var(--muted);">
             Saya menyukai web yang cepat: HTML semantik, CSS responsif, dan arsitektur fullstack yang mudah diaudit. Untuk pekerjaan data yang berulang, saya menggunakan Python agar waktu tidak habis untuk menyalin dan merapikan data.
           </p>
-          <div style="margin-top:24px;display:flex;flex-wrap:wrap;gap:20px;font-size:13px;font-weight:600;">
+
+          <div class="profile-dossier">
+            <div class="dossier-row">
+              <span class="dossier-key">◆ Status</span>
+              <span class="dossier-val">Terbuka untuk proyek &amp; kolaborasi</span>
+            </div>
+            <div class="dossier-row">
+              <span class="dossier-key">◆ Kampus</span>
+              <span class="dossier-val">SISTEKIN · UNTAG Surabaya</span>
+            </div>
+            <div class="dossier-row">
+              <span class="dossier-key">◆ Domisili</span>
+              <span class="dossier-val">Surabaya, Indonesia (WIB)</span>
+            </div>
+          </div>
+
+          <div style="margin-top:22px;display:flex;flex-wrap:wrap;gap:20px;font-size:13px;font-weight:600;">
             <a href="https://github.com/AzrielAria" target="_blank" rel="noopener noreferrer" class="work-link">GitHub / AzrielAria ↗</a>
             <a href="assets/CV-Azriel-Aria.pdf" target="_blank" download="CV-Azriel-Aria.pdf" class="work-link">Unduh CV (PDF) ↓</a>
           </div>
@@ -1517,26 +1862,87 @@
         <div class="skill-list">
           <div class="skill-row">
             <h3>Frontend &amp; Fullstack Web</h3>
-            <p>Next.js 16, React, TypeScript, Tailwind CSS, HTML5, JavaScript ES6+, WebRTC, Canvas API</p>
+            <div class="skill-chips">
+              <span class="skill-chip">Next.js 16</span>
+              <span class="skill-chip">React</span>
+              <span class="skill-chip">TypeScript</span>
+              <span class="skill-chip">Tailwind CSS</span>
+              <span class="skill-chip">Three.js</span>
+              <span class="skill-chip">GSAP + Lenis</span>
+              <span class="skill-chip">WebRTC</span>
+              <span class="skill-chip">Canvas API</span>
+            </div>
           </div>
           <div class="skill-row">
             <h3>UI/UX &amp; Prototyping</h3>
-            <p>Sistem desain editorial, arsitektur komponen Mobbin, aksesibilitas WCAG AA, desktop &amp; mobile-first</p>
+            <div class="skill-chips">
+              <span class="skill-chip">Editorial Design System</span>
+              <span class="skill-chip">Mobbin Patterns</span>
+              <span class="skill-chip">Figma</span>
+              <span class="skill-chip">WCAG AA</span>
+              <span class="skill-chip">Mobile-First</span>
+            </div>
           </div>
           <div class="skill-row">
             <h3>Backend, Database &amp; Keamanan</h3>
-            <p>PostgreSQL ACID, Supabase (pgvector + RLS), HMAC-SHA256, proteksi SSRF, rate limiting, Vitest &amp; Playwright</p>
+            <div class="skill-chips">
+              <span class="skill-chip">PostgreSQL ACID</span>
+              <span class="skill-chip">Supabase + RLS</span>
+              <span class="skill-chip">pgvector</span>
+              <span class="skill-chip">HMAC-SHA256</span>
+              <span class="skill-chip">SSRF Guard</span>
+              <span class="skill-chip">Vitest</span>
+              <span class="skill-chip">Playwright</span>
+            </div>
           </div>
           <div class="skill-row">
             <h3>Python &amp; Otomasi Data</h3>
-            <p>Python 3, Requests, BeautifulSoup, pembersihan data &amp; ekspor CSV/Excel, GitHub Actions CI &amp; Vercel</p>
+            <div class="skill-chips">
+              <span class="skill-chip">Python 3</span>
+              <span class="skill-chip">BeautifulSoup</span>
+              <span class="skill-chip">Requests</span>
+              <span class="skill-chip">CSV / Excel Pipeline</span>
+              <span class="skill-chip">GitHub Actions CI</span>
+              <span class="skill-chip">Vercel</span>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
+    <!-- Quiet Editorial Discipline & Stack Marquee -->
+    <div class="marquee-band" aria-hidden="true">
+      <div class="marquee-track">
+        <div class="marquee-group">
+          <span>NEXT.JS 16</span><span class="marquee-sep">◆</span>
+          <span>TYPESCRIPT</span><span class="marquee-sep">◆</span>
+          <span>POSTGRESQL ACID</span><span class="marquee-sep">◆</span>
+          <span>SUPABASE RLS</span><span class="marquee-sep">◆</span>
+          <span>THREE.JS WEBGL</span><span class="marquee-sep">◆</span>
+          <span>GSAP + LENIS</span><span class="marquee-sep">◆</span>
+          <span>PYTHON 3 OTOMASI</span><span class="marquee-sep">◆</span>
+          <span>BLOCKCHAIN EVM</span><span class="marquee-sep">◆</span>
+          <span>UI/UX EDITORIAL</span><span class="marquee-sep">◆</span>
+          <span>PLAYWRIGHT QA</span><span class="marquee-sep">◆</span>
+        </div>
+        <div class="marquee-group">
+          <span>NEXT.JS 16</span><span class="marquee-sep">◆</span>
+          <span>TYPESCRIPT</span><span class="marquee-sep">◆</span>
+          <span>POSTGRESQL ACID</span><span class="marquee-sep">◆</span>
+          <span>SUPABASE RLS</span><span class="marquee-sep">◆</span>
+          <span>THREE.JS WEBGL</span><span class="marquee-sep">◆</span>
+          <span>GSAP + LENIS</span><span class="marquee-sep">◆</span>
+          <span>PYTHON 3 OTOMASI</span><span class="marquee-sep">◆</span>
+          <span>BLOCKCHAIN EVM</span><span class="marquee-sep">◆</span>
+          <span>UI/UX EDITORIAL</span><span class="marquee-sep">◆</span>
+          <span>PLAYWRIGHT QA</span><span class="marquee-sep">◆</span>
+        </div>
+      </div>
+    </div>
+
     <!-- 04 / LAYANAN — Dark Warm Ink Band -->
     <section id="layanan" class="sec-pad band-ink">
+      <span class="sec-folio" aria-hidden="true">04</span>
       <svg class="band-watermark" viewBox="0 0 240 240" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
         <circle cx="120" cy="120" r="108" stroke="#C19A6B" stroke-width="1" stroke-dasharray="3 5" />
         <circle cx="120" cy="120" r="82" stroke="#C19A6B" stroke-width="0.9" />
@@ -1551,17 +1957,38 @@
           <div class="service-row">
             <span class="service-num">01</span>
             <h3 class="service-name">Web Development</h3>
-            <p class="service-desc">Landing page dengan tombol WhatsApp, profil usaha dan katalog produk, hingga aplikasi web fullstack modern siap publikasi ke Vercel atau GitHub Pages.</p>
+            <div>
+              <p class="service-desc">Landing page dengan tombol WhatsApp, profil usaha dan katalog produk, hingga aplikasi web fullstack modern siap publikasi ke Vercel atau GitHub Pages.</p>
+              <div class="service-pills">
+                <span class="service-pill">Landing Page</span>
+                <span class="service-pill">Web App Fullstack</span>
+                <span class="service-pill">Deploy + Domain</span>
+              </div>
+            </div>
           </div>
           <div class="service-row">
             <span class="service-num">02</span>
             <h3 class="service-name">UI/UX &amp; Prototyping</h3>
-            <p class="service-desc">Mulai dari memetakan alur pengguna, menyusun wireframe, hingga membuat antarmuka bersih yang nyaman dipakai di ponsel maupun desktop.</p>
+            <div>
+              <p class="service-desc">Mulai dari memetakan alur pengguna, menyusun wireframe, hingga membuat antarmuka bersih yang nyaman dipakai di ponsel maupun desktop.</p>
+              <div class="service-pills">
+                <span class="service-pill">Wireframe</span>
+                <span class="service-pill">Design System</span>
+                <span class="service-pill">Prototipe Figma</span>
+              </div>
+            </div>
           </div>
           <div class="service-row">
             <span class="service-num">03</span>
             <h3 class="service-name">Otomasi Python</h3>
-            <p class="service-desc">Mengumpulkan data publik secara terjadwal, menormalisasi format yang tidak konsisten, membuang duplikat, dan mengekspor hasil bersih ke CSV atau Excel.</p>
+            <div>
+              <p class="service-desc">Mengumpulkan data publik secara terjadwal, menormalisasi format yang tidak konsisten, membuang duplikat, dan mengekspor hasil bersih ke CSV atau Excel.</p>
+              <div class="service-pills">
+                <span class="service-pill">Web Scraping</span>
+                <span class="service-pill">Data Cleaning</span>
+                <span class="service-pill">Ekspor CSV / Excel</span>
+              </div>
+            </div>
           </div>
         </div>
 
@@ -1572,29 +1999,42 @@
     </section>
 
     <!-- 05 / PROSES — Alur kerja -->
-    <section id="alur-kerja" class="sec-pad band-ivory">
+    <section id="alur-kerja" class="sec-pad band-ivory band-drafting">
+      <span class="sec-folio" aria-hidden="true">05</span>
       <div class="container">
         <p class="sec-kicker">05 / PROSES</p>
         <h2 class="sec-heading">Alur kerja</h2>
 
         <div class="process-grid">
           <article class="process-step">
-            <p class="process-num">01</p>
+            <div class="process-head">
+              <p class="process-num">01</p>
+              <span class="process-duration">Hari 1</span>
+            </div>
             <h3>Konsultasi</h3>
             <p>Kita sepakati tujuan, fitur, target waktu, dan biaya pengerjaan secara transparan sejak awal.</p>
           </article>
           <article class="process-step">
-            <p class="process-num">02</p>
+            <div class="process-head">
+              <p class="process-num">02</p>
+              <span class="process-duration">Hari 2–4</span>
+            </div>
             <h3>Desain &amp; pengembangan</h3>
             <p>Saya membuat struktur antarmuka dan mengembangkan fitur bertahap agar Anda bisa meninjau progresnya.</p>
           </article>
           <article class="process-step">
-            <p class="process-num">03</p>
+            <div class="process-head">
+              <p class="process-num">03</p>
+              <span class="process-duration">Hari 5</span>
+            </div>
             <h3>Pengujian bersama</h3>
             <p>Kita cek tampilan di ponsel dan laptop, lalu sesuaikan konten dan fungsi yang diperlukan.</p>
           </article>
           <article class="process-step">
-            <p class="process-num">04</p>
+            <div class="process-head">
+              <p class="process-num">04</p>
+              <span class="process-duration">Hari 6–7</span>
+            </div>
             <h3>Publikasi &amp; serah terima</h3>
             <p>Website tayang di hosting pilihan Anda, atau skrip diserahkan beserta panduan pemakaian.</p>
           </article>
@@ -1604,6 +2044,7 @@
 
     <!-- 06 / FAQ — Pertanyaan umum -->
     <section id="faq" class="sec-pad band-sand">
+      <span class="sec-folio" aria-hidden="true">06</span>
       <div class="container split-12">
         <div>
           <p class="sec-kicker">06 / FAQ</p>
@@ -1637,6 +2078,7 @@
 
     <!-- 07 / KONTAK — Macedonian Crimson Band + Formulir Pesan -->
     <section id="kontak" class="sec-pad band-crimson">
+      <span class="sec-folio" aria-hidden="true">07</span>
       <svg class="band-watermark" viewBox="0 0 240 240" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
         <circle cx="120" cy="120" r="110" stroke="#F7F2E9" stroke-width="1" />
         <circle cx="120" cy="120" r="86" stroke="#E8C99B" stroke-width="0.9" stroke-dasharray="4 6" />
@@ -1709,6 +2151,9 @@
     </div>
   </footer>
 
+  <!-- Floating Back-to-Top Editorial Pill -->
+  <button id="backTopBtn" type="button" class="back-top-btn" aria-label="Kembali ke atas">↑</button>
+
   <!-- Accessible Project Detail Modal -->
   <div id="projectModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="mTitle" hidden>
     <div class="modal-box">
@@ -1749,6 +2194,7 @@
     const FEATURED_WORKS = [
       {
         id: 'kronik-dossier',
+        plate: 'FIG. 01 — AI RESEARCH STUDIO',
         title: 'KRONIK',
         fullTitle: 'KRONIK — Evidence-First Research Workspace',
         mat: 'mat-crimson',
@@ -1770,6 +2216,7 @@
       },
       {
         id: 'go-vote',
+        plate: 'FIG. 02 — BLOCKCHAIN E-VOTING',
         title: 'GOVOTE',
         fullTitle: 'GOVOTE — E-Voting Blockchain HIMASISTA × SISTEKIN',
         mat: 'mat-camel',
@@ -1791,6 +2238,7 @@
       },
       {
         id: 'ledgerguard',
+        plate: 'FIG. 03 — DOUBLE-ENTRY FINTECH',
         title: 'LEDGERGUARD',
         fullTitle: 'LEDGERGUARD — Payment Reliability & Trace Explorer',
         mat: 'mat-sand',
@@ -1812,6 +2260,7 @@
       },
       {
         id: 'next-editorial-ai-starter',
+        plate: 'FIG. 04 — SWISS DEV-TOOL',
         title: 'Next Editorial AI Starter Kit',
         fullTitle: 'Next Editorial AI Starter Kit — Swiss Dev-Tool',
         mat: 'mat-ink',
@@ -1952,6 +2401,10 @@
               <div class="shot-wrap">
                 <img src="${w.image}" alt="Tampilan ${w.title}" class="shot-img" loading="lazy" decoding="async" />
               </div>
+              <div class="mat-caption">
+                <span>${w.plate || ''}</span>
+                <span>DETAIL ↗</span>
+              </div>
             </button>
             <div class="work-meta">
               <div style="min-width:0;">
@@ -2065,11 +2518,22 @@
     modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
     document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
 
-    // Sticky header scroll state
+    // Sticky header scroll state + Back-to-Top button visibility
     const header = document.getElementById('siteHeader');
-    const syncHeader = () => header.classList.toggle('scrolled', window.scrollY > 36);
+    const backTopBtn = document.getElementById('backTopBtn');
+    const syncHeader = () => {
+      const y = window.scrollY;
+      header.classList.toggle('scrolled', y > 36);
+      if (backTopBtn) backTopBtn.classList.toggle('is-visible', y > 520);
+    };
     window.addEventListener('scroll', syncHeader, { passive: true });
     syncHeader();
+    if (backTopBtn) {
+      backTopBtn.addEventListener('click', () => {
+        if (window.__lenis) window.__lenis.scrollTo(0, { duration: 1.1 });
+        else window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    }
 
     // Mobile nav drawer
     const mobileBtn = document.getElementById('mobileMenuBtn');
@@ -2223,6 +2687,17 @@
             end: 'bottom top',
             scrub: true
           }
+        });
+
+        // Proof strip subtle stagger
+        gsap.from('.proof-item', {
+          y: 18,
+          opacity: 0,
+          duration: 0.65,
+          stagger: 0.08,
+          ease: 'power2.out',
+          clearProps: 'transform,opacity',
+          scrollTrigger: { trigger: '.proof-band', start: 'top 92%', once: true }
         });
 
         // Section headings reveal
