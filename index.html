@@ -36,9 +36,6 @@
         var seen = window.sessionStorage && window.sessionStorage.getItem('azriel_intro_seen');
         if (force || !seen) {
           document.documentElement.classList.add('intro-active');
-          setTimeout(function () {
-            document.documentElement.classList.remove('intro-active');
-          }, 7000);
         }
       } catch (e) {}
     })();
@@ -1101,12 +1098,12 @@
     }
     .modal-callout p { margin: 0; font-size: 13.5px; line-height: 1.6; color: var(--ink); }
 
-    /* 3D Logo "A" & "Get to know me" Cinematic Intro */
+    /* Matte Architectural 3D Logo "A" & Interactive "Get to know me" Welcome Gate */
     :root {
-      --intro-stage: 176px;
+      --intro-stage: 168px;
     }
     @media (min-width: 640px) {
-      :root { --intro-stage: 224px; }
+      :root { --intro-stage: 208px; }
     }
     .intro-overlay {
       position: fixed;
@@ -1134,33 +1131,50 @@
       position: fixed;
       inset: 0;
       z-index: 1;
-      background-color: #1E1714;
-      background-image:
-        radial-gradient(circle at 50% 42%, rgba(200, 162, 116, 0.14) 0%, transparent 28%),
-        radial-gradient(circle at 50% 42%, #7D1726 0%, #4A0E18 52%, #1E1714 100%);
+      background-color: #171311;
       will-change: opacity;
     }
-    .intro-backdrop::before {
-      content: "";
-      position: absolute;
-      inset: 22px;
-      border: 1px solid rgba(193, 154, 107, 0.22);
-      border-radius: 12px;
+
+    .intro-topbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 4;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 24px 20px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: rgba(247, 242, 233, 0.5);
       pointer-events: none;
+      opacity: 0;
+      will-change: transform, opacity;
     }
-    @media (max-width: 639px) {
-      .intro-backdrop::before { inset: 14px; }
+    @media (min-width: 640px) {
+      .intro-topbar { padding: 28px 40px; }
+    }
+
+    .intro-center {
+      position: fixed;
+      inset: 0;
+      z-index: 3;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+      padding: 80px 24px 48px;
+      pointer-events: none;
     }
 
     .intro-logo-stage {
-      position: fixed;
-      left: 50%;
-      top: 42%;
       width: var(--intro-stage);
       height: var(--intro-stage);
-      margin-left: calc(var(--intro-stage) / -2);
-      margin-top: calc(var(--intro-stage) / -2);
-      z-index: 3;
+      flex-shrink: 0;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -1175,87 +1189,82 @@
     }
     .intro-fallback-svg {
       display: block;
-      filter: drop-shadow(0 16px 28px rgba(15, 10, 8, 0.45));
     }
     .intro-fallback-svg[hidden] { display: none; }
 
     .intro-copy {
-      position: fixed;
-      left: 50%;
-      top: calc(42% + var(--intro-stage) / 2 + 8px);
-      transform: translateX(-50%);
-      z-index: 2;
-      width: min(90vw, 520px);
+      width: min(100%, 440px);
       text-align: center;
-      pointer-events: none;
-    }
-    .intro-kicker {
-      margin: 0 0 8px;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 10.5px;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      color: #E8C99B;
+      pointer-events: auto;
       opacity: 0;
       will-change: transform, opacity;
     }
     .intro-tagline {
       margin: 0;
-      overflow: hidden;
       font-family: 'Newsreader', Georgia, serif;
       font-style: italic;
       font-weight: 400;
-      font-size: clamp(2.05rem, 4.8vw, 3.35rem);
-      line-height: 1.12;
-      letter-spacing: -0.015em;
+      font-size: clamp(2.2rem, 5vw, 3.4rem);
+      line-height: 1.08;
+      letter-spacing: -0.02em;
       color: var(--ivory);
     }
-    .intro-tagline-inner {
-      display: inline-block;
-      opacity: 0;
-      will-change: transform, opacity;
+    .intro-sub {
+      margin: 12px 0 0;
+      font-size: 14px;
+      line-height: 1.6;
+      color: rgba(247, 242, 233, 0.64);
     }
-    .intro-rule {
-      width: 112px;
-      height: 1px;
-      margin: 18px auto 0;
-      background: linear-gradient(90deg, transparent, var(--camel), transparent);
-      transform-origin: center center;
-      transform: scaleX(0);
-      opacity: 0;
-      will-change: transform, opacity;
+    .intro-cta-wrap {
+      margin-top: 28px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
     }
-
-    .intro-skip {
-      position: fixed;
-      right: 22px;
-      bottom: 22px;
-      z-index: 4;
+    .intro-cta {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      min-height: 44px;
-      padding: 0 16px;
+      justify-content: center;
+      gap: 10px;
+      min-height: 48px;
+      min-width: 176px;
+      padding: 0 28px;
       border-radius: 999px;
-      border: 1px solid rgba(232, 201, 155, 0.34);
-      background: rgba(30, 23, 20, 0.42);
-      color: var(--ivory);
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 11px;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      cursor: pointer;
-      backdrop-filter: blur(6px);
-      opacity: 0;
-      transition: background-color 160ms var(--ease), border-color 160ms var(--ease), color 160ms var(--ease);
-    }
-    .intro-skip:hover {
+      border: 1px solid var(--ivory);
       background: var(--ivory);
-      border-color: var(--ivory);
-      color: var(--ink);
+      color: #171311;
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      cursor: pointer;
+      transition: transform 160ms var(--ease), background-color 160ms var(--ease), opacity 160ms var(--ease);
     }
-    @media (min-width: 640px) {
-      .intro-skip { right: 34px; bottom: 32px; }
+    .intro-cta:hover:not(:disabled) {
+      background: #FFFFFF;
+      transform: translateY(-1px);
+    }
+    .intro-cta:active:not(:disabled) {
+      transform: translateY(0) scale(0.98);
+    }
+    .intro-cta:disabled {
+      opacity: 0.65;
+      cursor: default;
+    }
+    .intro-cta-arrow {
+      display: inline-block;
+      transition: transform 180ms var(--ease);
+    }
+    .intro-cta:hover:not(:disabled) .intro-cta-arrow {
+      transform: translateX(3px);
+    }
+    .intro-hint {
+      margin: 0;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      letter-spacing: 0.04em;
+      color: rgba(247, 242, 233, 0.46);
     }
 
     .hero-replay-btn {
@@ -1301,28 +1310,35 @@
   <!-- Reading Progress Hairline -->
   <div id="scrollProgress" class="scroll-progress" aria-hidden="true"></div>
 
-  <!-- 3D Logo "A" & "Get to know me" Intro Overlay -->
-  <div id="introOverlay" class="intro-overlay" role="presentation" aria-hidden="true" hidden>
+  <!-- Matte Architectural 3D Logo "A" & Interactive "Get to know me" Welcome Gate -->
+  <div id="introOverlay" class="intro-overlay" role="dialog" aria-modal="true" aria-labelledby="introTagline" aria-hidden="true" hidden>
     <div id="introBackdrop" class="intro-backdrop" aria-hidden="true"></div>
 
-    <div id="introLogoStage" class="intro-logo-stage" aria-hidden="true">
-      <svg id="introFallbackSvg" class="intro-fallback-svg" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" hidden>
-        <polygon points="50,12 12,88 26,88 50,40 74,88 88,88" fill="#F7F2E9" />
-        <polygon points="38,67 69,56 73,67 34,79" fill="#C8A274" />
-      </svg>
+    <div id="introTopbar" class="intro-topbar" aria-hidden="true">
+      <span>AZRIEL ARIA</span>
+      <span>PORTOFOLIO · 2026</span>
     </div>
 
-    <div class="intro-copy">
-      <p id="introKicker" class="intro-kicker">✦ AZRIEL ARIA · PORTOFOLIO</p>
-      <p class="intro-tagline">
-        <span id="introTaglineInner" class="intro-tagline-inner">Get to know me</span>
-      </p>
-      <div id="introRule" class="intro-rule" aria-hidden="true"></div>
-    </div>
+    <div class="intro-center">
+      <div id="introLogoStage" class="intro-logo-stage" aria-hidden="true">
+        <svg id="introFallbackSvg" class="intro-fallback-svg" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" hidden>
+          <polygon points="50,12 12,88 26,88 50,40 74,88 88,88" fill="#F7F2E9" />
+          <polygon points="38,67 69,56 73,67 34,79" fill="#C8A274" />
+        </svg>
+      </div>
 
-    <button id="introSkipBtn" type="button" class="intro-skip" aria-label="Lewati animasi pembuka">
-      Lewati ↗
-    </button>
+      <div id="introCopy" class="intro-copy">
+        <p id="introTagline" class="intro-tagline">Get to know me</p>
+        <p class="intro-sub">Web Developer, UI/UX &amp; Otomasi Python — Surabaya</p>
+        <div class="intro-cta-wrap">
+          <button id="introStartBtn" type="button" class="intro-cta">
+            <span>Get Started</span>
+            <span class="intro-cta-arrow" aria-hidden="true">→</span>
+          </button>
+          <p class="intro-hint">Klik tombol di atas atau tekan Enter</p>
+        </div>
+      </div>
+    </div>
   </div>
 
   <!-- Sticky Top Navigation -->
@@ -2310,6 +2326,6 @@
       window.addEventListener('pagehide', () => { ctx.revert(); lenis.destroy(); });
     });
   </script>
-  <script type="module" src="assets/intro-3d.js"></script>
+  <script type="module" src="assets/intro-3d.js" onerror="document.documentElement.classList.remove('intro-active')"></script>
 </body>
 </html>
