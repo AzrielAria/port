@@ -1456,33 +1456,147 @@
       background: #FFFFFF;
     }
 
-    /* Quiet Editorial Discipline Ticker Strip */
+    /* Accessible Skip Link */
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 8px;
+      z-index: 120;
+      padding: 10px 18px;
+      border-radius: 999px;
+      background: var(--crimson);
+      color: var(--ivory);
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .skip-link:focus { left: 16px; }
+
+    /* Quiet Editorial Discipline Ticker Strip (restrained slow speed) */
     .marquee-band {
       background: var(--sand);
       border-top: 1px solid var(--rule);
       border-bottom: 1px solid rgba(247, 242, 233, 0.12);
       overflow: hidden;
-      padding: 15px 0;
+      padding: 14px 0;
     }
     .marquee-track {
       display: flex;
       align-items: center;
       width: max-content;
-      animation: editorialMarquee 34s linear infinite;
+      animation: editorialMarquee 58s linear infinite;
       will-change: transform;
     }
     .marquee-band:hover .marquee-track { animation-play-state: paused; }
     .marquee-group {
       display: flex;
       align-items: center;
-      gap: 24px;
-      padding-right: 24px;
+      gap: 26px;
+      padding-right: 26px;
       font-family: 'JetBrains Mono', monospace;
       font-size: 11px;
       letter-spacing: 0.14em;
       text-transform: uppercase;
-      color: var(--muted);
+      color: rgba(95, 84, 77, 0.8);
       white-space: nowrap;
+    }
+
+    /* Standardized Card Status, Role & Journal Spotlight */
+    .work-meta-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      border: 1px solid var(--rule);
+      background: var(--surface);
+      color: var(--ink);
+    }
+    .status-pill.is-live {
+      background: #F5E6E8;
+      border-color: #DFB7BE;
+      color: #7C1524;
+    }
+    .work-role {
+      margin: 8px 0 0;
+      font-size: 12.5px;
+      color: var(--ink);
+      line-height: 1.5;
+    }
+    .work-role span {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10.5px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--crimson);
+      margin-right: 6px;
+    }
+    .work-link-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      min-height: 38px;
+      padding: 0 14px;
+      border-radius: 999px;
+      background: var(--crimson);
+      color: var(--ivory);
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 600;
+      transition: background-color 150ms var(--ease);
+    }
+    .work-link-primary:hover { background: var(--crimson-hover); }
+
+    .journal-card {
+      margin-top: 28px;
+      padding: 24px;
+      border-radius: 14px;
+      border: 1px solid var(--rule);
+      background: var(--surface);
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+      align-items: center;
+    }
+    @media (min-width: 768px) {
+      .journal-card { grid-template-columns: 1.5fr auto; padding: 28px 30px; }
+    }
+    .journal-title {
+      margin: 8px 0 0;
+      font-family: 'Newsreader', Georgia, serif;
+      font-size: clamp(1.4rem, 2.6vw, 1.85rem);
+      font-weight: 500;
+      line-height: 1.2;
+      color: var(--ink);
+    }
+    .skill-tier-tag {
+      display: inline-block;
+      margin-left: 8px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      vertical-align: middle;
+      border: 1px solid var(--rule);
+      color: var(--muted);
+      background: var(--sand);
+    }
+    .skill-tier-tag.is-learning {
+      background: #F4EDE1;
+      border-color: #DECAA8;
+      color: #6B4D25;
     }
     .marquee-sep {
       color: var(--crimson);
@@ -1605,6 +1719,7 @@
   </style>
 </head>
 <body>
+  <a href="#konten-utama" class="skip-link">Langsung ke konten utama</a>
   <!-- Reading Progress Hairline -->
   <div id="scrollProgress" class="scroll-progress" aria-hidden="true"></div>
 
@@ -1653,6 +1768,7 @@
       <nav class="nav-desktop" id="desktopNav" aria-label="Navigasi utama">
         <span id="navIndicator" class="nav-indicator" aria-hidden="true"></span>
         <a href="#proyek">Proyek</a>
+        <a href="#journal">Journal</a>
         <a href="#tentang">Tentang</a>
         <a href="#layanan">Layanan</a>
         <a href="#alur-kerja">Alur kerja</a>
@@ -1672,6 +1788,7 @@
     <div id="mobileDrawer" class="mobile-drawer" hidden>
       <a href="#proyek">Proyek</a>
       <a href="#lab">Eksperimen &amp; prototipe</a>
+      <a href="#journal">Developer Journal</a>
       <a href="#tentang">Tentang</a>
       <a href="#layanan">Layanan</a>
       <a href="#alur-kerja">Alur kerja</a>
@@ -1680,7 +1797,7 @@
     </div>
   </header>
 
-  <main>
+  <main id="konten-utama">
     <!-- HERO: Crimson Mountain Woodblock Sunrise -->
     <section id="beranda" class="hero-section">
       <div class="hero-bg-wrap" aria-hidden="true">
@@ -1690,17 +1807,17 @@
 
       <div class="container">
         <div class="hero-content">
-          <p class="hero-kicker">AZRIEL ARIA WIRATA NUGRAHA / SURABAYA, ID</p>
+          <p class="hero-kicker">WEB DEVELOPMENT · SYSTEM ENGINEERING · PYTHON AUTOMATION</p>
           <h1 class="hero-title">
             Web Developer<br />
             <em>&amp; Otomasi Python</em>
           </h1>
           <p class="hero-desc">
-            Saya membantu bisnis lokal dan kreator membangun website yang ringan, merancang antarmuka, dan mengotomatiskan pekerjaan berulang dengan Python.
+            Saya Azriel Aria di Surabaya — membangun aplikasi web yang dapat diverifikasi, merancang antarmuka yang jelas bagi pengguna, dan mengotomatiskan pekerjaan data berulang dengan Python.
           </p>
           <div class="hero-actions">
-            <a href="#kontak" class="btn-ivory">Konsultasi proyek ↗</a>
-            <a href="#proyek" class="btn-hero-ghost">Lihat karya ↓</a>
+            <a href="#proyek" class="btn-ivory">Lihat studi kasus ↓</a>
+            <a href="#kontak" class="btn-hero-ghost">Konsultasi proyek ↗</a>
           </div>
         </div>
       </div>
@@ -1724,29 +1841,29 @@
       </div>
     </section>
 
-    <!-- Architectural Proof & Metrics Strip -->
-    <section class="proof-band" aria-label="Ringkasan pencapaian proyek">
+    <!-- Verified Claims & Project Evidence Strip -->
+    <section class="proof-band" aria-label="Ringkasan bukti proyek terverifikasi">
       <div class="container">
         <div class="proof-grid">
           <div class="proof-item">
             <p class="proof-num">04</p>
-            <p class="proof-label">Aplikasi Produksi &amp; Web3</p>
-            <p class="proof-sub">KRONIK · GOVOTE · LedgerGuard · Starter</p>
+            <p class="proof-label">Proyek Utama Terpilih</p>
+            <p class="proof-sub">1 dipakai resmi · 2 demo sandbox · 1 starter</p>
           </div>
           <div class="proof-item">
             <p class="proof-num">86,5%</p>
-            <p class="proof-label">Partisipasi E-Voting Live</p>
-            <p class="proof-sub">45 / 52 mahasiswa aktif di go-vote.tech</p>
+            <p class="proof-label">Partisipasi GOVOTE (Teramati)</p>
+            <p class="proof-sub">45 / 52 mahasiswa DPT · HIMASISTA 2026/2027</p>
           </div>
           <div class="proof-item">
-            <p class="proof-num">50+</p>
-            <p class="proof-label">Unit Test &amp; Audit Keamanan</p>
-            <p class="proof-sub">Vitest · Playwright · HMAC · SSRF Guard</p>
+            <p class="proof-num">50</p>
+            <p class="proof-label">Tes Otomatis &amp; Cek Keamanan</p>
+            <p class="proof-sub">Vitest terverifikasi (28 + 17 + 5 tes)</p>
           </div>
           <div class="proof-item">
             <p class="proof-num">04</p>
-            <p class="proof-label">Demo Interaktif Langsung</p>
-            <p class="proof-sub">WebRTC · UMKM · Inventaris · Python</p>
+            <p class="proof-label">Demo Browser Siap Coba</p>
+            <p class="proof-sub">Photobooth · UMKM · Inventaris · Python</p>
           </div>
         </div>
       </div>
@@ -1809,6 +1926,28 @@
       </div>
     </section>
 
+    <!-- Developer Journal Spotlight -->
+    <section id="journal" class="sec-pad band-ivory" style="padding-block:64px;">
+      <div class="container">
+        <p class="sec-kicker">JOURNAL · CATATAN TEKNIS</p>
+        <h2 class="sec-heading">Catatan rekayasa dari masalah nyata</h2>
+        <article class="journal-card">
+          <div>
+            <p class="font-mono" style="margin:0;font-size:11px;letter-spacing:0.08em;text-transform:uppercase;color:var(--crimson);">
+              ARTIKEL #01 · KONKURENSI API &amp; LEDGERGUARD · 27 DES 2026
+            </p>
+            <h3 class="journal-title">Mencegah Tagihan Ganda Saat 5 Request Tiba di Milidetik yang Sama</h3>
+            <p style="margin:10px 0 0;font-size:14px;line-height:1.65;color:var(--muted);max-width:620px;">
+              Mengapa pola pengecekan <em>idempotency</em> biasa bocor pada tes paralel <code>Promise.all</code>, bagaimana kombinasi SHA-256 fingerprint, <em>promise coalescing</em>, dan <code>FOR UPDATE</code> menyelesaikannya, serta batasan jujur di mode sandbox.
+            </p>
+          </div>
+          <div>
+            <a href="journal/mencegah-tagihan-ganda-ledgerguard.html" class="btn-crimson">Baca artikel (± 4 mnt) →</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
     <!-- Elegant Filigree Hairline Divider -->
     <div class="band-ivory" aria-hidden="true" style="padding-top:2px;">
       <div class="ornament-divider">
@@ -1835,7 +1974,7 @@
             Saya Azriel Aria Wirata Nugraha, pengembang web dan mahasiswa Sistem dan Teknologi Informasi di Universitas 17 Agustus 1945 Surabaya.
           </p>
           <p style="margin:14px 0 0;font-size:14px;line-height:1.7;color:var(--muted);">
-            Saya menyukai web yang cepat: HTML semantik, CSS responsif, dan arsitektur fullstack yang mudah diaudit. Untuk pekerjaan data yang berulang, saya menggunakan Python agar waktu tidak habis untuk menyalin dan merapikan data.
+            Saya tertarik membangun perangkat lunak yang menyelesaikan hambatan nyata sehari-hari — mulai dari pemungutan suara jarak jauh yang bisa diaudit, sistem transaksi yang tahan klik ganda, hingga skrip Python yang memangkas rekap data manual. Prinsip kerja saya sederhana: pahami masalah pengguna dulu, bangun solusi yang ringkas, lalu buktikan perilakunya lewat pengujian.
           </p>
 
           <div class="profile-dossier">
@@ -1861,49 +2000,46 @@
 
         <div class="skill-list">
           <div class="skill-row">
-            <h3>Frontend &amp; Fullstack Web</h3>
+            <h3>Web &amp; Fullstack <span class="skill-tier-tag">Dipakai di proyek</span></h3>
             <div class="skill-chips">
               <span class="skill-chip">Next.js 16</span>
               <span class="skill-chip">React</span>
               <span class="skill-chip">TypeScript</span>
               <span class="skill-chip">Tailwind CSS</span>
-              <span class="skill-chip">Three.js</span>
-              <span class="skill-chip">GSAP + Lenis</span>
-              <span class="skill-chip">WebRTC</span>
-              <span class="skill-chip">Canvas API</span>
-            </div>
-          </div>
-          <div class="skill-row">
-            <h3>UI/UX &amp; Prototyping</h3>
-            <div class="skill-chips">
-              <span class="skill-chip">Editorial Design System</span>
-              <span class="skill-chip">Mobbin Patterns</span>
-              <span class="skill-chip">Figma</span>
-              <span class="skill-chip">WCAG AA</span>
-              <span class="skill-chip">Mobile-First</span>
-            </div>
-          </div>
-          <div class="skill-row">
-            <h3>Backend, Database &amp; Keamanan</h3>
-            <div class="skill-chips">
-              <span class="skill-chip">PostgreSQL ACID</span>
+              <span class="skill-chip">HTML5 / CSS3</span>
+              <span class="skill-chip">PostgreSQL</span>
               <span class="skill-chip">Supabase + RLS</span>
-              <span class="skill-chip">pgvector</span>
-              <span class="skill-chip">HMAC-SHA256</span>
-              <span class="skill-chip">SSRF Guard</span>
+            </div>
+          </div>
+          <div class="skill-row">
+            <h3>UI/UX, Alur Produk &amp; Pengujian <span class="skill-tier-tag">Dipakai di proyek</span></h3>
+            <div class="skill-chips">
+              <span class="skill-chip">Sistem Desain Editorial</span>
+              <span class="skill-chip">Pola Mobbin</span>
+              <span class="skill-chip">Figma</span>
               <span class="skill-chip">Vitest</span>
               <span class="skill-chip">Playwright</span>
+              <span class="skill-chip">Aksesibilitas Dasar</span>
             </div>
           </div>
           <div class="skill-row">
-            <h3>Python &amp; Otomasi Data</h3>
+            <h3>Otomasi Python &amp; Alur Kerja <span class="skill-tier-tag">Dipakai di proyek</span></h3>
             <div class="skill-chips">
               <span class="skill-chip">Python 3</span>
               <span class="skill-chip">BeautifulSoup</span>
               <span class="skill-chip">Requests</span>
-              <span class="skill-chip">CSV / Excel Pipeline</span>
+              <span class="skill-chip">Pipeline CSV / Excel</span>
               <span class="skill-chip">GitHub Actions CI</span>
               <span class="skill-chip">Vercel</span>
+            </div>
+          </div>
+          <div class="skill-row">
+            <h3>Area Eksplorasi <span class="skill-tier-tag is-learning">Sedang didalami</span></h3>
+            <div class="skill-chips">
+              <span class="skill-chip">Three.js / WebGL</span>
+              <span class="skill-chip">Arsitektur Smart Contract EVM</span>
+              <span class="skill-chip">Uji Beban &amp; Konkurensi DB</span>
+              <span class="skill-chip">Keamanan Aplikasi Web</span>
             </div>
           </div>
         </div>
@@ -2193,90 +2329,106 @@
   <script>
     const FEATURED_WORKS = [
       {
-        id: 'kronik-dossier',
-        plate: 'FIG. 01 — AI RESEARCH STUDIO',
-        title: 'KRONIK',
-        fullTitle: 'KRONIK — Evidence-First Research Workspace',
-        mat: 'mat-crimson',
-        image: 'assets/projects/kronik-dossier.jpg',
-        summary: 'Ruang riset yang menghubungkan setiap klaim dengan kutipan sumbernya, dari draf pertama hingga publikasi.',
-        stack: ['Next.js 16', 'TypeScript', 'Supabase'],
-        categories: ['web', 'uiux'],
-        problem: 'Aplikasi riset AI konvensional kerap memisahkan kalimat hasil generasi dari dokumen aslinya dan menandai klaim secara tidak transparan sehingga sulit diaudit.',
-        solution: 'Meja riset 5 langkah (Sumber → Rencana → Draf → Periksa → Terbit) dengan Tepi Bukti sinkron, Matriks Tinjauan Literatur, pemeriksaan klaim pasca-draf, perbandingan versi, dan pengelola daftar pustaka (APA 7, IEEE, BibTeX) dalam sandbox terisolasi per sesi.',
-        highlights: [
-          'Tepi Bukti sinkron: klik kalimat atau sitasi [1] untuk menyalakan stabilo di naskah sekaligus kutipan sumbernya.',
-          'Literature Review Matrix berbasis kutipan — sel tanpa bukti jujur ditandai "Tidak ditemukan di sumber" + ekspor CSV aman formula.',
-          'Keamanan penuh: isolasi sesi via cookie HttpOnly, SSRF DNS/IPv4/IPv6 blocker, cek %PDF-, validasi Zod .strict(), dan 28 unit test otomatis.'
-        ],
-        liveUrl: 'https://kronik-dossier.vercel.app',
-        liveLabel: 'Buka KRONIK ↗',
-        codeUrl: 'https://github.com/AzrielAria/kronik-dossier',
-        codeLabel: 'GitHub ↗'
-      },
-      {
         id: 'go-vote',
-        plate: 'FIG. 02 — BLOCKCHAIN E-VOTING',
+        plate: 'FIG. 01 — E-VOTING BLOCKCHAIN',
+        status: 'Dipakai Resmi (2026/2027)',
+        statusLive: true,
+        role: 'Perancang Alur Produk, UI/UX & Pengujian Sistem (tim)',
+        caseStudyUrl: 'projects/govote.html',
         title: 'GOVOTE',
         fullTitle: 'GOVOTE — E-Voting Blockchain HIMASISTA × SISTEKIN',
         mat: 'mat-camel',
         image: 'assets/projects/go-vote.jpg',
-        summary: 'Platform e-voting berbasis blockchain bersama tim HIMASISTA × SISTEKIN. Sebanyak 45 dari 52 mahasiswa memilih (86,5%).',
-        stack: ['React', 'Vite', 'Blockchain EVM'],
+        summary: 'E-voting jarak jauh berbasis blockchain agar mahasiswa tetap dapat memilih saat libur dengan hasil terbuka — teramati 45 dari 52 DPT memilih (86,5%).',
+        stack: ['React 19', 'PostgreSQL', 'Solidity EVM'],
         categories: ['web', 'uiux'],
-        problem: 'Prodi SISTEKIN sempat buntu saat pemilihan Ketua Himpunan (HIMASISTA) memasuki hari libur dan mahasiswa berada di luar kota, sementara pemilihan tetap harus 100% adil, memiliki live chart transparan, dan hasil akhir bebas manipulasi.',
-        solution: 'Bersama tim kami membangun GOVOTE (go-vote.tech): bilik suara jarak jauh berbasis smart contract EVM dengan otentikasi NIM + kode akses 6 digit sekali pakai, live chart real-time, serta halaman audit publik di mana manipulasi 1 suara saja langsung terdeteksi oleh seluruh pemilih.',
+        problem: 'Prodi SISTEKIN sempat buntu saat pemilihan Ketua Himpunan (HIMASISTA) memasuki hari libur dan mahasiswa berada di luar kota, sementara pemilihan tetap harus transparan dan bebas manipulasi.',
+        solution: 'Bersama tim kami membangun GOVOTE (go-vote.tech): bilik suara jarak jauh dengan enkripsi RSA-OAEP di browser, kode akses 6 digit sekali pakai, pencatatan on-chain, serta halaman audit publik untuk verifikasi ulang 1 klik.',
         highlights: [
-          'Dipakai langsung pada pemilihan resmi HIMASISTA × SISTEKIN UNTAG Surabaya 2026/2027 dengan partisipasi 45 dari 52 mahasiswa DPT (86,5%).',
-          'Seluruh 45 ballot tercatat on-chain pada smart contract 0x9F9FBf9527cE20F7E8F144733e5665aB9955CB17 dengan Public Key Hash terbuka.',
-          'Dilengkapi Kode Bukti anonim, fitur Verifikasi Ulang Hasil langsung di browser, serta konsol panitia (Ketua, Operator, Saksi).'
+          'Teramati pada pemilihan resmi HIMASISTA × SISTEKIN UNTAG Surabaya 2026/2027: 45 dari 52 mahasiswa DPT memilih (86,5%).',
+          'Seluruh 45 ballot tercatat on-chain pada kontrak 0x9F9FBf9527cE20F7E8F144733e5665aB9955CB17 dengan Public Key Hash terbuka.',
+          'Kontribusi saya: perancangan alur produk, UI/UX bilik suara & konsol panitia, serta pengujian sistem end-to-end bersama tim.'
         ],
         liveUrl: 'https://www.go-vote.tech/',
-        liveLabel: 'Buka go-vote.tech ↗',
+        liveLabel: 'Demo live ↗',
         codeUrl: 'https://www.go-vote.tech/audit/pemilihan-ketua-himasista',
         codeLabel: 'Audit On-Chain ↗'
       },
       {
         id: 'ledgerguard',
-        plate: 'FIG. 03 — DOUBLE-ENTRY FINTECH',
+        plate: 'FIG. 02 — DOUBLE-ENTRY FINTECH',
+        status: 'Demo Sandbox Online',
+        statusLive: false,
+        role: 'Pengembang Tunggal (Fullstack)',
+        caseStudyUrl: 'projects/ledgerguard.html',
         title: 'LEDGERGUARD',
         fullTitle: 'LEDGERGUARD — Payment Reliability & Trace Explorer',
         mat: 'mat-sand',
         image: 'assets/projects/ledgerguard.jpg',
-        summary: 'Mencatat transaksi double-entry, memeriksa webhook HMAC-SHA256, dan menguji cara sistem pembayaran mencegah tagihan ganda.',
+        summary: 'Demo pembukuan ganda integer untuk mencegah tagihan ganda saat request paralel dan menguji verifikasi tanda tangan webhook HMAC-SHA256.',
         stack: ['Next.js 16', 'TypeScript', 'PostgreSQL'],
         categories: ['web'],
-        problem: 'Sistem pembayaran nyata rentan tagihan ganda akibat klik ulang atau retry jaringan, selisih saldo floating-point, serta webhook partner gagal yang sulit ditelusuri.',
-        solution: 'Mesin pembukuan ganda integer (Σ debit + kredit = 0) dengan Rel Transaksi 5→1 interaktif, Transaction Trace Explorer persisten per sesi, penerima webhook internal berverifikasi HMAC-SHA256 nyata, inspektor ubah 1 karakter, dan API Playground + cURL.',
+        problem: 'Sistem pembayaran rentan tagihan ganda akibat klik ulang atau retry jaringan, galat pembulatan floating-point, serta webhook gagal yang sulit ditelusuri.',
+        solution: 'Mesin pembukuan ganda integer (Σ debit + kredit = 0) dengan simulasi Rel Transaksi 5→1, penerima webhook internal berverifikasi HMAC-SHA256, uji mutasi 1 karakter, dan DLQ replay dalam sandbox per sesi.',
         highlights: [
-          'Rel Transaksi 5→1: lima request serentak dengan Idempotency-Key yang sama menyatu menjadi 1 commit atomik — 4 replay aman ($0.00 tagihan ganda).',
-          'Verifikasi HMAC-SHA256 constant-time (crypto.timingSafeEqual) dalam jendela 300 detik, uji mutasi 1 karakter, dan replay antrean DLQ.',
-          'Sandbox terisolasi per sesi (cookie HttpOnly), Analytics jujur (p95 butuh ≥20 sampel), ekspor CSV aman formula, dan 17 automated Vitest tests.'
+          'Teruji via Vitest (27 Des 2026): 17/17 tes otomatis lulus, termasuk uji 10x Promise.all paralel, konflik payload 422, overdraft 409, dan mutasi 1-byte HMAC.',
+          'Verifikasi HMAC-SHA256 constant-time (crypto.timingSafeEqual) dalam jendela 300 detik + ekspor CSV aman formula.',
+          'Sandbox terisolasi per sesi browser (cookie HttpOnly) dengan analitik p95 yang hanya tampil bila sampel ≥ 20.'
         ],
         liveUrl: 'https://ledgerguard-iota.vercel.app',
-        liveLabel: 'Buka LedgerGuard ↗',
+        liveLabel: 'Demo live ↗',
         codeUrl: 'https://github.com/AzrielAria/ledgerguard',
         codeLabel: 'GitHub ↗'
       },
       {
+        id: 'kronik-dossier',
+        plate: 'FIG. 03 — EVIDENCE-FIRST RESEARCH',
+        status: 'Demo Sandbox Online',
+        statusLive: false,
+        role: 'Pengembang Tunggal (Fullstack)',
+        caseStudyUrl: 'projects/kronik.html',
+        title: 'KRONIK',
+        fullTitle: 'KRONIK — Evidence-First Research Workspace',
+        mat: 'mat-crimson',
+        image: 'assets/projects/kronik-dossier.jpg',
+        summary: 'Ruang kerja riset 5 tahap yang menghubungkan setiap klaim ke kutipan dokumen aslinya lewat Hybrid Search (RRF) dan pemeriksa sitasi pasca-draf.',
+        stack: ['Next.js 16', 'TypeScript', 'Supabase pgvector'],
+        categories: ['web', 'uiux'],
+        problem: 'Alat riset AI umum sering memisahkan teks hasil sintesis dari dokumen aslinya dan menyelipkan nomor sitasi yang tidak merujuk sumber nyata.',
+        solution: 'Meja riset 5 langkah (Sumber → Rencana → Draf → Periksa → Terbit) dengan Tepi Bukti sinkron, Matriks Tinjauan Literatur jujur, pemeriksaan klaim pasca-draf, diff versi, dan ekspor APA 7/IEEE/BibTeX.',
+        highlights: [
+          'Teruji via Vitest (27 Des 2026): 28/28 tes otomatis lulus mencakup SSRF IPv4/IPv6 guard, chunking/RRF, sanitasi sitasi palsu, dan ekspor CSV aman formula.',
+          'Render Markdown aman di React tanpa dangerouslySetInnerHTML dengan sorotan langsung ke kutipan sumber.',
+          'Isolasi sandbox per sesi (cookie HttpOnly) + pengecekan magic header %PDF- dan validasi Zod .strict().'
+        ],
+        liveUrl: 'https://kronik-dossier.vercel.app',
+        liveLabel: 'Demo live ↗',
+        codeUrl: 'https://github.com/AzrielAria/kronik-dossier',
+        codeLabel: 'GitHub ↗'
+      },
+      {
         id: 'next-editorial-ai-starter',
-        plate: 'FIG. 04 — SWISS DEV-TOOL',
+        plate: 'FIG. 04 — OPEN-SOURCE TEMPLATE',
+        status: 'Template Open-Source',
+        statusLive: false,
+        role: 'Pengembang Tunggal (Fullstack)',
+        caseStudyUrl: '',
         title: 'Next Editorial AI Starter Kit',
-        fullTitle: 'Next Editorial AI Starter Kit — Swiss Dev-Tool',
+        fullTitle: 'Next Editorial AI Starter Kit — Boilerplate Next.js 16',
         mat: 'mat-ink',
         image: 'assets/projects/next-editorial-ai-starter.jpg',
-        summary: 'Fondasi aplikasi web siap produksi dengan proteksi SSRF, cookie Supabase SSR HttpOnly, rate limiter, dan CI hijau.',
+        summary: 'Template fondasi Next.js 16 siap clone yang menyatukan Supabase SSR HttpOnly, SSRF guard, rate limiter, header CSP/HSTS, dan 5 tes otomatis.',
         stack: ['Next.js 16', 'Tailwind CSS', 'Supabase'],
         categories: ['web', 'uiux'],
-        problem: 'Memulai aplikasi fullstack baru sering menghabiskan 2 hari pertama hanya untuk mengulang setup header keamanan CSP/HSTS, refresh sesi SSR, proteksi URL keluar, dan CI.',
-        solution: 'Boilerplate open-source hasil ekstraksi KRONIK & LedgerGuard yang menyatukan Next.js 16 proxy.ts, SSRF guard IPv4/IPv6, rate limiter sliding-window, probe live /api/v1/health, dan GitHub Actions CI dalam satu repo bersih.',
+        problem: 'Memulai proyek fullstack baru sering mengulang konfigurasi yang sama untuk sesi SSR aman, proteksi URL keluar (SSRF), header keamanan, dan CI.',
+        solution: 'Ekstraksi fondasi bersama dari KRONIK & LedgerGuard: proxy.ts Supabase SSR, ssrf-guard.ts IPv4/IPv6, sliding-window rate limiter, endpoint /api/v1/health, dan GitHub Actions CI.',
         highlights: [
-          'Next.js 16 proxy.ts untuk refresh sesi @supabase/ssr dengan flag HttpOnly, SameSite=Lax, dan Secure.',
-          'Dilengkapi SSRF URL guard + unit test Vitest 5, CSP/HSTS/X-Frame-Options: DENY, serta antarmuka bilingual ID | EN.',
-          'Siap di-clone dalam hitungan menit untuk SaaS, proyek klien, maupun hackathon.'
+          'Teruji via Vitest (27 Des 2026): 5/5 tes otomatis pada SSRF URL guard + build Next.js 16 bersih.',
+          'Dilengkapi header keamanan CSP, HSTS, X-Frame-Options: DENY serta antarmuka bilingual ID | EN.',
+          'Dapat langsung di-clone dan disesuaikan untuk prototipe maupun proyek web klien.'
         ],
         liveUrl: 'https://github.com/AzrielAria/next-editorial-ai-starter',
-        liveLabel: 'Lihat Repositori ↗',
+        liveLabel: 'Repositori ↗',
         codeUrl: 'https://github.com/AzrielAria/next-editorial-ai-starter',
         codeLabel: 'GitHub ↗'
       }
@@ -2397,27 +2549,32 @@
       featuredGrid.innerHTML = feat.length
         ? feat.map((w, idx) => `
           <article class="work-card${animCls}" style="${animateFilter ? `animation-delay:${idx * 55}ms` : ''}">
-            <button type="button" class="mat-frame corner-ornament ${w.mat}" data-open="${w.id}" aria-label="Lihat detail proyek ${w.title}">
+            <button type="button" class="mat-frame corner-ornament ${w.mat}" data-open="${w.id}" aria-label="Lihat ringkasan cepat proyek ${w.title}">
               <div class="shot-wrap">
-                <img src="${w.image}" alt="Tampilan ${w.title}" class="shot-img" loading="lazy" decoding="async" />
+                <img src="${w.image}" alt="Tampilan antarmuka ${w.title}" class="shot-img" loading="lazy" decoding="async" />
               </div>
               <div class="mat-caption">
                 <span>${w.plate || ''}</span>
-                <span>DETAIL ↗</span>
+                <span>RINGKASAN ↗</span>
               </div>
             </button>
             <div class="work-meta">
-              <div style="min-width:0;">
-                <h3 class="work-title">${w.title}</h3>
+              <div style="min-width:0;flex:1;">
+                <div class="work-meta-top">
+                  <h3 class="work-title">${w.title}</h3>
+                  <span class="status-pill${w.statusLive ? ' is-live' : ''}">${w.status}</span>
+                </div>
                 <p class="work-desc">${w.summary}</p>
+                <p class="work-role"><span>Peran</span>${w.role}</p>
                 <p class="work-stack">${w.stack.join(' / ')}</p>
                 <div class="work-actions">
+                  ${w.caseStudyUrl
+                    ? `<a href="${w.caseStudyUrl}" class="work-link-primary">Baca studi kasus →</a>`
+                    : `<button type="button" class="work-link-primary" style="border:0;cursor:pointer;font-family:inherit;" data-open="${w.id}">Detail arsitektur →</button>`}
                   <a href="${w.liveUrl}" target="_blank" rel="noopener noreferrer" class="work-link">${w.liveLabel}</a>
                   ${w.codeUrl !== w.liveUrl ? `<a href="${w.codeUrl}" target="_blank" rel="noopener noreferrer" class="work-link-muted">${w.codeLabel}</a>` : ''}
-                  <button type="button" class="work-link-muted" data-open="${w.id}">Detail studi kasus</button>
                 </div>
               </div>
-              <a href="${w.liveUrl}" target="_blank" rel="noopener noreferrer" class="circle-arrow" aria-label="Buka ${w.title}">↗</a>
             </div>
           </article>
         `).join('')

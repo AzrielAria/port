@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Studi Kasus GOVOTE — Azriel Aria</title>
+  <meta name="description" content="Studi kasus proyek tim GOVOTE: e-voting berbasis blockchain untuk pemilihan Ketua HIMASISTA × SISTEKIN UNTAG Surabaya, alur produk, keputusan arsitektur, dan hasil teramati." />
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/case-study.css" />
+</head>
+<body>
+  <a href="#konten" class="skip-link">Langsung ke isi studi kasus</a>
+
+  <header class="doc-header">
+    <div class="container doc-header-inner">
+      <a href="../index.html" class="brand-home" aria-label="Beranda Azriel Aria">
+        <svg viewBox="0 0 100 100" width="26" height="26" fill="none" aria-hidden="true">
+          <polygon points="50,12 12,88 26,88 50,40 74,88 88,88" fill="#F7F2E9" />
+          <polygon points="38,67 69,56 73,67 34,79" fill="#C8A274" />
+        </svg>
+        <span>Azriel Aria</span>
+      </a>
+      <nav class="doc-nav" aria-label="Navigasi studi kasus">
+        <a href="../index.html#proyek" class="nav-back">← Semua proyek</a>
+        <a href="../journal/mencegah-tagihan-ganda-ledgerguard.html">Journal</a>
+        <a href="../index.html#kontak">Kontak</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="doc-hero hero-crimson">
+    <div class="container">
+      <p class="doc-breadcrumb">STUDI KASUS 01 · PROYEK TIM · DIPAKAI DI PEMILIHAN RESMI</p>
+      <h1 class="doc-title">GOVOTE — E-Voting Blockchain untuk Pemilihan Ketua HIMASISTA × SISTEKIN</h1>
+      <p class="doc-lead">
+        Platform pemungutan suara jarak jauh dengan enkripsi surat suara di browser dan pencatatan on-chain sehingga mahasiswa tetap dapat memilih dari luar kota sambil memeriksa keaslian hasil secara terbuka.
+      </p>
+
+      <div class="meta-strip">
+        <div class="meta-cell">
+          <p class="meta-label">Status</p>
+          <p class="meta-value">Dipakai Resmi (2026/2027)</p>
+        </div>
+        <div class="meta-cell">
+          <p class="meta-label">Peran Saya</p>
+          <p class="meta-value">Alur Produk, UI/UX &amp; Pengujian Sistem (Tim)</p>
+        </div>
+        <div class="meta-cell">
+          <p class="meta-label">Stack Utama</p>
+          <p class="meta-value">React 19, Fastify 5, PostgreSQL, Solidity EVM</p>
+        </div>
+        <div class="meta-cell">
+          <p class="meta-label">Hasil Teramati</p>
+          <p class="meta-value">45 / 52 DPT memilih (86,5%)</p>
+        </div>
+      </div>
+
+      <div class="hero-cta-row">
+        <a href="https://www.go-vote.tech/" target="_blank" rel="noopener noreferrer" class="btn-primary">Buka go-vote.tech ↗</a>
+        <a href="https://www.go-vote.tech/audit/pemilihan-ketua-himasista" target="_blank" rel="noopener noreferrer" class="btn-secondary">Lihat Halaman Audit On-Chain ↗</a>
+      </div>
+    </div>
+  </section>
+
+  <main id="konten" class="container doc-layout">
+    <aside class="doc-toc" aria-label="Daftar isi studi kasus">
+      <p class="toc-title">Daftar Isi</p>
+      <ul class="toc-list">
+        <li><a href="#ringkasan">01. Ringkasan &amp; Peran</a></li>
+        <li><a href="#masalah">02. Masalah Nyata</a></li>
+        <li><a href="#solusi">03. Solusi &amp; Batasan Ruang Lingkup</a></li>
+        <li><a href="#implementasi">04. Implementasi &amp; Arsitektur</a></li>
+        <li><a href="#keputusan">05. Tantangan &amp; Keputusan Teknis</a></li>
+        <li><a href="#pengujian">06. Pengujian &amp; Hasil Teramati</a></li>
+        <li><a href="#peningkatan">07. Rencana Peningkatan</a></li>
+      </ul>
+    </aside>
+
+    <article class="doc-body">
+      <figure class="doc-figure">
+        <img src="../assets/projects/go-vote.jpg" alt="Antarmuka pemilihan Ketua HIMASISTA pada portal GOVOTE yang menampilkan status partisipasi dan verifikasi publik" />
+        <figcaption>Tampilan portal pemilihan HIMASISTA × SISTEKIN di go-vote.tech — pemilih masuk dengan NIM dan kode akses 6 digit, sementara grafik partisipasi dan audit publik dapat dipantau terbuka.</figcaption>
+      </figure>
+
+      <section id="ringkasan" class="doc-section">
+        <p class="sec-num">01 / OVERVIEW</p>
+        <h2 class="doc-h2">Ringkasan proyek &amp; kontribusi nyata</h2>
+        <p>
+          <strong>GOVOTE</strong> adalah sistem e-voting berbasis blockchain EVM yang dibangun bersama tim untuk menyelesaikan kendala pemilihan Ketua Himpunan Mahasiswa Sistem dan Teknologi Informasi (<strong>HIMASISTA × SISTEKIN UNTAG Surabaya</strong>) periode 2026/2027.
+        </p>
+        <div class="callout-box">
+          <h3>Kontribusi spesifik saya di dalam tim</h3>
+          <ul>
+            <li><strong>Perancangan Alur Produk &amp; UI/UX:</strong> Memetakan perjalanan pemilih (login NIM + kode akses → pratinjau suara → tanda terima anonim) serta konsol panitia (Ketua, Operator, Saksi) agar tetap mudah dipahami mahasiswa non-teknis tanpa istilah kripto rumit.</li>
+            <li><strong>Pengujian Sistem &amp; Validasi Skenario Lapangan:</strong> Menguji alur bilik suara pada perangkat mobile, memverifikasi skenario gagal (kode salah, sesi kedaluwarsa, perangkat bersama), serta memeriksa kesesuaian data DPT terhadap catatan on-chain pada halaman audit bersama tim pengembang backend dan smart contract.</li>
+          </ul>
+        </div>
+        <p>
+          <em>Catatan repositori:</em> Kode sumber dikelola di repositori tim, sementara aplikasi live serta halaman audit smart contract (<code>0x9F9FBf9527cE20F7E8F144733e5665aB9955CB17</code>) terbuka untuk diverifikasi publik melalui tautan di atas.
+        </p>
+      </section>
+
+      <section id="masalah" class="doc-section">
+        <p class="sec-num">02 / PROBLEM</p>
+        <h2 class="doc-h2">Kebuntuan pemilihan saat hari libur</h2>
+        <p>
+          Jadwal pemilihan Ketua HIMASISTA masuk ke masa libur perkuliahan ketika banyak mahasiswa sudah pulang ke luar kota. Panitia dan mahasiswa menghadapi dua kendala bersamaan:
+        </p>
+        <ul>
+          <li><strong>Bilik suara fisik tidak memungkinkan partisipasi merata:</strong> Mahasiswa di luar Surabaya kesulitan hadir langsung di kampus, sehingga kuorum berisiko tidak tercapai.</li>
+          <li><strong>Formulir daring biasa tidak cukup tepercaya:</strong> Menggunakan kuesioner atau database terpusat biasa membuka celah keraguan bahwa suara dapat diubah secara diam-diam oleh pengelola tanpa diketahui pemilih.</li>
+        </ul>
+        <p>
+          <strong>Ruang lingkup masalah:</strong> Pemilihan terbatas pada daftar pemilih tetap (DPT) terverifikasi sebanyak <strong>52 mahasiswa Prodi SISTEKIN</strong> dengan kebutuhan grafik pemantauan langsung dan pembuktian akhir yang jujur.
+        </p>
+      </section>
+
+      <section id="solusi" class="doc-section">
+        <p class="sec-num">03 / SOLUTION</p>
+        <h2 class="doc-h2">Solusi yang dibangun &amp; hal yang sengaja dibatasi</h2>
+        <p>
+          Tim membangun tiga permukaan terpisah yang bekerja dalam satu siklus hidup ketat (<code>DRAFT → VOTING → CLOSED → RESULTS</code>):
+        </p>
+        <ol>
+          <li><strong>Bilik Suara Mahasiswa:</strong> Login menggunakan NIM dan kode akses 6 digit sekali pakai, layar konfirmasi <em>Pratinjau Surat Suara</em>, enkripsi surat suara langsung di browser, dan bukti suara anonim (<em>E-Receipt</em>).</li>
+          <li><strong>Portal Audit Publik (<code>/audit</code>):</strong> Menampilkan alamat kontrak, <em>Public Key Hash</em>, pencocokan <em>E-Receipt</em>, serta tombol <strong>Verifikasi Ulang Hasil</strong> yang mendekripsi dan menghitung ulang seluruh suara langsung di browser pengunjung setelah voting ditutup.</li>
+          <li><strong>Konsol Panitia Berbasis Peran (RBAC):</strong> Memisahkan kewenangan <code>CHAIR</code> (siklus pemilihan &amp; seremoni kunci), <code>OPERATOR</code> (impor DPT CSV &amp; kandidat saat <code>DRAFT</code>), dan <code>WITNESS</code> (pemantauan read-only &amp; log audit).</li>
+        </ol>
+        <div class="callout-box">
+          <h3>Sengaja di luar ruang lingkup (Out-of-Scope)</h3>
+          <ul>
+            <li>Tidak meminta mahasiswa memasang dompet Web3 (MetaMask) atau membeli token <em>gas</em> agar tidak menghambat pemilih non-teknis.</li>
+            <li>Tidak mengizinkan perubahan DPT maupun daftar kandidat setelah status <code>VOTING</code> aktif.</li>
+            <li>Tidak dirancang untuk pemilihan umum skala nasional (fokus pada tata kelola organisasi kampus dengan DPT terverifikasi).</li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="implementasi" class="doc-section">
+        <p class="sec-num">04 / IMPLEMENTATION</p>
+        <h2 class="doc-h2">Arsitektur &amp; aliran data kriptografis</h2>
+        <p>
+          Sistem memisahkan verifikasi identitas DPT (off-chain di PostgreSQL) dari kotak suara permanen (on-chain di smart contract EVM), sehingga identitas mahasiswa tidak pernah disandingkan dengan pilihannya di buku besar.
+        </p>
+
+        <div class="diagram-card">
+          <svg viewBox="0 0 760 220" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Diagram arsitektur aliran suara GOVOTE dari browser ke PostgreSQL, Relayer, Smart Contract, dan Portal Audit">
+            <rect x="10" y="28" width="155" height="114" rx="10" fill="#FCF9F4" stroke="#8E1B2C" stroke-width="1.6" />
+            <text x="22" y="52" fill="#8E1B2C" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600">1. BILIK SUARA</text>
+            <text x="22" y="72" fill="#1E1714" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="700">Browser Pemilih</text>
+            <text x="22" y="92" fill="#584D46" font-family="Plus Jakarta Sans, sans-serif" font-size="11">NIM + Kode 6 digit</text>
+            <text x="22" y="109" fill="#584D46" font-family="Plus Jakarta Sans, sans-serif" font-size="11">Enkripsi RSA-OAEP</text>
+            <text x="22" y="126" fill="#584D46" font-family="Plus Jakarta Sans, sans-serif" font-size="11">2048-bit (Web Crypto)</text>
+
+            <path d="M165 85H200" stroke="#C19A6B" stroke-width="1.8" />
+            <polygon points="200,85 193,80 193,90" fill="#C19A6B" />
+
+            <rect x="202" y="28" width="165" height="114" rx="10" fill="#FCF9F4" stroke="#1E1714" stroke-width="1.4" />
+            <text x="214" y="52" fill="#8E1B2C" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600">2. API &amp; DECOUPLING</text>
+            <text x="214" y="72" fill="#1E1714" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="700">Fastify 5 + Postgres</text>
+            <text x="214" y="92" fill="#584D46" font-family="Plus Jakarta Sans, sans-serif" font-size="11">Tandai has_voted=true</text>
+            <text x="214" y="109" fill="#584D46" font-family="Plus Jakarta Sans, sans-serif" font-size="11">Tanpa kolom voted_at</text>
+            <text x="214" y="126" fill="#584D46" font-family="Plus Jakarta Sans, sans-serif" font-size="11">Antre relayer_jobs</text>
+
+            <path d="M367 85H402" stroke="#C19A6B" stroke-width="1.8" />
+            <polygon points="402,85 395,80 395,90" fill="#C19A6B" />
+
+            <rect x="404" y="28" width="165" height="114" rx="10" fill="#1E1714" stroke="#C19A6B" stroke-width="1.6" />
+            <text x="416" y="52" fill="#E8C99B" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600">3. ON-CHAIN LEDGER</text>
+            <text x="416" y="72" fill="#F7F2E9" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="700">ElectionBallotBox</text>
+            <text x="416" y="92" fill="#DFD5C5" font-family="Plus Jakarta Sans, sans-serif" font-size="11">Solidity 0.8.28 (EVM)</text>
+            <text x="416" y="109" fill="#DFD5C5" font-family="Plus Jakarta Sans, sans-serif" font-size="11">(voterNullifier, cipher)</text>
+            <text x="416" y="126" fill="#DFD5C5" font-family="Plus Jakarta Sans, sans-serif" font-size="11">Cegah suara ganda</text>
+
+            <path d="M569 85H604" stroke="#C19A6B" stroke-width="1.8" />
+            <polygon points="604,85 597,80 597,90" fill="#C19A6B" />
+
+            <rect x="606" y="28" width="144" height="114" rx="10" fill="#FCF9F4" stroke="#8E1B2C" stroke-width="1.6" />
+            <text x="618" y="52" fill="#8E1B2C" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600">4. AUDIT PUBLIK</text>
+            <text x="618" y="72" fill="#1E1714" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="700">Portal /audit</text>
+            <text x="618" y="92" fill="#584D46" font-family="Plus Jakarta Sans, sans-serif" font-size="11">Cek E-Receipt</text>
+            <text x="618" y="109" fill="#584D46" font-family="Plus Jakarta Sans, sans-serif" font-size="11">Dekripsi ulang di</text>
+            <text x="618" y="126" fill="#584D46" font-family="Plus Jakarta Sans, sans-serif" font-size="11">browser setelah tutup</text>
+
+            <rect x="10" y="166" width="740" height="36" rx="8" fill="#EFE9DC" stroke="#DFD5C5" />
+            <text x="24" y="189" fill="#1E1714" font-family="JetBrains Mono, monospace" font-size="11">INVARIAN AUDIT: sum(suara_kandidat) + suara_tidak_sah == total_ballot_on_chain == total_dpt_memilih</text>
+          </svg>
+          <p class="diagram-caption">Diagram 1 — Aliran data GOVOTE dari enkripsi sisi klien hingga verifikasi ulang terbuka di browser.</p>
+        </div>
+
+        <ul>
+          <li><strong>Frontend:</strong> React 19, Vite, Tailwind CSS v4 (antarmuka Bahasa Indonesia untuk Bilik Suara, Audit, dan Konsol Panitia).</li>
+          <li><strong>Backend &amp; Relayer:</strong> Fastify 5, Prisma 6, PostgreSQL 16, antrean relayer dengan <code>FOR UPDATE SKIP LOCKED</code>, serta cookie sesi bertanda tangan HMAC.</li>
+          <li><strong>Smart Contract &amp; Kriptografi:</strong> Solidity <code>0.8.28</code> (<code>ElectionFactory</code> &amp; <code>ElectionBallotBox</code>) serta Web Crypto API (RSA-OAEP 2048-bit SHA-256).</li>
+        </ul>
+      </section>
+
+      <section id="keputusan" class="doc-section">
+        <p class="sec-num">05 / CHALLENGES &amp; DECISIONS</p>
+        <h2 class="doc-h2">Tantangan &amp; keputusan teknis penting</h2>
+
+        <div class="decision-card">
+          <h3>1. Menjaga kerahasiaan pilihan sekaligus membuktikan tidak ada manipulasi</h3>
+          <div class="decision-grid">
+            <div class="decision-row">
+              <strong>Opsi yang dipertimbangkan</strong>
+              Menyimpan ID kandidat polos di smart contract memudahkan hitung langsung, tetapi membocorkan kecenderungan hasil saat pemungutan suara masih berjalan dan memudahkan pelacakan waktu pilih.
+            </div>
+            <div class="decision-row">
+              <strong>Keputusan akhir</strong>
+              Menerapkan skema <em>Encrypt-then-Reveal</em> (enkripsi RSA-OAEP 2048-bit di browser sebelum dikirim) serta menghapus pencatatan timestamp <code>voted_at</code> saat memutus tautan antara tabel pemilih dan <code>voterNullifier</code>.
+            </div>
+            <div class="decision-row">
+              <strong>Trade-off &amp; batasan</strong>
+              Kunci dekripsi harus dijaga ketat oleh Ketua Panitia (dienkripsi <code>scrypt + AES-256-GCM</code> beserta berkas pemulihan <code>.key</code>) dan baru dipublikasikan setelah voting resmi ditutup.
+            </div>
+          </div>
+        </div>
+
+        <div class="decision-card">
+          <h3>2. Pengalaman mudah di ponsel vs. mekanisme transaksi blockchain</h3>
+          <div class="decision-grid">
+            <div class="decision-row">
+              <strong>Opsi yang dipertimbangkan</strong>
+              Mengharuskan mahasiswa membuat dompet kripto sendiri membuat hambatan teknis terlalu tinggi dan berisiko menurunkan partisipasi.
+            </div>
+            <div class="decision-row">
+              <strong>Keputusan akhir</strong>
+              Menggunakan kode akses 6 digit sekali pakai (disimpan sebagai hash <code>scrypt</code>) yang dikirimkan ke smart contract melalui layanan <em>Relayer</em> dengan masa tenggang 60 detik saat penutupan voting.
+            </div>
+            <div class="decision-row">
+              <strong>Trade-off &amp; batasan</strong>
+              Ketersediaan <em>Relayer</em> menjadi komponen kritikal saat hari pemilihan sehingga harus diuji terhadap antrean paralel dan skenario restart server.
+            </div>
+          </div>
+        </div>
+
+        <div class="decision-card">
+          <h3>3. Memperlakukan suara rusak (ciphertext tidak valid) secara transparan</h3>
+          <div class="decision-grid">
+            <div class="decision-row">
+              <strong>Keputusan &amp; alasan</strong>
+              Alih-alih membuang ciphertext yang rusak atau di luar rentang secara diam-diam, sistem mencatatnya sebagai <em>Suara Tidak Sah</em> (<em>spoiled ballot</em>) sehingga total surat suara on-chain selalu sama persis dengan jumlah pemilih DPT yang tercatat memilih.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="pengujian" class="doc-section">
+        <p class="sec-num">06 / TESTING &amp; RESULTS</p>
+        <h2 class="doc-h2">Pengujian &amp; hasil yang terverifikasi</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Jenis Bukti</th>
+                <th>Ruang Lingkup</th>
+                <th>Hasil</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span class="ev-badge ev-observed">Teramati</span></td>
+                <td>Pemilihan resmi Ketua HIMASISTA × SISTEKIN UNTAG Surabaya (periode 2026/2027)</td>
+                <td><strong>45 dari 52 mahasiswa DPT memilih (86,5%)</strong>; 45 ballot tercatat on-chain pada kontrak <code>0x9F9FBf9527cE20F7E8F144733e5665aB9955CB17</code> dengan paritas 100% di halaman audit.</td>
+              </tr>
+              <tr>
+                <td><span class="ev-badge ev-tested">Teruji</span></td>
+                <td>Rangkaian pengujian lokal &amp; E2E tim (<code>pnpm test</code>, <code>verify:persistence</code>)</td>
+                <td>Uji kontrak Hardhat (cegah nullifier ganda, grace window, batas <code>maxBallots</code>), uji 50 job relayer paralel, uji restart kontainer Postgres + Anvil, serta simulasi 20 suara sah + 1 ciphertext rusak (<code>10 + 10 + 1 = 21</code>).</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          <strong>Batasan bukti:</strong> Partisipasi 86,5% merupakan observasi nyata pada 1 kegiatan pemilihan organisasi prodi (n = 52 pemilih terdaftar) dan tidak diklaim sebagai bukti skalabilitas untuk pemilihan skala besar tanpa pengujian beban tambahan.
+        </p>
+      </section>
+
+      <section id="peningkatan" class="doc-section">
+        <p class="sec-num">07 / NEXT IMPROVEMENTS</p>
+        <h2 class="doc-h2">Yang akan ditingkatkan berikutnya</h2>
+        <ul>
+          <li><span class="ev-badge ev-planned">Rencana</span> <strong>Threshold Key Custody:</strong> Membagi kunci dekripsi ke beberapa saksi (misalnya skema 2-dari-3) agar pembukaan hasil tidak bergantung pada satu pemegang <em>passphrase</em>.</li>
+          <li><span class="ev-badge ev-planned">Rencana</span> <strong>Uji Beban Jaringan Seluler:</strong> Menjalankan simulasi lonjakan ratusan pemilih serentak pada koneksi 3G/4G lambat untuk memastikan umpan balik UI tetap jelas saat <em>relayer</em> antre.</li>
+          <li><strong>Pelajaran utama:</strong> Kepercayaan pengguna non-teknis terhadap sistem kriptografi sangat ditentukan oleh kejelasan alur pratinjau suara, tanda terima anonim, dan kemampuan memverifikasi ulang hasil dalam 1 klik tanpa harus membaca kode smart contract.</li>
+        </ul>
+      </section>
+    </article>
+  </main>
+
+  <section class="doc-footer-nav" aria-label="Navigasi studi kasus lainnya">
+    <div class="container">
+      <div class="footer-cards">
+        <a href="ledgerguard.html" class="footer-card">
+          <span>Studi kasus berikutnya →</span>
+          <strong>LEDGERGUARD — Payment Ledger &amp; Webhook</strong>
+        </a>
+        <a href="../index.html#proyek" class="footer-card">
+          <span>Kembali ke beranda</span>
+          <strong>Lihat seluruh karya &amp; prototipe</strong>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container site-footer-inner">
+      <span>&copy; 2026 Azriel Aria Wirata Nugraha · Surabaya, Indonesia</span>
+      <a href="../index.html#kontak">Diskusikan proyek ↗</a>
+    </div>
+  </footer>
+</body>
+</html>

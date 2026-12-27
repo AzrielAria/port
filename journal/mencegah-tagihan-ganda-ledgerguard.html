@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mencegah Tagihan Ganda Saat 5 Request Paralel — Developer Journal · Azriel Aria</title>
+  <meta name="description" content="Catatan teknis nyata dari pengembangan LedgerGuard: mengapa pengecekan idempotency sederhana bocor pada request serentak dan bagaimana promise coalescing, SHA-256 fingerprint, serta FOR UPDATE menyelesaikannya." />
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/case-study.css" />
+</head>
+<body>
+  <a href="#artikel" class="skip-link">Langsung ke isi artikel</a>
+
+  <header class="doc-header">
+    <div class="container doc-header-inner">
+      <a href="../index.html" class="brand-home" aria-label="Beranda Azriel Aria">
+        <svg viewBox="0 0 100 100" width="26" height="26" fill="none" aria-hidden="true">
+          <polygon points="50,12 12,88 26,88 50,40 74,88 88,88" fill="#F7F2E9" />
+          <polygon points="38,67 69,56 73,67 34,79" fill="#C8A274" />
+        </svg>
+        <span>Azriel Aria</span>
+      </a>
+      <nav class="doc-nav" aria-label="Navigasi artikel">
+        <a href="../index.html#journal" class="nav-back">← Kembali ke Portofolio</a>
+        <a href="../projects/ledgerguard.html">Studi Kasus LedgerGuard</a>
+        <a href="../index.html#kontak">Kontak</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="doc-hero">
+    <div class="container">
+      <p class="doc-breadcrumb">DEVELOPER JOURNAL · CATATAN TEKNIS #01 · 27 DESEMBER 2026</p>
+      <h1 class="doc-title">Mencegah Tagihan Ganda Saat 5 Request Tiba di Milidetik yang Sama</h1>
+      <p class="doc-lead">
+        Catatan praktik saat membangun dan menguji mekanisme <em>Idempotency-Key</em> di LedgerGuard — dari kebocoran <em>race condition</em> pertama hingga pengujian 10 permintaan paralel di Vitest.
+      </p>
+
+      <div class="meta-strip">
+        <div class="meta-cell">
+          <p class="meta-label">Topik</p>
+          <p class="meta-value">Konkurensi API &amp; Pembukuan Ganda</p>
+        </div>
+        <div class="meta-cell">
+          <p class="meta-label">Proyek Terkait</p>
+          <p class="meta-value">LedgerGuard (Next.js 16 + Postgres)</p>
+        </div>
+        <div class="meta-cell">
+          <p class="meta-label">Bukti Kode</p>
+          <p class="meta-value">ledger.service.test.ts (12 tes)</p>
+        </div>
+        <div class="meta-cell">
+          <p class="meta-label">Waktu Baca</p>
+          <p class="meta-value">± 4 menit</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main id="artikel" class="container doc-layout">
+    <aside class="doc-toc" aria-label="Bagian artikel">
+      <p class="toc-title">Struktur Catatan</p>
+      <ul class="toc-list">
+        <li><a href="#konteks">01. Konteks</a></li>
+        <li><a href="#masalah">02. Masalah yang Muncul</a></li>
+        <li><a href="#percobaan">03. Percobaan &amp; Batasan</a></li>
+        <li><a href="#solusi">04. Solusi yang Dipilih</a></li>
+        <li><a href="#evaluasi">05. Yang Berhasil &amp; Terbatas</a></li>
+        <li><a href="#pelajaran">06. Pelajaran &amp; Langkah Lanjut</a></li>
+      </ul>
+    </aside>
+
+    <article class="doc-body">
+      <section id="konteks" class="doc-section">
+        <p class="sec-num">01 / CONTEXT</p>
+        <h2 class="doc-h2">Konteks: Mengapa simulasi klik berulang perlu diuji di sisi server</h2>
+        <p>
+          Saat merancang <a href="../projects/ledgerguard.html">LedgerGuard</a>, saya ingin pengunjung dapat melihat secara langsung bagaimana API pembayaran menahan percobaan kirim ulang yang identik. Pada aplikasi web biasa, pengembang sering merasa cukup dengan menonaktifkan tombol setelah diklik (<code>disabled = true</code>).
+        </p>
+        <p>
+          Kenapa itu tidak cukup? Karena dalam kondisi nyata, duplikasi sering datang bukan hanya dari jari pengguna, melainkan dari <em>timeout</em> jaringan seluler, <em>auto-retry</em> HTTP client, atau dua tab browser yang terbuka bersamaan.
+        </p>
+      </section>
+
+      <section id="masalah" class="doc-section">
+        <p class="sec-num">02 / THE PROBLEM</p>
+        <h2 class="doc-h2">Pola "cek dulu lalu simpan" bocor saat request paralel</h2>
+        <p>
+          Implementasi awal yang paling menggoda adalah pola berurutan:
+        </p>
+        <pre><code>// Pola naif yang rentan race condition:
+const existing = await findIdempotencyKey(key);
+if (existing) return existing.response;
+const tx = await commitTransfer(payload);   // &lt;-- 2 request bisa masuk ke sini bersamaan!
+await saveIdempotencyKey(key, tx);</code></pre>
+        <p>
+          Begitu saya menulis tes <code>Promise.all</code> dengan 10 permintaan paralel memakai <code>Idempotency-Key</code> yang persis sama, lebih dari satu panggilan melewati pengecekan <code>if (existing)</code> sebelum panggilan pertama selesai menulis hasil. Saldo akun pengirim terpotong berkali-kali.
+        </p>
+      </section>
+
+      <section id="percobaan" class="doc-section">
+        <p class="sec-num">03 / ATTEMPTS &amp; CONSTRAINTS</p>
+        <h2 class="doc-h2">Percobaan awal &amp; batasan lingkungan demo</h2>
+        <ul>
+          <li><strong>Batasan 1 — Mode ganda (PostgreSQL + Sandbox):</strong> LedgerGuard harus memiliki skema PostgreSQL ACID yang sah sekaligus bisa dicoba publik di Vercel tanpa memaksa pengunjung login atau mengonfigurasi database sendiri.</li>
+          <li><strong>Batasan 2 — Kunci sama untuk nominal berbeda:</strong> Jika klien keliru memakai ulang <code>Idempotency-Key</code> lama untuk nominal baru (misalnya $25 lalu diubah $90), mengembalikan respons lama secara diam-diam akan membingungkan sistem klien.</li>
+          <li><strong>Batasan 3 — Potensi deadlock di database:</strong> Jika Transfer A mengunci akun 1 → 2 sementara Transfer B di saat yang sama mengunci akun 2 → 1, transaksi PostgreSQL bisa saling tunggu (<em>deadlock</em>).</li>
+        </ul>
+      </section>
+
+      <section id="solusi" class="doc-section">
+        <p class="sec-num">04 / CHOSEN SOLUTION</p>
+        <h2 class="doc-h2">Tiga lapis perlindungan: Fingerprint, Promise Coalescing &amp; Ordered Lock</h2>
+        <p>
+          Solusi akhirnya membagi tanggung jawab secara tegas di tiga lapis:
+        </p>
+        <ol>
+          <li><strong>SHA-256 Request Fingerprinting:</strong> Setiap transfer menghasilkan hash atas <code>(fromAccount, toAccount, amountMinor, currency)</code>. Jika kunci idempotensi yang sama tiba dengan hash berbeda, API langsung menolak dengan <code>422 Unprocessable Entity</code>.</li>
+          <li><strong>In-Flight Promise Coalescing (lapisan aplikasi/sandbox):</strong> Permintaan pertama langsung mendaftarkan <code>Promise</code> yang sedang berjalan ke peta <code>inFlight</code> berindeks <code>sessionId:idempotencyKey</code>. Sembilan permintaan lain yang datang beberapa milidetik kemudian menunggu <code>Promise</code> yang sama alih-alih mengeksekusi debit ulang.</li>
+          <li><strong>PostgreSQL Ordered <code>FOR UPDATE</code> + Unique Constraint:</strong> Pada migrasi SQL, kunci baris akun selalu diurutkan berdasarkan <code>account_id ASC</code> sebelum pengurangan saldo dan penambahan baris <em>double-entry</em> integer (<code>Σ debit + kredit = 0</code>), sehingga <em>deadlock</em> antar transfer berlawanan arah terhindari.</li>
+        </ol>
+        <pre><code>// Ringkasan logika coalescing + deteksi konflik payload:
+const fingerprint = sha256Canonical({ fromId, toId, amountMinor, currency });
+const cached = store.idempotency.get(scopedKey);
+if (cached) {
+  if (cached.fingerprint !== fingerprint) throw new ApiError(422, 'IDEMPOTENCY_PAYLOAD_MISMATCH');
+  return { ...cached.response, replayed: true };
+}
+const running = store.inFlight.get(scopedKey);
+if (running) return running; // Request paralel menyatu ke 1 commit tunggal</code></pre>
+      </section>
+
+      <section id="evaluasi" class="doc-section">
+        <p class="sec-num">05 / WHAT WORKED &amp; LIMITATIONS</p>
+        <h2 class="doc-h2">Apa yang berhasil &amp; batasan yang masih ada</h2>
+        <p>
+          <span class="ev-badge ev-tested">Teruji</span> Pada berkas <code>ledger.service.test.ts</code> (Vitest, 27 Des 2026), uji konkurensi <code>Promise.all</code> sebanyak 10 transfer paralel konsisten menghasilkan <strong>1 commit atomik</strong> dan <strong>9 replay aman</strong>, konflik nominal mengembalikan status <code>422</code>, dan saldo tidak mencukupi ditolak dengan <code>409</code> tanpa meninggalkan baris timpang.
+        </p>
+        <p>
+          <strong>Batasan yang jujur:</strong> Mekanisme <em>in-flight map</em> di memori hanya menyatukan request yang masuk ke proses Node.js yang sama. Pada arsitektur produksi multi-instance (beberapa server berjalan paralel), jaminan akhir tetap bergantung pada constraint unik <code>idempotency_keys</code> dan transaksi ACID di PostgreSQL, bukan memori lokal proses.
+        </p>
+      </section>
+
+      <section id="pelajaran" class="doc-section">
+        <p class="sec-num">06 / LESSONS &amp; NEXT STEPS</p>
+        <h2 class="doc-h2">Pelajaran utama &amp; langkah berikutnya</h2>
+        <ul>
+          <li>Menulis satu tes konkurensi <code>Promise.all</code> sejak awal langsung membongkar asumsi keliru yang tidak pernah terlihat ketika kita hanya menguji lewat klik tombol manual satu per satu.</li>
+          <li>Memisahkan jelas antara perilaku <em>sandbox demo</em> dan persyaratan produksi membantu pembaca mengevaluasi sistem secara objektif.</li>
+          <li><strong>Langkah berikutnya:</strong> Menambahkan skrip uji beban terhadap instans PostgreSQL multi-koneksi nyata untuk memverifikasi perilaku antrean lock <code>FOR UPDATE</code> secara kuantitatif.</li>
+        </ul>
+      </section>
+    </article>
+  </main>
+
+  <section class="doc-footer-nav" aria-label="Tautan terkait">
+    <div class="container">
+      <div class="footer-cards">
+        <a href="../projects/ledgerguard.html" class="footer-card">
+          <span>Lihat studi kasus lengkap →</span>
+          <strong>LEDGERGUARD — Arsitektur &amp; Pengujian</strong>
+        </a>
+        <a href="../projects/govote.html" class="footer-card">
+          <span>Studi kasus lainnya →</span>
+          <strong>GOVOTE — E-Voting Blockchain HIMASISTA</strong>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container site-footer-inner">
+      <span>&copy; 2026 Azriel Aria Wirata Nugraha · Surabaya, Indonesia</span>
+      <a href="../index.html#kontak">Diskusikan proyek ↗</a>
+    </div>
+  </footer>
+</body>
+</html>

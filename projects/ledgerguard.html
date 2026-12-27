@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Studi Kasus LEDGERGUARD — Azriel Aria</title>
+  <meta name="description" content="Studi kasus LedgerGuard: demo pembukuan ganda integer, pencegahan tagihan ganda berbasis idempotency key, verifikasi webhook HMAC-SHA256, dan 17 tes otomatis Vitest." />
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/case-study.css" />
+</head>
+<body>
+  <a href="#konten" class="skip-link">Langsung ke isi studi kasus</a>
+
+  <header class="doc-header">
+    <div class="container doc-header-inner">
+      <a href="../index.html" class="brand-home" aria-label="Beranda Azriel Aria">
+        <svg viewBox="0 0 100 100" width="26" height="26" fill="none" aria-hidden="true">
+          <polygon points="50,12 12,88 26,88 50,40 74,88 88,88" fill="#F7F2E9" />
+          <polygon points="38,67 69,56 73,67 34,79" fill="#C8A274" />
+        </svg>
+        <span>Azriel Aria</span>
+      </a>
+      <nav class="doc-nav" aria-label="Navigasi studi kasus">
+        <a href="../index.html#proyek" class="nav-back">← Semua proyek</a>
+        <a href="../journal/mencegah-tagihan-ganda-ledgerguard.html">Journal</a>
+        <a href="../index.html#kontak">Kontak</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="doc-hero">
+    <div class="container">
+      <p class="doc-breadcrumb">STUDI KASUS 02 · PROYEK MANDIRI · DEMO SANDBOX ONLINE</p>
+      <h1 class="doc-title">LEDGERGUARD — Pembukuan Ganda, Idempotensi &amp; Verifikasi Webhook HMAC</h1>
+      <p class="doc-lead">
+        Studio eksperimen backend pembayaran untuk menguji cara sistem mencegah tagihan ganda saat request datang bersamaan, menjaga saldo zero-sum berbasis integer, dan memverifikasi tanda tangan webhook secara aman waktu.
+      </p>
+
+      <div class="meta-strip">
+        <div class="meta-cell">
+          <p class="meta-label">Status</p>
+          <p class="meta-value">Demo Sandbox Online</p>
+        </div>
+        <div class="meta-cell">
+          <p class="meta-label">Peran Saya</p>
+          <p class="meta-value">Pengembang Tunggal (Fullstack)</p>
+        </div>
+        <div class="meta-cell">
+          <p class="meta-label">Stack Utama</p>
+          <p class="meta-value">Next.js 16, TypeScript, PostgreSQL, Vitest</p>
+        </div>
+        <div class="meta-cell">
+          <p class="meta-label">Verifikasi</p>
+          <p class="meta-value">17 / 17 tes otomatis lulus</p>
+        </div>
+      </div>
+
+      <div class="hero-cta-row">
+        <a href="https://ledgerguard-iota.vercel.app" target="_blank" rel="noopener noreferrer" class="btn-primary">Coba Demo Live ↗</a>
+        <a href="https://github.com/AzrielAria/ledgerguard" target="_blank" rel="noopener noreferrer" class="btn-secondary">Lihat Kode di GitHub ↗</a>
+        <a href="../journal/mencegah-tagihan-ganda-ledgerguard.html" class="btn-secondary">Baca Artikel Teknis →</a>
+      </div>
+    </div>
+  </section>
+
+  <main id="konten" class="container doc-layout">
+    <aside class="doc-toc" aria-label="Daftar isi studi kasus">
+      <p class="toc-title">Daftar Isi</p>
+      <ul class="toc-list">
+        <li><a href="#ringkasan">01. Ringkasan &amp; Status</a></li>
+        <li><a href="#masalah">02. Masalah Pembayaran</a></li>
+        <li><a href="#solusi">03. Solusi &amp; Batasan</a></li>
+        <li><a href="#implementasi">04. Implementasi &amp; Arsitektur</a></li>
+        <li><a href="#keputusan">05. Tantangan &amp; Trade-off</a></li>
+        <li><a href="#pengujian">06. Pengujian &amp; Hasil</a></li>
+        <li><a href="#peningkatan">07. Rencana Peningkatan</a></li>
+      </ul>
+    </aside>
+
+    <article class="doc-body">
+      <figure class="doc-figure">
+        <img src="../assets/projects/ledgerguard.jpg" alt="Antarmuka LedgerGuard menampilkan simulasi Rel Transaksi 5 ke 1, saldo akun double-entry, dan inspektor webhook" />
+        <figcaption>Antarmuka LedgerGuard — pengunjung dapat menembakkan 5 permintaan paralel dengan Idempotency-Key yang sama, memeriksa jejak transaksi, dan menguji mutasi 1 karakter pada tanda tangan HMAC-SHA256.</figcaption>
+      </figure>
+
+      <section id="ringkasan" class="doc-section">
+        <p class="sec-num">01 / OVERVIEW</p>
+        <h2 class="doc-h2">Ringkasan proyek &amp; status jujur</h2>
+        <p>
+          <strong>LedgerGuard</strong> adalah aplikasi web demo interaktif yang saya bangun secara mandiri untuk mempraktikkan pola inti keandalan sistem finansial (*double-entry accounting*, *idempotency key*, *dead-letter queue*, dan verifikasi *webhook* HMAC-SHA256).
+        </p>
+        <p>
+          <strong>Status:</strong> Berjalan sebagai <em>Deployed Sandbox Demo</em> di Vercel dengan isolasi sesi per pengunjung menggunakan cookie <code>HttpOnly</code>. Ini adalah proyek pembelajaran dan pembuktian arsitektur, bukan layanan pembayaran berizin dengan dana riil.
+        </p>
+      </section>
+
+      <section id="masalah" class="doc-section">
+        <p class="sec-num">02 / PROBLEM</p>
+        <h2 class="doc-h2">Mengapa sistem transaksi rentan bocor tanpa kontrol ketat</h2>
+        <ul>
+          <li><strong>Tagihan ganda akibat retry jaringan &amp; klik ulang:</strong> Ketika koneksi seluler terputus tepat setelah server memproses pembayaran, klien atau pengguna sering mengirim permintaan ulang. Tanpa kunci idempotensi yang aman konkurensi, saldo dapat terpotong dua kali.</li>
+          <li><strong>Selisih pembulatan floating-point:</strong> Menyimpan nilai uang dalam tipe pecahan biner (<code>float</code>) menimbulkan galat kecil yang merusak rekonsiliasi pembukuan.</li>
+          <li><strong>Webhook palsu atau gagal kirim:</strong> Notifikasi status ke server mitra dapat gagal sementara (HTTP 500) atau dimodifikasi di tengah jalan jika tanda tangan kriptografi tidak diverifikasi dengan benar.</li>
+        </ul>
+      </section>
+
+      <section id="solusi" class="doc-section">
+        <p class="sec-num">03 / SOLUTION</p>
+        <h2 class="doc-h2">Apa yang dibangun &amp; batasan ruang lingkup</h2>
+        <ul>
+          <li><strong>Rel Transaksi 5→1:</strong> Simulasi interaktif yang mengirim 5 permintaan transfer paralel dengan <code>Idempotency-Key</code> identik dan memperlihatkan hanya 1 commit yang tercatat (4 lainnya dikembalikan sebagai replay aman dengan <code>$0.00</code> tagihan ganda).</li>
+          <li><strong>Pembukuan Ganda Integer:</strong> Setiap transfer menghasilkan pasangan entri debit dan kredit dalam satuan terkecil (*minor units*) yang memenuhi invarian <code>Σ debit + kredit = 0</code>.</li>
+          <li><strong>Inspektor Webhook HMAC &amp; DLQ Replay:</strong> Menerima webhook internal berverifikasi <code>HMAC-SHA256</code> (<code>crypto.timingSafeEqual</code>), menyediakan tombol <em>Mutate 1 character</em> untuk membuktikan penolakan payload yang diubah, serta memutar ulang event gagal dari <em>Dead-Letter Queue</em>.</li>
+          <li><strong>API Playground, CSV Aman Formula &amp; Reset Sesi:</strong> Dilengkapi contoh <code>cURL</code>, pencegahan *CSV formula injection*, dan tombol reset sandbox per sesi browser.</li>
+        </ul>
+        <div class="callout-box">
+          <h3>Sengaja di luar ruang lingkup (Out-of-Scope)</h3>
+          <p>Tidak memproses uang nyata, tidak terhubung ke jaringan kartu kredit/bank, dan tidak menggantikan kepatuhan regulasi keuangan atau audit keamanan pihak ketiga.</p>
+        </div>
+      </section>
+
+      <section id="implementasi" class="doc-section">
+        <p class="sec-num">04 / IMPLEMENTATION</p>
+        <h2 class="doc-h2">Arsitektur backend &amp; alur pengamanan</h2>
+
+        <div class="diagram-card">
+          <svg viewBox="0 0 760 220" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Diagram arsitektur LedgerGuard dari request klien ke validasi Zod, mesin idempotensi, pembukuan double-entry, dan webhook HMAC">
+            <rect x="10" y="26" width="150" height="114" rx="10" fill="#FCF9F4" stroke="#8E1B2C" stroke-width="1.6" />
+            <text x="22" y="50" fill="#8E1B2C" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600">1. CLIENT / API</text>
+            <text x="22" y="70" fill="#1E1714" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="700">Studio / cURL</text>
+            <text x="22" y="90" fill="#584D46" font-family="Plus Jakarta Sans, sans-serif" font-size="11">5x request paralel</text>
+            <text x="22" y="108" fill="#584D46" font-family="Plus Jakarta Sans, sans-serif" font-size="11">Idempotency-Key</text>
+            <text x="22" y="126" fill="#584D46" font-family="Plus Jakarta Sans, sans-serif" font-size="11">Cookie HttpOnly</text>
+
+            <path d="M160 83H196" stroke="#C19A6B" stroke-width="1.8" />
+            <polygon points="196,83 189,78 189,88" fill="#C19A6B" />
+
+            <rect x="198" y="26" width="170" height="114" rx="10" fill="#FCF9F4" stroke="#1E1714" stroke-width="1.4" />
+            <text x="210" y="50" fill="#8E1B2C" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600">2. GUARD &amp; COALESCING</text>
+            <text x="210" y="70" fill="#1E1714" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="700">Next.js 16 Route</text>
+            <text x="210" y="90" fill="#584D46" font-family="Plus Jakarta Sans, sans-serif" font-size="11">Zod .strict() + Rate Limit</text>
+            <text x="210" y="108" fill="#584D46" font-family="Plus Jakarta Sans, sans-serif" font-size="11">SHA-256 fingerprint</text>
+            <text x="210" y="126" fill="#584D46" font-family="Plus Jakarta Sans, sans-serif" font-size="11">In-flight lock / 422</text>
+
+            <path d="M368 83H404" stroke="#C19A6B" stroke-width="1.8" />
+            <polygon points="404,83 397,78 397,88" fill="#C19A6B" />
+
+            <rect x="406" y="26" width="164" height="114" rx="10" fill="#1E1714" stroke="#C19A6B" stroke-width="1.6" />
+            <text x="418" y="50" fill="#E8C99B" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600">3. LEDGER ENGINE</text>
+            <text x="418" y="70" fill="#F7F2E9" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="700">Double-Entry ACID</text>
+            <text x="418" y="90" fill="#DFD5C5" font-family="Plus Jakarta Sans, sans-serif" font-size="11">BIGINT minor units</text>
+            <text x="418" y="108" fill="#DFD5C5" font-family="Plus Jakarta Sans, sans-serif" font-size="11">Cek overdraft (409)</text>
+            <text x="418" y="126" fill="#DFD5C5" font-family="Plus Jakarta Sans, sans-serif" font-size="11">Σ debit + kredit == 0</text>
+
+            <path d="M570 83H604" stroke="#C19A6B" stroke-width="1.8" />
+            <polygon points="604,83 597,78 597,88" fill="#C19A6B" />
+
+            <rect x="606" y="26" width="144" height="114" rx="10" fill="#FCF9F4" stroke="#8E1B2C" stroke-width="1.6" />
+            <text x="618" y="50" fill="#8E1B2C" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600">4. WEBHOOKS</text>
+            <text x="618" y="70" fill="#1E1714" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="700">HMAC + DLQ</text>
+            <text x="618" y="90" fill="#584D46" font-family="Plus Jakarta Sans, sans-serif" font-size="11">t=&lt;unix&gt;,v1=&lt;sig&gt;</text>
+            <text x="618" y="108" fill="#584D46" font-family="Plus Jakarta Sans, sans-serif" font-size="11">timingSafeEqual</text>
+            <text x="618" y="126" fill="#584D46" font-family="Plus Jakarta Sans, sans-serif" font-size="11">Window 300s + Replay</text>
+
+            <rect x="10" y="164" width="740" height="36" rx="8" fill="#EFE9DC" stroke="#DFD5C5" />
+            <text x="24" y="187" fill="#1E1714" font-family="JetBrains Mono, monospace" font-size="11">KONTROL KEAMANAN: Zod .strict() · SSRF IPv4/IPv6 Guard · CSP/HSTS · Formula-Safe CSV · Isolated Session Sandbox</text>
+          </svg>
+          <p class="diagram-caption">Diagram 2 — Lapisan validasi, penggabungan request paralel, pembukuan ganda, dan pengiriman webhook HMAC di LedgerGuard.</p>
+        </div>
+
+        <p>
+          Skema SQL di <code>supabase/migrations</code> menyiapkan tabel <code>ledger_accounts</code>, <code>ledger_entries</code>, <code>idempotency_keys</code>, dan fungsi RPC <code>commit_double_entry_transfer</code> dengan penguncian baris terurut (<code>SELECT ... FOR UPDATE</code>) untuk mencegah <em>deadlock</em> antar transfer berlawanan arah.
+        </p>
+      </section>
+
+      <section id="keputusan" class="doc-section">
+        <p class="sec-num">05 / CHALLENGES &amp; DECISIONS</p>
+        <h2 class="doc-h2">Tantangan &amp; keputusan teknis penting</h2>
+
+        <div class="decision-card">
+          <h3>1. Menangani kunci idempotensi yang sama dengan isi payload berbeda</h3>
+          <div class="decision-grid">
+            <div class="decision-row">
+              <strong>Opsi yang dipertimbangkan</strong>
+              Langsung mengembalikan respons lama tanpa memeriksa isi body sangat berisiko jika klien secara keliru menggunakan ulang kunci lama untuk nominal transfer baru.
+            </div>
+            <div class="decision-row">
+              <strong>Keputusan akhir</strong>
+              Menghitung hash <code>SHA-256</code> atas payload kanonik tiap transfer; bila kunci sama dikirim dengan fingerprint berbeda, API menolak dengan <code>422 Unprocessable Entity</code>.
+            </div>
+            <div class="decision-row">
+              <strong>Trade-off</strong>
+              Klien wajib membuat kunci unik baru tiap kali nilai transfer diubah, yang sedikit menambah tanggung jawab di sisi pemanggil API.
+            </div>
+          </div>
+        </div>
+
+        <div class="decision-card">
+          <h3>2. Isolasi sandbox publik tanpa memaksa pengunjung mendaftar akun</h3>
+          <div class="decision-grid">
+            <div class="decision-row">
+              <strong>Opsi yang dipertimbangkan</strong>
+              Memakai satu state global membuat data uji pengunjung A tertimpa oleh pengunjung B; mewajibkan login membuat rekruter batal mencoba demo.
+            </div>
+            <div class="decision-row">
+              <strong>Keputusan akhir</strong>
+              Membuat sesi sandbox terisolasi per browser menggunakan cookie <code>HttpOnly</code> + <code>SameSite=Lax</code>, disertai tombol Reset Sesi.
+            </div>
+            <div class="decision-row">
+              <strong>Trade-off</strong>
+              Pada lingkungan serverless tanpa koneksi Postgres aktif, state sandbox disimpan sementara dan tidak persisten lintas cold-start jangka panjang.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="pengujian" class="doc-section">
+        <p class="sec-num">06 / TESTING &amp; RESULTS</p>
+        <h2 class="doc-h2">Pengujian otomatis &amp; cakupan verifikasi</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Jenis Bukti</th>
+                <th>Perintah / Target</th>
+                <th>Hasil Terverifikasi (27 Des 2026)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span class="ev-badge ev-tested">Teruji</span></td>
+                <td><code>npm run test</code> (Vitest)</td>
+                <td><strong>17 / 17 tes lulus</strong> (<code>ledger.service.test.ts</code> 12 tes: uji 10x <code>Promise.all</code> paralel, payload mismatch 422, overdraft 409, DLQ replay, mutasi 1-byte HMAC, kedaluwarsa &gt;300s; <code>ssrf-guard.test.ts</code> 5 tes).</td>
+              </tr>
+              <tr>
+                <td><span class="ev-badge ev-tested">Teruji</span></td>
+                <td><code>npm run build</code> &amp; Playwright (`1440×900`, `375×812`)</td>
+                <td>Build Next.js 16 lulus bersih; uji visual &amp; interaksi browser memverifikasi simulasi 5→1, mutasi 1 karakter webhook, dan `0` console error / overflow.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          <strong>Catatan jujur tentang analitik:</strong> Metrik latensi <code>p95</code> pada antarmuka hanya dihitung bila sampel mencapai minimal 20 transaksi agar tidak menampilkan statistik menyesatkan dari jumlah sampel kecil.
+        </p>
+      </section>
+
+      <section id="peningkatan" class="doc-section">
+        <p class="sec-num">07 / NEXT IMPROVEMENTS</p>
+        <h2 class="doc-h2">Yang akan ditingkatkan berikutnya</h2>
+        <ul>
+          <li><span class="ev-badge ev-planned">Rencana</span> <strong>Uji Konkurensi Multi-Instance terhadap Postgres Nyata:</strong> Menjalankan uji tekanan langsung pada cluster PostgreSQL aktif untuk mengukur latensi kunci baris <code>FOR UPDATE</code> di bawah beban tinggi.</li>
+          <li><span class="ev-badge ev-planned">Rencana</span> <strong>Dual-Secret Webhook Rotation:</strong> Mendukung dua kunci penandatanganan aktif secara bersamaan agar mitra dapat merotasi secret tanpa downtime.</li>
+        </ul>
+      </section>
+    </article>
+  </main>
+
+  <section class="doc-footer-nav" aria-label="Navigasi studi kasus lainnya">
+    <div class="container">
+      <div class="footer-cards">
+        <a href="govote.html" class="footer-card">
+          <span>← Studi kasus sebelumnya</span>
+          <strong>GOVOTE — E-Voting Blockchain</strong>
+        </a>
+        <a href="kronik.html" class="footer-card">
+          <span>Studi kasus berikutnya →</span>
+          <strong>KRONIK — Evidence-First Research Studio</strong>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container site-footer-inner">
+      <span>&copy; 2026 Azriel Aria Wirata Nugraha · Surabaya, Indonesia</span>
+      <a href="../index.html#kontak">Diskusikan proyek ↗</a>
+    </div>
+  </footer>
+</body>
+</html>

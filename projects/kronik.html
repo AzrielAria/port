@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Studi Kasus KRONIK — Azriel Aria</title>
+  <meta name="description" content="Studi kasus KRONIK Dossier: ruang kerja riset berbasis kutipan sumber dengan Hybrid Search RRF, pemeriksaan klaim pasca-draf, SSRF guard, dan 28 tes otomatis Vitest." />
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/case-study.css" />
+</head>
+<body>
+  <a href="#konten" class="skip-link">Langsung ke isi studi kasus</a>
+
+  <header class="doc-header">
+    <div class="container doc-header-inner">
+      <a href="../index.html" class="brand-home" aria-label="Beranda Azriel Aria">
+        <svg viewBox="0 0 100 100" width="26" height="26" fill="none" aria-hidden="true">
+          <polygon points="50,12 12,88 26,88 50,40 74,88 88,88" fill="#F7F2E9" />
+          <polygon points="38,67 69,56 73,67 34,79" fill="#C8A274" />
+        </svg>
+        <span>Azriel Aria</span>
+      </a>
+      <nav class="doc-nav" aria-label="Navigasi studi kasus">
+        <a href="../index.html#proyek" class="nav-back">← Semua proyek</a>
+        <a href="../journal/mencegah-tagihan-ganda-ledgerguard.html">Journal</a>
+        <a href="../index.html#kontak">Kontak</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="doc-hero">
+    <div class="container">
+      <p class="doc-breadcrumb">STUDI KASUS 03 · PROYEK MANDIRI · DEMO SANDBOX ONLINE</p>
+      <h1 class="doc-title">KRONIK — Ruang Kerja Riset Berbasis Bukti &amp; Tepi Sitasi Sinkron</h1>
+      <p class="doc-lead">
+        Aplikasi meja riset 5 langkah yang menghubungkan setiap klaim naskah ke potongan dokumen aslinya melalui Hybrid RAG (RRF), pemeriksaan sitasi pasca-draf, dan matriks tinjauan literatur.
+      </p>
+
+      <div class="meta-strip">
+        <div class="meta-cell">
+          <p class="meta-label">Status</p>
+          <p class="meta-value">Demo Sandbox Online</p>
+        </div>
+        <div class="meta-cell">
+          <p class="meta-label">Peran Saya</p>
+          <p class="meta-value">Pengembang Tunggal (Fullstack)</p>
+        </div>
+        <div class="meta-cell">
+          <p class="meta-label">Stack Utama</p>
+          <p class="meta-value">Next.js 16, TypeScript, Supabase pgvector, Vitest</p>
+        </div>
+        <div class="meta-cell">
+          <p class="meta-label">Verifikasi</p>
+          <p class="meta-value">28 / 28 tes otomatis lulus</p>
+        </div>
+      </div>
+
+      <div class="hero-cta-row">
+        <a href="https://kronik-dossier.vercel.app" target="_blank" rel="noopener noreferrer" class="btn-primary">Coba Demo Live ↗</a>
+        <a href="https://github.com/AzrielAria/kronik-dossier" target="_blank" rel="noopener noreferrer" class="btn-secondary">Lihat Kode di GitHub ↗</a>
+      </div>
+    </div>
+  </section>
+
+  <main id="konten" class="container doc-layout">
+    <aside class="doc-toc" aria-label="Daftar isi studi kasus">
+      <p class="toc-title">Daftar Isi</p>
+      <ul class="toc-list">
+        <li><a href="#ringkasan">01. Ringkasan &amp; Status</a></li>
+        <li><a href="#masalah">02. Masalah Riset AI</a></li>
+        <li><a href="#solusi">03. Solusi &amp; Batasan</a></li>
+        <li><a href="#implementasi">04. Implementasi &amp; Arsitektur</a></li>
+        <li><a href="#keputusan">05. Tantangan &amp; Trade-off</a></li>
+        <li><a href="#pengujian">06. Pengujian &amp; Hasil</a></li>
+        <li><a href="#peningkatan">07. Rencana Peningkatan</a></li>
+      </ul>
+    </aside>
+
+    <article class="doc-body">
+      <figure class="doc-figure">
+        <img src="../assets/projects/kronik-dossier.jpg" alt="Antarmuka ruang riset KRONIK menampilkan naskah tersorot stabilo dan panel Tepi Bukti yang menampilkan kutipan dokumen asli" />
+        <figcaption>Tampilan KRONIK — mengklik penanda sitasi pada naskah langsung menyorot potongan kalimat asli di Tepi Bukti lengkap dengan referensi sumber dan skor pencarian.</figcaption>
+      </figure>
+
+      <section id="ringkasan" class="doc-section">
+        <p class="sec-num">01 / OVERVIEW</p>
+        <h2 class="doc-h2">Ringkasan proyek &amp; ruang lingkup demo</h2>
+        <p>
+          <strong>KRONIK</strong> dirancang untuk mahasiswa, analis, dan penulis riset yang ingin menyusun dokumen sintesis tanpa kehilangan jejak sumber. Aplikasi ini aktif sebagai <em>Deployed Sandbox Demo</em> dengan sumber bawaan siap uji dan isolasi sesi cookie <code>HttpOnly</code>, sekaligus menyediakan skema Supabase + <code>pgvector</code> untuk koneksi database penuh.
+        </p>
+      </section>
+
+      <section id="masalah" class="doc-section">
+        <p class="sec-num">02 / PROBLEM</p>
+        <h2 class="doc-h2">Mengapa antarmuka chat AI biasa kurang cocok untuk penulisan riset</h2>
+        <ul>
+          <li><strong>Sumber terpisah dari hasil tulisan:</strong> Format percakapan linier menyulitkan penulis memverifikasi dari halaman atau paragraf mana sebuah angka diambil.</li>
+          <li><strong>Sitasi palsu (hallucinated citations):</strong> Model bahasa dapat menyebut nomor referensi seperti <code>[9]</code> meski hanya ada 4 sumber yang masuk ke konteks.</li>
+          <li><strong>Ringkasan matriks sering mengarang sel kosong:</strong> Saat membandingkan beberapa makalah, sel yang tidak disebut di dokumen sering diisi tebakan alih-alih ditandai kosong secara jujur.</li>
+        </ul>
+      </section>
+
+      <section id="solusi" class="doc-section">
+        <p class="sec-num">03 / SOLUTION</p>
+        <h2 class="doc-h2">Alur 5 tahap yang transparan &amp; batasan ruang lingkup</h2>
+        <ol>
+          <li><strong>Sumber:</strong> Impor dokumen Markdown, PDF (dengan cek <em>magic header</em> <code>%PDF-</code>), atau URL publik yang lolos filter SSRF.</li>
+          <li><strong>Rencana (Human-in-the-Loop):</strong> Penulis meninjau dan mengedit kerangka sebelum sintesis dijalankan.</li>
+          <li><strong>Draf &amp; Tepi Bukti Sinkron:</strong> Naskah di sisi kiri berdampingan dengan panel bukti di sisi kanan; klik kalimat atau <code>[1]</code> menyorot kutipan verbatim aslinya.</li>
+          <li><strong>Periksa &amp; Matriks Literatur:</strong> Pemeriksa klaim pasca-draf mengecek tautan sitasi secara jujur, sedangkan Matriks Tinjauan Literatur menandai sel tanpa bukti sebagai <em>"Tidak ditemukan di sumber"</em> + ekspor CSV aman formula.</li>
+          <li><strong>Terbit &amp; Daftar Pustaka:</strong> Perbandingan versi (<em>diff</em>), pemulihan revisi, dan ekspor format APA 7, IEEE, maupun BibTeX.</li>
+        </ol>
+        <div class="callout-box">
+          <h3>Sengaja di luar ruang lingkup (Out-of-Scope)</h3>
+          <p>Tidak melakukan pencarian internet bebas di luar sumber yang dimasukkan pengguna, dan tidak mengklaim penghapusan halusinasi AI 100% — sistem membantu penulis mendeteksi klaim tak bersumber lebih cepat.</p>
+        </div>
+      </section>
+
+      <section id="implementasi" class="doc-section">
+        <p class="sec-num">04 / IMPLEMENTATION</p>
+        <h2 class="doc-h2">Arsitektur Ingestion, Hybrid RAG &amp; Pemeriksa Sitasi</h2>
+
+        <div class="diagram-card">
+          <svg viewBox="0 0 760 220" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Diagram arsitektur KRONIK dari unggah dokumen, SSRF Guard, chunking semantik, Hybrid RRF, hingga pemeriksa klaim dan Tepi Bukti">
+            <rect x="10" y="26" width="150" height="114" rx="10" fill="#FCF9F4" stroke="#8E1B2C" stroke-width="1.6" />
+            <text x="22" y="50" fill="#8E1B2C" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600">1. INGESTION</text>
+            <text x="22" y="70" fill="#1E1714" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="700">PDF / MD / URL</text>
+            <text x="22" y="90" fill="#584D46" font-family="Plus Jakarta Sans, sans-serif" font-size="11">SSRF IPv4/IPv6 Guard</text>
+            <text x="22" y="108" fill="#584D46" font-family="Plus Jakarta Sans, sans-serif" font-size="11">Cek magic %PDF-</text>
+            <text x="22" y="126" fill="#584D46" font-family="Plus Jakarta Sans, sans-serif" font-size="11">Deduplikasi SHA-256</text>
+
+            <path d="M160 83H196" stroke="#C19A6B" stroke-width="1.8" />
+            <polygon points="196,83 189,78 189,88" fill="#C19A6B" />
+
+            <rect x="198" y="26" width="172" height="114" rx="10" fill="#FCF9F4" stroke="#1E1714" stroke-width="1.4" />
+            <text x="210" y="50" fill="#8E1B2C" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600">2. HYBRID SEARCH</text>
+            <text x="210" y="70" fill="#1E1714" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="700">Chunker + RRF</text>
+            <text x="210" y="90" fill="#584D46" font-family="Plus Jakarta Sans, sans-serif" font-size="11">pgvector (768-d) + FTS</text>
+            <text x="210" y="108" fill="#584D46" font-family="Plus Jakarta Sans, sans-serif" font-size="11">Reciprocal Rank Fusion</text>
+            <text x="210" y="126" fill="#584D46" font-family="Plus Jakarta Sans, sans-serif" font-size="11">Simpan charStart/End</text>
+
+            <path d="M370 83H404" stroke="#C19A6B" stroke-width="1.8" />
+            <polygon points="404,83 397,78 397,88" fill="#C19A6B" />
+
+            <rect x="406" y="26" width="164" height="114" rx="10" fill="#1E1714" stroke="#C19A6B" stroke-width="1.6" />
+            <text x="418" y="50" fill="#E8C99B" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600">3. ORCHESTRATOR</text>
+            <text x="418" y="70" fill="#F7F2E9" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="700">4-Stage Pipeline</text>
+            <text x="418" y="90" fill="#DFD5C5" font-family="Plus Jakarta Sans, sans-serif" font-size="11">Plan HITL → Retrieve</text>
+            <text x="418" y="108" fill="#DFD5C5" font-family="Plus Jakarta Sans, sans-serif" font-size="11">Critic → Synthesize SSE</text>
+            <text x="418" y="126" fill="#DFD5C5" font-family="Plus Jakarta Sans, sans-serif" font-size="11">AbortSignal support</text>
+
+            <path d="M570 83H604" stroke="#C19A6B" stroke-width="1.8" />
+            <polygon points="604,83 597,78 597,88" fill="#C19A6B" />
+
+            <rect x="606" y="26" width="144" height="114" rx="10" fill="#FCF9F4" stroke="#8E1B2C" stroke-width="1.6" />
+            <text x="618" y="50" fill="#8E1B2C" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600">4. VERIFIKASI UI</text>
+            <text x="618" y="70" fill="#1E1714" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="700">Tepi Bukti</text>
+            <text x="618" y="90" fill="#584D46" font-family="Plus Jakarta Sans, sans-serif" font-size="11">Claim checker pasca-draf</text>
+            <text x="618" y="108" fill="#584D46" font-family="Plus Jakarta Sans, sans-serif" font-size="11">Matriks &amp; Version Diff</text>
+            <text x="618" y="126" fill="#584D46" font-family="Plus Jakarta Sans, sans-serif" font-size="11">APA 7 / IEEE / BibTeX</text>
+
+            <rect x="10" y="164" width="740" height="36" rx="8" fill="#EFE9DC" stroke="#DFD5C5" />
+            <text x="24" y="187" fill="#1E1714" font-family="JetBrains Mono, monospace" font-size="11">KEAMANAN: Safe React Markdown (tanpa dangerouslySetInnerHTML) · Rate Limiter · RLS Schema · HttpOnly Sandbox</text>
+          </svg>
+          <p class="diagram-caption">Diagram 3 — Aliran dokumen di KRONIK dari penyaringan SSRF hingga sinkronisasi Tepi Bukti.</p>
+        </div>
+      </section>
+
+      <section id="keputusan" class="doc-section">
+        <p class="sec-num">05 / CHALLENGES &amp; DECISIONS</p>
+        <h2 class="doc-h2">Tantangan &amp; keputusan teknis penting</h2>
+
+        <div class="decision-card">
+          <h3>1. Hybrid Search (RRF) dibanding pencarian vektor saja</h3>
+          <div class="decision-grid">
+            <div class="decision-row">
+              <strong>Opsi yang dipertimbangkan</strong>
+              Pencarian vektor semantik bagus untuk sinonim tetapi kerap melewatkan nama protokol, kode nomor, atau istilah eksak; sebaliknya pencarian kata kunci murni lemah pada parafrase.
+            </div>
+            <div class="decision-row">
+              <strong>Keputusan akhir</strong>
+              Menggabungkan keduanya menggunakan <em>Reciprocal Rank Fusion</em> (<code>k = 60</code>) baik pada RPC PostgreSQL maupun repositori sandbox.
+            </div>
+            <div class="decision-row">
+              <strong>Trade-off</strong>
+              Memerlukan pemeliharaan dua indeks (<code>GIN</code> dan <code>HNSW</code>) pada skema database dan pembobotan ulang hasil pencarian.
+            </div>
+          </div>
+        </div>
+
+        <div class="decision-card">
+          <h3>2. Merender Markdown &amp; sitasi interaktif tanpa dangerouslySetInnerHTML</h3>
+          <div class="decision-grid">
+            <div class="decision-row">
+              <strong>Keputusan &amp; alasan</strong>
+              Karena naskah dapat memuat teks dari dokumen eksternal, saya membangun parser React terstruktur (<code>dossier-markdown.tsx</code>) yang mengubah blok dan tombol sitasi <code>[1]</code> langsung menjadi elemen React aman, meminimalkan risiko XSS tanpa bergantung pada injeksi HTML mentah.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="pengujian" class="doc-section">
+        <p class="sec-num">06 / TESTING &amp; RESULTS</p>
+        <h2 class="doc-h2">Pengujian otomatis &amp; hasil verifikasi</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Jenis Bukti</th>
+                <th>Perintah / Target</th>
+                <th>Hasil Terverifikasi (27 Des 2026)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span class="ev-badge ev-tested">Teruji</span></td>
+                <td><code>npm run test</code> (Vitest)</td>
+                <td><strong>28 / 28 tes lulus</strong> di 5 berkas (<code>ssrf-guard</code> 5, <code>dossier.service</code> 5, <code>rag-engine</code> 7, <code>agent-orchestrator</code> 5, <code>research-features</code> 6 — termasuk sanitasi sitasi palsu, ekstraksi matriks, dan formula-safe CSV).</td>
+              </tr>
+              <tr>
+                <td><span class="ev-badge ev-tested">Teruji</span></td>
+                <td><code>npm run build</code> &amp; Playwright (`1440×900`, `375×812`)</td>
+                <td>Build Next.js 16 lulus bersih; alur klik sitasi, pembaruan revisi, dan tab mobile terverifikasi tanpa error konsol maupun overflow.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="peningkatan" class="doc-section">
+        <p class="sec-num">07 / NEXT IMPROVEMENTS</p>
+        <h2 class="doc-h2">Yang akan ditingkatkan berikutnya</h2>
+        <ul>
+          <li><span class="ev-badge ev-planned">Rencana</span> <strong>Evaluasi Kuantitatif Retrieval:</strong> Menyusun set pertanyaan tolok ukur pada 10 dokumen akademik untuk mengukur <em>recall@5</em> secara objektif.</li>
+          <li><span class="ev-badge ev-planned">Rencana</span> <strong>Ekstraksi Tabel PDF Multi-Kolom:</strong> Meningkatkan parser PDF agar tata letak jurnal dua kolom dan tabel angka tidak tercampur saat pemotongan chunk.</li>
+        </ul>
+      </section>
+    </article>
+  </main>
+
+  <section class="doc-footer-nav" aria-label="Navigasi studi kasus lainnya">
+    <div class="container">
+      <div class="footer-cards">
+        <a href="ledgerguard.html" class="footer-card">
+          <span>← Studi kasus sebelumnya</span>
+          <strong>LEDGERGUARD — Payment Ledger &amp; Webhook</strong>
+        </a>
+        <a href="../journal/mencegah-tagihan-ganda-ledgerguard.html" class="footer-card">
+          <span>Baca Developer Journal →</span>
+          <strong>Mencegah Tagihan Ganda Saat 5 Request Paralel</strong>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container site-footer-inner">
+      <span>&copy; 2026 Azriel Aria Wirata Nugraha · Surabaya, Indonesia</span>
+      <a href="../index.html#kontak">Diskusikan proyek ↗</a>
+    </div>
+  </footer>
+</body>
+</html>
