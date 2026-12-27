@@ -5,10 +5,21 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Studi Kasus GOVOTE — Azriel Aria</title>
   <meta name="description" content="Studi kasus proyek tim GOVOTE: e-voting berbasis blockchain untuk pemilihan Ketua HIMASISTA × SISTEKIN UNTAG Surabaya, alur produk, keputusan arsitektur, dan hasil teramati." />
+  <link rel="canonical" href="https://azrielaria.github.io/port/projects/govote.html" />
   <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://azrielaria.github.io/port/projects/govote.html" />
+  <meta property="og:title" content="Studi Kasus GOVOTE — E-Voting Blockchain HIMASISTA × SISTEKIN" />
+  <meta property="og:description" content="Perancangan alur produk, UI/UX, enkripsi RSA-OAEP 2048-bit, pencatatan on-chain, dan hasil teramati 45/52 mahasiswa DPT (86,5%)." />
+  <meta property="og:image" content="https://azrielaria.github.io/port/assets/projects/go-vote.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Studi Kasus GOVOTE — Azriel Aria" />
+  <meta name="twitter:description" content="Studi kasus lengkap proyek tim GOVOTE: arsitektur blockchain e-voting, trade-off teknis, dan hasil teramati 45/52 DPT (86,5%)." />
+  <meta name="twitter:image" content="https://azrielaria.github.io/port/assets/projects/go-vote.jpg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/tokens.css" />
   <link rel="stylesheet" href="../assets/case-study.css" />
 </head>
 <body>
@@ -81,7 +92,10 @@
 
     <article class="doc-body">
       <figure class="doc-figure">
-        <img src="../assets/projects/go-vote.jpg" alt="Antarmuka pemilihan Ketua HIMASISTA pada portal GOVOTE yang menampilkan status partisipasi dan verifikasi publik" />
+        <picture>
+          <source srcset="../assets/projects/go-vote.webp" type="image/webp" />
+          <img src="../assets/projects/go-vote.jpg" width="1200" height="750" alt="Antarmuka pemilihan Ketua HIMASISTA pada portal GOVOTE yang menampilkan status partisipasi dan verifikasi publik" />
+        </picture>
         <figcaption>Tampilan portal pemilihan HIMASISTA × SISTEKIN di go-vote.tech — pemilih masuk dengan NIM dan kode akses 6 digit, sementara grafik partisipasi dan audit publik dapat dipantau terbuka.</figcaption>
       </figure>
 
@@ -265,7 +279,7 @@
               <tr>
                 <td><span class="ev-badge ev-observed">Teramati</span></td>
                 <td>Pemilihan resmi Ketua HIMASISTA × SISTEKIN UNTAG Surabaya (periode 2026/2027)</td>
-                <td><strong>45 dari 52 mahasiswa DPT memilih (86,5%)</strong>; 45 ballot tercatat on-chain pada kontrak <code>0x9F9FBf9527cE20F7E8F144733e5665aB9955CB17</code> dengan paritas 100% di halaman audit.</td>
+                <td><strong>45 dari 52 mahasiswa DPT memilih (86,5%)</strong> — metode hitung: <code>(45 suara on-chain ÷ 52 DPT terdaftar) × 100%</code>; seluruh 45 ballot tercatat pada kontrak <code>0x9F9FBf9527cE20F7E8F144733e5665aB9955CB17</code> dengan paritas 100% di halaman audit terbuka.</td>
               </tr>
               <tr>
                 <td><span class="ev-badge ev-tested">Teruji</span></td>

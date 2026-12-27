@@ -5,10 +5,21 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Studi Kasus LEDGERGUARD — Azriel Aria</title>
   <meta name="description" content="Studi kasus LedgerGuard: demo pembukuan ganda integer, pencegahan tagihan ganda berbasis idempotency key, verifikasi webhook HMAC-SHA256, dan 17 tes otomatis Vitest." />
+  <link rel="canonical" href="https://azrielaria.github.io/port/projects/ledgerguard.html" />
   <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://azrielaria.github.io/port/projects/ledgerguard.html" />
+  <meta property="og:title" content="Studi Kasus LEDGERGUARD — Pembukuan Ganda, Idempotensi &amp; Webhook HMAC" />
+  <meta property="og:description" content="Arsitektur double-entry integer, pencegahan race condition 5→1, verifikasi HMAC-SHA256 constant-time, dan 17 tes otomatis Vitest." />
+  <meta property="og:image" content="https://azrielaria.github.io/port/assets/projects/ledgerguard.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Studi Kasus LEDGERGUARD — Azriel Aria" />
+  <meta name="twitter:description" content="Arsitektur payment ledger double-entry, idempotency key, webhook HMAC-SHA256, dan 17 automated tests." />
+  <meta name="twitter:image" content="https://azrielaria.github.io/port/assets/projects/ledgerguard.jpg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/tokens.css" />
   <link rel="stylesheet" href="../assets/case-study.css" />
 </head>
 <body>
@@ -82,7 +93,10 @@
 
     <article class="doc-body">
       <figure class="doc-figure">
-        <img src="../assets/projects/ledgerguard.jpg" alt="Antarmuka LedgerGuard menampilkan simulasi Rel Transaksi 5 ke 1, saldo akun double-entry, dan inspektor webhook" />
+        <picture>
+          <source srcset="../assets/projects/ledgerguard.webp" type="image/webp" />
+          <img src="../assets/projects/ledgerguard.jpg" width="1200" height="750" alt="Antarmuka LedgerGuard menampilkan simulasi Rel Transaksi 5 ke 1, saldo akun double-entry, dan inspektor webhook" />
+        </picture>
         <figcaption>Antarmuka LedgerGuard — pengunjung dapat menembakkan 5 permintaan paralel dengan Idempotency-Key yang sama, memeriksa jejak transaksi, dan menguji mutasi 1 karakter pada tanda tangan HMAC-SHA256.</figcaption>
       </figure>
 
@@ -244,7 +258,7 @@
           </table>
         </div>
         <p>
-          <strong>Catatan jujur tentang analitik:</strong> Metrik latensi <code>p95</code> pada antarmuka hanya dihitung bila sampel mencapai minimal 20 transaksi agar tidak menampilkan statistik menyesatkan dari jumlah sampel kecil.
+          <strong>Pemisahan istilah verifikasi:</strong> Hasil di atas adalah <em>Automated Testing</em> (Vitest) dan <em>Security Checks</em> internal (cek SSRF, tanda tangan HMAC, header CSP/HSTS) — bukan <em>Security Audit</em> formal oleh auditor pihak ketiga. Metrik latensi <code>p95</code> pada antarmuka juga hanya dihitung bila sampel mencapai minimal 20 transaksi agar statistik tetap jujur.
         </p>
       </section>
 

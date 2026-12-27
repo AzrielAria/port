@@ -5,10 +5,21 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Studi Kasus KRONIK — Azriel Aria</title>
   <meta name="description" content="Studi kasus KRONIK Dossier: ruang kerja riset berbasis kutipan sumber dengan Hybrid Search RRF, pemeriksaan klaim pasca-draf, SSRF guard, dan 28 tes otomatis Vitest." />
+  <link rel="canonical" href="https://azrielaria.github.io/port/projects/kronik.html" />
   <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://azrielaria.github.io/port/projects/kronik.html" />
+  <meta property="og:title" content="Studi Kasus KRONIK — Ruang Kerja Riset Berbasis Bukti &amp; Tepi Sitasi" />
+  <meta property="og:description" content="Hybrid RAG RRF, pemeriksa klaim pasca-draf, SSRF IPv4/IPv6 guard, Safe React Markdown, dan 28 tes otomatis Vitest." />
+  <meta property="og:image" content="https://azrielaria.github.io/port/assets/projects/kronik-dossier.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Studi Kasus KRONIK — Azriel Aria" />
+  <meta name="twitter:description" content="Studi kasus KRONIK Dossier: alur riset 5 langkah, Hybrid Search RRF, dan 28 automated tests." />
+  <meta name="twitter:image" content="https://azrielaria.github.io/port/assets/projects/kronik-dossier.jpg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/tokens.css" />
   <link rel="stylesheet" href="../assets/case-study.css" />
 </head>
 <body>
@@ -81,7 +92,10 @@
 
     <article class="doc-body">
       <figure class="doc-figure">
-        <img src="../assets/projects/kronik-dossier.jpg" alt="Antarmuka ruang riset KRONIK menampilkan naskah tersorot stabilo dan panel Tepi Bukti yang menampilkan kutipan dokumen asli" />
+        <picture>
+          <source srcset="../assets/projects/kronik-dossier.webp" type="image/webp" />
+          <img src="../assets/projects/kronik-dossier.jpg" width="1200" height="750" alt="Antarmuka ruang riset KRONIK menampilkan naskah tersorot stabilo dan panel Tepi Bukti yang menampilkan kutipan dokumen asli" />
+        </picture>
         <figcaption>Tampilan KRONIK — mengklik penanda sitasi pada naskah langsung menyorot potongan kalimat asli di Tepi Bukti lengkap dengan referensi sumber dan skor pencarian.</figcaption>
       </figure>
 
@@ -228,6 +242,9 @@
             </tbody>
           </table>
         </div>
+        <p>
+          <strong>Pemisahan istilah verifikasi:</strong> Rangkaian di atas mencakup <em>Automated Testing</em> (28 tes Vitest) serta <em>Security Checks</em> internal (filter SSRF, cek <code>%PDF-</code>, sanitasi formula CSV, CSP/HSTS) — bukan <em>Security Audit</em> eksternal.
+        </p>
       </section>
 
       <section id="peningkatan" class="doc-section">

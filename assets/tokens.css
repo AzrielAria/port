@@ -1,0 +1,52 @@
+/* ==========================================================================
+ * Azriel Aria Portfolio — Shared Design System Tokens (v2.0)
+ * Official Palette: Macedonian Crimson, Camel, Ivory, Warm Ink
+ * Typography: Max 2 Web Font Families (Newsreader + Plus Jakarta Sans) + System Mono
+ * Spacing Scale: 4, 8, 12, 16, 24, 32, 48, 64, 96px
+ * ========================================================================== */
+
+:root {
+  /* Brand & Surface Tokens */
+  --crimson: #8E1B2C;
+  --crimson-deep: #6C1321;
+  --crimson-hover: #741523;
+  --camel: #C19A6B;
+  --camel-soft: #E8DEC9;
+  --ivory: #F7F2E9;
+  --sand: #EFE9DC;
+  --surface: #FCF9F4;
+  --ink: #1E1714;
+  --muted: #584D46;
+  --rule: #DFD5C5;
+  --rule-dark: rgba(247, 242, 233, 0.16);
+
+  /* Semantic Status Tokens */
+  --success: #195134;
+  --success-bg: #E9F2EC;
+  --success-border: #BCD8C6;
+  --warning: #6B4D25;
+  --warning-bg: #F4EDE1;
+  --warning-border: #DECAA8;
+  --danger: #7C1524;
+  --danger-bg: #F5E6E8;
+  --danger-border: #DFB7BE;
+
+  /* Consistent Spacing Scale */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-24: 96px;
+
+  /* Typography Families (Max 2 Google Web Fonts + Native System Monospace) */
+  --font-serif: 'Newsreader', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: ui-monospace, 'Cascadia Mono', 'SFMono-Regular', Menlo, Consolas, monospace;
+
+  /* Easing */
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}

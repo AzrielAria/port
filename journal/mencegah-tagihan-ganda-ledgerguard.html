@@ -5,10 +5,21 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Mencegah Tagihan Ganda Saat 5 Request Paralel — Developer Journal · Azriel Aria</title>
   <meta name="description" content="Catatan teknis nyata dari pengembangan LedgerGuard: mengapa pengecekan idempotency sederhana bocor pada request serentak dan bagaimana promise coalescing, SHA-256 fingerprint, serta FOR UPDATE menyelesaikannya." />
+  <link rel="canonical" href="https://azrielaria.github.io/port/journal/mencegah-tagihan-ganda-ledgerguard.html" />
   <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://azrielaria.github.io/port/journal/mencegah-tagihan-ganda-ledgerguard.html" />
+  <meta property="og:title" content="Mencegah Tagihan Ganda Saat 5 Request Tiba di Milidetik yang Sama" />
+  <meta property="og:description" content="Catatan teknis nyata dari pengembangan LedgerGuard tentang race condition Idempotency-Key, SHA-256 fingerprint, dan uji 10 request paralel." />
+  <meta property="og:image" content="https://azrielaria.github.io/port/assets/projects/ledgerguard.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Mencegah Tagihan Ganda Saat 5 Request Paralel — Azriel Aria" />
+  <meta name="twitter:description" content="Developer Journal #01: mencegah race condition tagihan ganda dengan promise coalescing & PostgreSQL FOR UPDATE." />
+  <meta name="twitter:image" content="https://azrielaria.github.io/port/assets/projects/ledgerguard.jpg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/tokens.css" />
   <link rel="stylesheet" href="../assets/case-study.css" />
 </head>
 <body>
@@ -24,7 +35,7 @@
         <span>Azriel Aria</span>
       </a>
       <nav class="doc-nav" aria-label="Navigasi artikel">
-        <a href="../index.html#journal" class="nav-back">← Kembali ke Portofolio</a>
+        <a href="../index.html#lab" class="nav-back">← Kembali ke Portofolio</a>
         <a href="../projects/ledgerguard.html">Studi Kasus LedgerGuard</a>
         <a href="../index.html#kontak">Kontak</a>
       </nav>

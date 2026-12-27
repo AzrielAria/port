@@ -1,28 +1,13 @@
-/* Shared Editorial Case Study & Developer Journal Stylesheet
- * Palette: Macedonian Crimson (#8E1B2C), Camel (#C19A6B), Ivory (#F7F2E9), Warm Ink (#1E1714)
- * Strictly WCAG AA compliant, 44px touch targets, zero horizontal overflow from 360px to 1440px
+/* Shared Editorial Case Study & Developer Journal Stylesheet (v2.0)
+ * Depends on: assets/tokens.css
+ * Strictly WCAG AA compliant, >= 12px typography, 44px touch targets
  */
-:root {
-  --crimson: #8E1B2C;
-  --crimson-deep: #6C1321;
-  --crimson-hover: #741523;
-  --camel: #C19A6B;
-  --camel-soft: #E8DEC9;
-  --ivory: #F7F2E9;
-  --sand: #EFE9DC;
-  --surface: #FCF9F4;
-  --ink: #1E1714;
-  --muted: #584D46;
-  --rule: #DFD5C5;
-  --rule-dark: rgba(247, 242, 233, 0.16);
-  --ease: cubic-bezier(0.22, 1, 0.36, 1);
-}
 
 *, *::before, *::after { box-sizing: border-box; }
 html {
   background-color: var(--ivory);
   color: var(--ink);
-  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  font-family: var(--font-sans);
   scroll-behavior: smooth;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
@@ -35,8 +20,8 @@ body {
   line-height: 1.65;
 }
 
-.font-serif { font-family: 'Newsreader', Georgia, 'Times New Roman', serif; }
-.font-mono { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace; }
+.font-serif { font-family: var(--font-serif); }
+.font-mono { font-family: var(--font-mono); }
 .tabular-nums { font-variant-numeric: tabular-nums; }
 
 ::selection { background: rgba(142, 27, 44, 0.18); color: var(--ink); }
@@ -143,17 +128,17 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 8px;
+  gap: var(--space-2);
   margin: 0 0 18px;
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 11px;
-  letter-spacing: 0.12em;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   color: #E8C99B;
 }
 .doc-title {
   margin: 0;
-  font-family: 'Newsreader', Georgia, serif;
+  font-family: var(--font-serif);
   font-weight: 400;
   font-size: clamp(2.1rem, 4.6vw, 3.45rem);
   line-height: 1.08;
@@ -183,10 +168,10 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 }
 .meta-cell { min-width: 0; }
 .meta-label {
-  margin: 0 0 4px;
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 10.5px;
-  letter-spacing: 0.1em;
+  margin: 0 0 var(--space-1);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
   color: #E8C99B;
 }
@@ -265,9 +250,9 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 }
 .toc-title {
   margin: 0 0 10px;
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 11px;
-  letter-spacing: 0.12em;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--crimson);
 }
@@ -282,11 +267,11 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 .toc-list a {
   display: flex;
   align-items: center;
-  min-height: 38px;
+  min-height: 44px;
   padding: 4px 0;
   color: var(--muted);
   text-decoration: none;
-  font-size: 13px;
+  font-size: 13.5px;
   border-bottom: 1px dashed rgba(223, 213, 197, 0.7);
   transition: color 140ms var(--ease);
 }
@@ -304,15 +289,15 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 .doc-section:last-child { border-bottom: 0; margin-bottom: 0; padding-bottom: 0; }
 .sec-num {
   margin: 0 0 6px;
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 11px;
-  letter-spacing: 0.14em;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--crimson);
 }
 .doc-h2 {
-  margin: 0 0 16px;
-  font-family: 'Newsreader', Georgia, serif;
+  margin: 0 0 var(--space-4);
+  font-family: var(--font-serif);
   font-weight: 500;
   font-size: clamp(1.65rem, 3vw, 2.2rem);
   line-height: 1.15;
@@ -364,9 +349,9 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 }
 .doc-figure figcaption {
   margin-top: 10px;
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 11.5px;
-  line-height: 1.5;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 1.55;
   color: var(--muted);
 }
 
@@ -374,19 +359,19 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 .ev-badge {
   display: inline-flex;
   align-items: center;
-  padding: 3px 9px;
+  padding: 3px 10px;
   border-radius: 999px;
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 10.5px;
+  font-family: var(--font-mono);
+  font-size: 12px;
   font-weight: 600;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.04em;
   text-transform: uppercase;
   margin-right: 6px;
   vertical-align: middle;
 }
-.ev-observed { background: #F5E6E8; color: #7C1524; border: 1px solid #DFB7BE; }
-.ev-tested { background: #E9F2EC; color: #195134; border: 1px solid #BCD8C6; }
-.ev-planned { background: #F4EDE1; color: #6B4D25; border: 1px solid #DECAA8; }
+.ev-observed { background: var(--danger-bg); color: var(--danger); border: 1px solid var(--danger-border); }
+.ev-tested { background: var(--success-bg); color: var(--success); border: 1px solid var(--success-border); }
+.ev-planned { background: var(--warning-bg); color: var(--warning); border: 1px solid var(--warning-border); }
 
 /* Callout & Decision Trade-Off Cards */
 .callout-box {
@@ -405,11 +390,11 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
   border-radius: 12px;
   border: 1px solid var(--rule);
   background: var(--surface);
-  margin-bottom: 16px;
+  margin-bottom: var(--space-4);
 }
 .decision-card h3 {
   margin: 0 0 10px;
-  font-family: 'Newsreader', Georgia, serif;
+  font-family: var(--font-serif);
   font-size: 20px;
   font-weight: 500;
   color: var(--ink);
@@ -420,17 +405,17 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
   gap: 10px;
 }
 .decision-row {
-  padding-top: 8px;
+  padding-top: var(--space-2);
   border-top: 1px dashed var(--rule);
-  font-size: 14px;
+  font-size: 14.5px;
   line-height: 1.65;
   color: #2D2521;
 }
 .decision-row strong {
   display: block;
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 11px;
-  letter-spacing: 0.08em;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--crimson);
   margin-bottom: 3px;
@@ -453,25 +438,25 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 }
 .diagram-caption {
   margin: 10px 0 0;
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 11.5px;
+  font-family: var(--font-mono);
+  font-size: 12px;
   color: var(--muted);
 }
 
 /* Code Blocks & Tables (Overflow-Safe on 360px) */
 pre {
-  margin: 16px 0;
-  padding: 16px 18px;
+  margin: var(--space-4) 0;
+  padding: var(--space-4) 18px;
   border-radius: 10px;
   background: var(--ink);
   color: var(--ivory);
-  font-family: 'JetBrains Mono', monospace;
+  font-family: var(--font-mono);
   font-size: 12.5px;
   line-height: 1.6;
   overflow-x: auto;
 }
 code {
-  font-family: 'JetBrains Mono', monospace;
+  font-family: var(--font-mono);
   font-size: 0.9em;
   padding: 1px 5px;
   border-radius: 4px;
@@ -484,7 +469,7 @@ pre code { background: transparent; color: inherit; padding: 0; }
 .table-wrap {
   width: 100%;
   overflow-x: auto;
-  margin: 16px 0;
+  margin: var(--space-4) 0;
   border: 1px solid var(--rule);
   border-radius: 10px;
   background: var(--surface);
@@ -492,7 +477,7 @@ pre code { background: transparent; color: inherit; padding: 0; }
 table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 13.5px;
+  font-size: 14px;
   min-width: 480px;
 }
 th, td {
@@ -502,9 +487,9 @@ th, td {
   vertical-align: top;
 }
 th {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 11px;
-  letter-spacing: 0.08em;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--crimson);
   background: var(--sand);
@@ -520,7 +505,7 @@ tr:last-child td { border-bottom: 0; }
 .footer-cards {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 16px;
+  gap: var(--space-4);
 }
 @media (min-width: 640px) {
   .footer-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -528,7 +513,7 @@ tr:last-child td { border-bottom: 0; }
 .footer-card {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: var(--space-1);
   padding: 18px 20px;
   border-radius: 12px;
   border: 1px solid var(--rule);
@@ -539,14 +524,14 @@ tr:last-child td { border-bottom: 0; }
 }
 .footer-card:hover { border-color: var(--crimson); transform: translateY(-2px); }
 .footer-card span {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 11px;
+  font-family: var(--font-mono);
+  font-size: 12px;
   text-transform: uppercase;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.06em;
   color: var(--crimson);
 }
 .footer-card strong {
-  font-family: 'Newsreader', Georgia, serif;
+  font-family: var(--font-serif);
   font-size: 20px;
   font-weight: 500;
 }
