@@ -90,7 +90,7 @@
     <div class="container header-inner">
       <a href="#beranda" class="brand-link" aria-label="Beranda Azriel Aria">
         <svg id="headerLogoMark" viewBox="0 0 100 100" width="42" height="42" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-          <polygon points="50,12 12,88 26,88 50,40 74,88 88,88" fill="#F7F2E9" />
+          <polygon class="logo-chevron" points="50,12 12,88 26,88 50,40 74,88 88,88" fill="#F7F2E9" />
           <polygon points="38,67 69,56 73,67 34,79" fill="#C8A274" />
         </svg>
         <span id="headerBrandText">Azriel Aria</span>
@@ -778,7 +778,11 @@
     const backTopBtn = document.getElementById('backTopBtn');
     const syncHeader = () => {
       const y = window.scrollY;
-      header.classList.toggle('scrolled', y > 36);
+      const hero = document.getElementById('beranda');
+      const threshold = hero ? Math.max(120, hero.offsetHeight - 84) : 180;
+      const pastHero = y > threshold;
+      header.classList.toggle('hero-tinted', y > 36 && !pastHero);
+      header.classList.toggle('scrolled', pastHero);
       if (backTopBtn) backTopBtn.classList.toggle('is-visible', y > 520);
     };
     window.addEventListener('scroll', syncHeader, { passive: true });
@@ -896,7 +900,7 @@
           const target = document.querySelector(id);
           if (!target) return;
           e.preventDefault();
-          lenis.scrollTo(target, { offset: id === '#beranda' ? 0 : -72, duration: 1.0 });
+          lenis.scrollTo(target, { offset: id === '#beranda' ? 0 : -64, duration: 1.0 });
         });
       });
 

@@ -73,19 +73,26 @@ p, li { text-wrap: pretty; }
   will-change: transform;
 }
 
-/* Sticky Editorial Header (Matches Figma node 8:12 + 8:28 bottom hairline) */
+/* Sticky Editorial Header (Transparent on Hero -> Frosted Translucent Ivory on Scroll) */
 .site-header {
   position: fixed;
   top: 0;
   left: 0;
   right: 0;
   z-index: 40;
-  transition: background-color 220ms var(--ease), border-color 220ms var(--ease);
+  transition: background-color 260ms var(--ease), border-color 260ms var(--ease), backdrop-filter 260ms var(--ease);
   border-bottom: 1px solid transparent;
 }
+.site-header.hero-tinted {
+  background: rgba(115, 20, 34, 0.56);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
 .site-header.scrolled {
-  background: rgba(115, 20, 34, 0.96);
-  border-bottom-color: rgba(247, 242, 233, 0.16);
+  background: rgba(247, 242, 233, 0.84);
+  backdrop-filter: blur(16px) saturate(140%);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+  border-bottom-color: rgba(217, 203, 179, 0.82);
 }
 .header-inner {
   position: relative;
@@ -94,7 +101,9 @@ p, li { text-wrap: pretty; }
   align-items: center;
   justify-content: space-between;
   gap: var(--space-4);
+  transition: height 240ms var(--ease);
 }
+.site-header.scrolled .header-inner { height: 64px; }
 .header-inner::after {
   content: "";
   position: absolute;
@@ -123,12 +132,16 @@ p, li { text-wrap: pretty; }
   line-height: 1.25;
   letter-spacing: -0.04em;
   white-space: nowrap;
+  transition: color 220ms var(--ease);
 }
+.site-header.scrolled .brand-link { color: var(--ink); }
+.brand-link .logo-chevron { transition: fill 220ms var(--ease); }
+.site-header.scrolled .brand-link .logo-chevron { fill: var(--crimson); }
 .brand-link svg {
   width: 34px;
   height: 34px;
   flex-shrink: 0;
-  transition: transform 240ms var(--ease);
+  transition: transform 240ms var(--ease), width 240ms var(--ease), height 240ms var(--ease);
 }
 @media (max-width: 480px) {
   .brand-link { font-size: 16.5px; gap: 7px; }
@@ -137,6 +150,7 @@ p, li { text-wrap: pretty; }
 }
 @media (min-width: 1024px) {
   .brand-link svg { width: 42px; height: 42px; }
+  .site-header.scrolled .brand-link svg { width: 34px; height: 34px; }
 }
 @media (hover: hover) and (pointer: fine) {
   .brand-link:hover svg { transform: translateY(-1px); }
@@ -151,6 +165,7 @@ p, li { text-wrap: pretty; }
 @media (min-width: 880px) { .nav-desktop { display: flex; } }
 .nav-desktop a {
   position: relative;
+  z-index: 1;
   padding: 8px 0;
   color: rgba(247, 242, 233, 0.88);
   text-decoration: none;
@@ -159,6 +174,9 @@ p, li { text-wrap: pretty; }
   transition: color 180ms var(--ease);
 }
 .nav-desktop a:hover, .nav-desktop a.is-active { color: #FFFFFF; }
+.site-header.scrolled .nav-desktop a { color: rgba(30, 23, 20, 0.72); }
+.site-header.scrolled .nav-desktop a:hover,
+.site-header.scrolled .nav-desktop a.is-active { color: var(--ink); }
 .nav-indicator {
   position: absolute;
   left: 0;
@@ -169,8 +187,9 @@ p, li { text-wrap: pretty; }
   transform-origin: 0 50%;
   opacity: 0;
   pointer-events: none;
-  transition: transform 280ms var(--ease), opacity 180ms var(--ease);
+  transition: transform 280ms var(--ease), opacity 180ms var(--ease), background-color 220ms var(--ease);
 }
+.site-header.scrolled .nav-indicator { background: var(--crimson); }
 .nav-indicator.is-visible { opacity: 1; }
 
 .btn-header-pill {
@@ -187,12 +206,22 @@ p, li { text-wrap: pretty; }
   font-size: 14px;
   font-weight: 700;
   white-space: nowrap;
-  transition: background-color 160ms var(--ease), border-color 160ms var(--ease), color 160ms var(--ease);
+  transition: background-color 180ms var(--ease), border-color 180ms var(--ease), color 180ms var(--ease);
 }
 .btn-header-pill:hover {
   background: var(--ivory);
   color: var(--crimson-deep);
   border-color: var(--ivory);
+}
+.site-header.scrolled .btn-header-pill {
+  border-color: rgba(142, 27, 44, 0.34);
+  background: rgba(142, 27, 44, 0.06);
+  color: var(--crimson);
+}
+.site-header.scrolled .btn-header-pill:hover {
+  background: var(--crimson);
+  border-color: var(--crimson);
+  color: var(--ivory);
 }
 
 .mobile-menu-btn {
@@ -206,12 +235,22 @@ p, li { text-wrap: pretty; }
   background: rgba(30, 23, 20, 0.22);
   color: var(--ivory);
   cursor: pointer;
+  transition: background-color 180ms var(--ease), border-color 180ms var(--ease), color 180ms var(--ease);
+}
+.site-header.scrolled .mobile-menu-btn {
+  border-color: var(--rule);
+  background: rgba(255, 253, 248, 0.76);
+  color: var(--ink);
 }
 @media (min-width: 880px) { .mobile-menu-btn { display: none; } }
 .mobile-drawer {
   background: #63111E;
   border-top: 1px solid rgba(247, 242, 233, 0.16);
   padding: var(--space-4) 20px 20px;
+}
+.site-header.scrolled .mobile-drawer {
+  background: rgba(247, 242, 233, 0.96);
+  border-top-color: var(--rule);
 }
 .mobile-drawer[hidden] { display: none; }
 .mobile-drawer a {
@@ -223,6 +262,10 @@ p, li { text-wrap: pretty; }
   font-size: 15px;
   font-weight: 500;
   border-bottom: 1px solid rgba(247, 242, 233, 0.12);
+}
+.site-header.scrolled .mobile-drawer a {
+  color: var(--ink);
+  border-bottom-color: var(--rule);
 }
 
 /* ==========================================================================
@@ -541,7 +584,7 @@ html.intro-active #mobileMenuBtn { opacity: 0; }
 /* ==========================================================================
  * Shared Editorial Section Rhythm (Figma Portofolio 02)
  * ========================================================================== */
-.sec-pad { position: relative; padding-block: 64px; overflow: hidden; }
+.sec-pad { position: relative; padding-block: 64px; overflow: hidden; scroll-margin-top: 64px; }
 @media (min-width: 768px) { .sec-pad { padding-block: 82px; } }
 .band-ivory { background: var(--ivory); color: var(--ink); }
 .band-sand { background: var(--sand); color: var(--ink); }
