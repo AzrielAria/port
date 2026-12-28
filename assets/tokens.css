@@ -23,11 +23,15 @@
   --rule-ink: #594337;
   --rule-dark: rgba(247, 242, 233, 0.16);
 
-  /* Project Mat Frame Tones (Figma Portofolio 02) */
-  --mat-kronik: #873042;
-  --mat-govote: #C8AC87;
-  --mat-ledger: #BEA17D;
-  --mat-starter: #342923;
+  /* Soft Editorial Mat Frame Tints (Low-Opacity Harmonized with Ivory) */
+  --mat-kronik: rgba(142, 27, 44, 0.08);
+  --mat-kronik-border: rgba(142, 27, 44, 0.15);
+  --mat-govote: rgba(193, 154, 107, 0.14);
+  --mat-govote-border: rgba(193, 154, 107, 0.24);
+  --mat-ledger: rgba(168, 138, 102, 0.11);
+  --mat-ledger-border: rgba(168, 138, 102, 0.21);
+  --mat-starter: rgba(30, 23, 20, 0.06);
+  --mat-starter-border: rgba(30, 23, 20, 0.13);
 
   /* Semantic Status Tokens */
   --success: #195134;

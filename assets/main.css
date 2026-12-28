@@ -680,19 +680,23 @@ html.intro-active #mobileMenuBtn { opacity: 0; }
   justify-content: center;
   width: 100%;
   aspect-ratio: 604 / 376;
-  padding: 6.6% 6.8%;
+  padding: 6.2% 6.4%;
   border-radius: 13px;
-  border: 0;
+  border: 1px solid var(--rule);
   cursor: pointer;
   overflow: hidden;
-  transition: transform 220ms var(--ease);
+  transition: transform 220ms var(--ease), background-color 220ms var(--ease), border-color 220ms var(--ease);
 }
 .mat-frame:hover { transform: translateY(-2px); }
-.mat-frame:hover .shot-img { transform: scale(1.018); }
-.mat-kronik { background: var(--mat-kronik); }
-.mat-govote { background: var(--mat-govote); }
-.mat-ledger { background: var(--mat-ledger); }
-.mat-starter { background: var(--mat-starter); }
+.mat-frame:hover .shot-img { transform: scale(1.015); }
+.mat-kronik { background: var(--mat-kronik); border-color: var(--mat-kronik-border); }
+.mat-kronik:hover { background: rgba(142, 27, 44, 0.12); border-color: rgba(142, 27, 44, 0.28); }
+.mat-govote { background: var(--mat-govote); border-color: var(--mat-govote-border); }
+.mat-govote:hover { background: rgba(193, 154, 107, 0.20); border-color: rgba(193, 154, 107, 0.38); }
+.mat-ledger { background: var(--mat-ledger); border-color: var(--mat-ledger-border); }
+.mat-ledger:hover { background: rgba(168, 138, 102, 0.17); border-color: rgba(168, 138, 102, 0.34); }
+.mat-starter { background: var(--mat-starter); border-color: var(--mat-starter-border); }
+.mat-starter:hover { background: rgba(30, 23, 20, 0.10); border-color: rgba(30, 23, 20, 0.24); }
 
 .shot-wrap {
   width: 100%;
@@ -700,7 +704,7 @@ html.intro-active #mobileMenuBtn { opacity: 0; }
   border-radius: 6px;
   overflow: hidden;
   background: #FFFFFF;
-  box-shadow: 0 10px 25px -4px rgba(31, 13, 10, 0.24);
+  box-shadow: 0 12px 28px -8px rgba(30, 23, 20, 0.14), 0 0 0 1px rgba(30, 23, 20, 0.06);
 }
 .shot-wrap picture { display: block; width: 100%; height: 100%; }
 .shot-img {
