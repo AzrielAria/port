@@ -85,8 +85,9 @@
         <li><a href="#solusi">03. Solusi &amp; Batasan Ruang Lingkup</a></li>
         <li><a href="#implementasi">04. Implementasi &amp; Arsitektur</a></li>
         <li><a href="#keputusan">05. Tantangan &amp; Keputusan Teknis</a></li>
-        <li><a href="#pengujian">06. Pengujian &amp; Hasil Teramati</a></li>
-        <li><a href="#peningkatan">07. Rencana Peningkatan</a></li>
+        <li><a href="#gagal">06. Yang Gagal &amp; Kubetulkan</a></li>
+        <li><a href="#pengujian">07. Pengujian &amp; Hasil Teramati</a></li>
+        <li><a href="#peningkatan">08. Rencana Peningkatan</a></li>
       </ul>
     </aside>
 
@@ -210,6 +211,25 @@
           <li><strong>Backend &amp; Relayer:</strong> Fastify 5, Prisma 6, PostgreSQL 16, antrean relayer dengan <code>FOR UPDATE SKIP LOCKED</code>, serta cookie sesi bertanda tangan HMAC.</li>
           <li><strong>Smart Contract &amp; Kriptografi:</strong> Solidity <code>0.8.28</code> (<code>ElectionFactory</code> &amp; <code>ElectionBallotBox</code>) serta Web Crypto API (RSA-OAEP 2048-bit SHA-256).</li>
         </ul>
+
+        <h3 class="doc-h3">Artefak proses asli dari repositori GOVOTE</h3>
+        <p>Dua diagram awal di bawah diambil langsung dari folder dokumentasi tim (<code>docs/ERD.drawio.png</code> dan <code>docs/DFD.drawio.png</code>) sebelum revisi arsitektur diterapkan lewat catatan keputusan (ADR):</p>
+        <div class="artifact-grid">
+          <figure class="artifact-card">
+            <img src="../assets/projects/govote-erd-v1.webp" width="1280" height="775" alt="Diagram ERD awal GOVOTE sebelum revisi ADR 0001 dan ADR 0002" decoding="async" />
+            <figcaption>
+              <strong>Artefak 1 · ERD Awal (Ditolak &amp; Direvisi)</strong>
+              Versi awal ini masih menyimpan <code>onchain_candidate_id</code> polos dan tabel <code>BLIND_VOTER_TOKENS</code> saat login; keduanya diganti lewat ADR 0001 dan ADR 0002 demi kerahasiaan pilihan dan pencegahan hangusnya hak suara.
+            </figcaption>
+          </figure>
+          <figure class="artifact-card">
+            <img src="../assets/projects/govote-dfd.webp" width="1280" height="742" alt="Diagram Aliran Data (DFD) 5 proses GOVOTE sebelum penyederhanaan alur impor DPT" decoding="async" />
+            <figcaption>
+              <strong>Artefak 2 · DFD Awal 5 Proses</strong>
+              Diagram ini masih menyertakan registrasi mandiri mahasiswa; pada versi produksi disederhanakan menjadi impor DPT CSV terverifikasi oleh panitia agar tidak terjadi akun ganda (ADR 0003).
+            </figcaption>
+          </figure>
+        </div>
       </section>
 
       <section id="keputusan" class="doc-section">
@@ -263,8 +283,25 @@
         </div>
       </section>
 
+      <section id="gagal" class="doc-section">
+        <p class="sec-num">06 / LESSONS FROM FAILURES</p>
+        <h2 class="doc-h2">Yang gagal dan kubetulkan</h2>
+
+        <div class="failure-card">
+          <h3>1. Rancangan ERD awal membocorkan tren suara selama voting berlangsung</h3>
+          <p><strong>Masalah yang terjadi:</strong> Pada rancangan awal (terlihat di Artefak 1), <code>SC_BALLOT_LEDGER</code> menyimpan ID kandidat dalam bentuk teks polos dan memperbarui <code>vote_count</code> secara langsung. Ketika ditinjau ulang, siapa pun yang membaca blockchain bisa memantau siapa yang sementara unggul dan mencocokkan waktu login dengan transaksi on-chain.</p>
+          <p><strong>Perbaikan yang diterapkan (ADR 0001):</strong> Mengubah skema menjadi <em>Encrypt-then-Reveal</em> menggunakan Web Crypto RSA-OAEP 2048-bit langsung di browser sehingga blockchain hanya menyimpan <em>ciphertext</em> sampai Ketua Panitia memublikasikan kunci dekripsi seusai penutupan.</p>
+        </div>
+
+        <div class="failure-card">
+          <h3>2. Token buta saat login berisiko menghanguskan hak pilih jika tab tertutup</h3>
+          <p><strong>Masalah yang terjadi:</strong> Rancangan awal mengklaim token suara segera setelah pemilih login. Saat diuji skenario koneksi putus atau tab browser tertutup sebelum menekan kirim, pemilih berisiko tidak bisa login ulang untuk memakai hak pilihnya.</p>
+          <p><strong>Perbaikan yang diterapkan (ADR 0002):</strong> Beralih ke pola <em>Deferred Atomic Mark-at-Cast</em> — status <code>has_voted</code> baru ditandai secara atomik saat surat suara terenkripsi benar-benar masuk antrean relayer, tanpa menyimpan kolom timestamp <code>voted_at</code>.</p>
+        </div>
+      </section>
+
       <section id="pengujian" class="doc-section">
-        <p class="sec-num">06 / TESTING &amp; RESULTS</p>
+        <p class="sec-num">07 / TESTING &amp; RESULTS</p>
         <h2 class="doc-h2">Pengujian &amp; hasil yang terverifikasi</h2>
         <div class="table-wrap">
           <table>
@@ -295,7 +332,7 @@
       </section>
 
       <section id="peningkatan" class="doc-section">
-        <p class="sec-num">07 / NEXT IMPROVEMENTS</p>
+        <p class="sec-num">08 / NEXT IMPROVEMENTS</p>
         <h2 class="doc-h2">Yang akan ditingkatkan berikutnya</h2>
         <ul>
           <li><span class="ev-badge ev-planned">Rencana</span> <strong>Threshold Key Custody:</strong> Membagi kunci dekripsi ke beberapa saksi (misalnya skema 2-dari-3) agar pembukaan hasil tidak bergantung pada satu pemegang <em>passphrase</em>.</li>

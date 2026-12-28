@@ -86,8 +86,9 @@
         <li><a href="#solusi">03. Solusi &amp; Batasan</a></li>
         <li><a href="#implementasi">04. Implementasi &amp; Arsitektur</a></li>
         <li><a href="#keputusan">05. Tantangan &amp; Trade-off</a></li>
-        <li><a href="#pengujian">06. Pengujian &amp; Hasil</a></li>
-        <li><a href="#peningkatan">07. Rencana Peningkatan</a></li>
+        <li><a href="#gagal">06. Yang Gagal &amp; Kubetulkan</a></li>
+        <li><a href="#pengujian">07. Pengujian &amp; Hasil</a></li>
+        <li><a href="#peningkatan">08. Rencana Peningkatan</a></li>
       </ul>
     </aside>
 
@@ -231,8 +232,25 @@
         </div>
       </section>
 
+      <section id="gagal" class="doc-section">
+        <p class="sec-num">06 / LESSONS FROM FAILURES</p>
+        <h2 class="doc-h2">Yang gagal dan kubetulkan</h2>
+
+        <div class="failure-card">
+          <h3>1. Pengecekan idempotency sederhana bocor pada uji 10x Promise.all paralel</h3>
+          <p><strong>Masalah yang terjadi:</strong> Implementasi awal membaca tabel kunci lalu mengeksekusi transfer sebelum menyimpan hasil (<code>find → commit → save</code>). Ketika 10 request identik ditembakkan pada milidetik yang sama dalam tes Vitest, beberapa request sama-sama melihat kunci belum ada dan memotong saldo lebih dari sekali.</p>
+          <p><strong>Perbaikan yang diterapkan:</strong> Menambahkan <em>in-flight promise coalescing</em> di lapisan layanan, membandingkan hash payload <code>SHA-256</code> (mengembalikan <code>422</code> bila nominal/tujuan diubah pada kunci yang sama), serta menerapkan penguncian baris terurut <code>SELECT ... FOR UPDATE</code> pada fungsi RPC PostgreSQL.</p>
+        </div>
+
+        <div class="failure-card">
+          <h3>2. Panel jejak transaksi &amp; payload JSON meluber horizontal di layar 375px</h3>
+          <p><strong>Masalah yang terjadi:</strong> Pada pengujian mobile awal, string hash SHA-256 dan blok payload webhook di dalam Bento grid mendorong lebar container sehingga muncul guliran horizontal di layar ponsel.</p>
+          <p><strong>Perbaikan yang diterapkan:</strong> Menambahkan <code>min-w-0</code> pada seluruh anak grid/flex, membatasi scroll horizontal hanya pada kontainer tabel/kode lokal, lalu memverifikasi nol overflow lewat Playwright pada viewport <code>375×812</code>.</p>
+        </div>
+      </section>
+
       <section id="pengujian" class="doc-section">
-        <p class="sec-num">06 / TESTING &amp; RESULTS</p>
+        <p class="sec-num">07 / TESTING &amp; RESULTS</p>
         <h2 class="doc-h2">Pengujian otomatis &amp; cakupan verifikasi</h2>
         <div class="table-wrap">
           <table>
@@ -263,7 +281,7 @@
       </section>
 
       <section id="peningkatan" class="doc-section">
-        <p class="sec-num">07 / NEXT IMPROVEMENTS</p>
+        <p class="sec-num">08 / NEXT IMPROVEMENTS</p>
         <h2 class="doc-h2">Yang akan ditingkatkan berikutnya</h2>
         <ul>
           <li><span class="ev-badge ev-planned">Rencana</span> <strong>Uji Konkurensi Multi-Instance terhadap Postgres Nyata:</strong> Menjalankan uji tekanan langsung pada cluster PostgreSQL aktif untuk mengukur latensi kunci baris <code>FOR UPDATE</code> di bawah beban tinggi.</li>

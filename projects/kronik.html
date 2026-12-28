@@ -85,8 +85,9 @@
         <li><a href="#solusi">03. Solusi &amp; Batasan</a></li>
         <li><a href="#implementasi">04. Implementasi &amp; Arsitektur</a></li>
         <li><a href="#keputusan">05. Tantangan &amp; Trade-off</a></li>
-        <li><a href="#pengujian">06. Pengujian &amp; Hasil</a></li>
-        <li><a href="#peningkatan">07. Rencana Peningkatan</a></li>
+        <li><a href="#gagal">06. Yang Gagal &amp; Kubetulkan</a></li>
+        <li><a href="#pengujian">07. Pengujian &amp; Hasil</a></li>
+        <li><a href="#peningkatan">08. Rencana Peningkatan</a></li>
       </ul>
     </aside>
 
@@ -216,8 +217,25 @@
         </div>
       </section>
 
+      <section id="gagal" class="doc-section">
+        <p class="sec-num">06 / LESSONS FROM FAILURES</p>
+        <h2 class="doc-h2">Yang gagal dan kubetulkan</h2>
+
+        <div class="failure-card">
+          <h3>1. Konversi Markdown ke HTML mentah membuka celah XSS dari sumber eksternal</h3>
+          <p><strong>Masalah yang terjadi:</strong> Pendekatan cepat mengubah Markdown menjadi string HTML lalu merendernya lewat <code>dangerouslySetInnerHTML</code> berbahaya karena KRONIK memproses isi dokumen unggahan dan URL eksternal.</p>
+          <p><strong>Perbaikan yang diterapkan:</strong> Membangun komponen parser React murni (<code>dossier-markdown.tsx</code>) yang mengubah paragraf, daftar, dan token sitasi <code>[1]</code> langsung menjadi elemen dan tombol React aman tanpa injeksi HTML mentah.</p>
+        </div>
+
+        <div class="failure-card">
+          <h3>2. Endpoint /api/v1/health terancam ter-cache statis pada build Next.js 16</h3>
+          <p><strong>Masalah yang terjadi:</strong> Tanpa penanda dinamis eksplisit di Next.js 16 App Router, route handler GET sederhana seperti pengecekan kesehatan layanan dapat dievaluasi saat build alih-alih membaca status runtime terbaru.</p>
+          <p><strong>Perbaikan yang diterapkan:</strong> Memanggil <code>await connection()</code> dari <code>next/server</code> di awal handler serta mengirim header <code>Cache-Control: no-store</code> sehingga setiap pemanggilan selalu melaporkan kondisi runtime aktual.</p>
+        </div>
+      </section>
+
       <section id="pengujian" class="doc-section">
-        <p class="sec-num">06 / TESTING &amp; RESULTS</p>
+        <p class="sec-num">07 / TESTING &amp; RESULTS</p>
         <h2 class="doc-h2">Pengujian otomatis &amp; hasil verifikasi</h2>
         <div class="table-wrap">
           <table>
@@ -248,7 +266,7 @@
       </section>
 
       <section id="peningkatan" class="doc-section">
-        <p class="sec-num">07 / NEXT IMPROVEMENTS</p>
+        <p class="sec-num">08 / NEXT IMPROVEMENTS</p>
         <h2 class="doc-h2">Yang akan ditingkatkan berikutnya</h2>
         <ul>
           <li><span class="ev-badge ev-planned">Rencana</span> <strong>Evaluasi Kuantitatif Retrieval:</strong> Menyusun set pertanyaan tolok ukur pada 10 dokumen akademik untuk mengukur <em>recall@5</em> secara objektif.</li>
