@@ -1,37 +1,39 @@
 /* ==========================================================================
- * Azriel Aria Portfolio — Shared Design System Tokens (v2.2 · Figma Portofolio 02)
- * Palette: Macedonian Crimson, Camel, Ivory, Sand, Warm Ink
+ * Azriel Aria Portfolio — Shared Design System Tokens (v2.3 · Video Intro + v2.1 Polish)
+ * Palette: Macedonian Crimson, Camel, Ivory, Sand, Warm Ink, Volcanic Obsidian
  * Typography: Max 2 Web Font Families (Newsreader + Plus Jakarta Sans) + System Mono
- * Spacing Scale: 4, 8, 12, 16, 24, 32, 48, 64, 96px
+ * Spacing Scale: 4, 8, 12, 16, 24, 32, 48, 64, 84, 96px
  * ========================================================================== */
 
 :root {
   /* Brand & Surface Tokens */
+  --intro-bg: #1A1711;
   --crimson: #8E1B2C;
-  --crimson-deep: #731422;
+  --crimson-deep: #6C1321;
   --crimson-hover: #731422;
   --camel: #C19A6B;
   --camel-gold: #E5C59F;
   --hero-gold: #E9C294;
   --camel-soft: #E8DEC9;
   --ivory: #F7F2E9;
-  --sand: #EFE8DA;
-  --surface: #FFFDF8;
+  --sand: #EFE9DC;
+  --surface: #FCF9F4;
   --ink: #1E1714;
-  --muted: #5A4D46;
-  --rule: #D9CBB3;
+  --ink-surface: #2A211D;
+  --muted: #584D46;
+  --rule: #DFD5C5;
   --rule-ink: #594337;
   --rule-dark: rgba(247, 242, 233, 0.16);
 
   /* Soft Editorial Mat Frame Tints (Low-Opacity Harmonized with Ivory) */
   --mat-kronik: rgba(142, 27, 44, 0.08);
-  --mat-kronik-border: rgba(142, 27, 44, 0.15);
+  --mat-kronik-border: rgba(142, 27, 44, 0.18);
   --mat-govote: rgba(193, 154, 107, 0.14);
-  --mat-govote-border: rgba(193, 154, 107, 0.24);
+  --mat-govote-border: rgba(193, 154, 107, 0.28);
   --mat-ledger: rgba(168, 138, 102, 0.11);
-  --mat-ledger-border: rgba(168, 138, 102, 0.21);
+  --mat-ledger-border: rgba(168, 138, 102, 0.24);
   --mat-starter: rgba(30, 23, 20, 0.06);
-  --mat-starter-border: rgba(30, 23, 20, 0.13);
+  --mat-starter-border: rgba(30, 23, 20, 0.15);
 
   /* Semantic Status Tokens */
   --success: #195134;
@@ -53,6 +55,7 @@
   --space-8: 32px;
   --space-12: 48px;
   --space-16: 64px;
+  --space-21: 84px;
   --space-24: 96px;
 
   /* Typography Families (Max 2 Google Web Fonts + Native System Monospace) */

@@ -3,22 +3,22 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Azriel Aria Wirata Nugraha — Web Developer &amp; Otomasi Python</title>
-  <meta name="description" content="Portofolio Azriel Aria Wirata Nugraha di Surabaya — KRONIK, GOVOTE (e-voting blockchain), LedgerGuard, starter kit Next.js, demo browser interaktif, dan otomasi Python." />
+  <title>Azriel Aria — Web Developer, UI/UX &amp; Otomasi Python</title>
+  <meta name="description" content="Portofolio engineering Azriel Aria Wirata Nugraha di Surabaya — GOVOTE (e-voting blockchain), LedgerGuard (double-entry & HMAC), KRONIK (riset berbasis bukti), dan otomasi Python." />
   <meta name="author" content="Azriel Aria Wirata Nugraha" />
-  <meta name="theme-color" content="#8E1B2C" />
+  <meta name="theme-color" content="#1A1711" />
   <link rel="canonical" href="https://azrielaria.github.io/port/" />
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
   <link rel="shortcut icon" href="assets/favicon.svg" />
 
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://azrielaria.github.io/port/" />
-  <meta property="og:title" content="Azriel Aria — Web Developer &amp; Otomasi Python" />
-  <meta property="og:description" content="Membangun website yang ringan, merancang antarmuka, dan mengotomatiskan pekerjaan berulang dengan Python — lengkap dengan studi kasus terverifikasi." />
+  <meta property="og:title" content="Azriel Aria — Web Developer, UI/UX &amp; Otomasi Python" />
+  <meta property="og:description" content="Setiap karya dibangun dengan bukti verifikasi nyata — studi kasus GOVOTE, LedgerGuard, KRONIK, demo browser, dan otomasi Python." />
   <meta property="og:image" content="https://azrielaria.github.io/port/assets/hero-mountain.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Azriel Aria — Web Developer &amp; Otomasi Python" />
-  <meta name="twitter:description" content="Studi kasus KRONIK, GOVOTE, LedgerGuard, prototipe browser, dan otomasi Python." />
+  <meta name="twitter:title" content="Azriel Aria — Web Developer, UI/UX &amp; Otomasi Python" />
+  <meta name="twitter:description" content="Studi kasus GOVOTE, LedgerGuard, KRONIK, eksperimen browser, dan otomasi Python." />
   <meta name="twitter:image" content="https://azrielaria.github.io/port/assets/hero-mountain.jpg" />
 
   <!-- Max 2 Web Font Families: Newsreader + Plus Jakarta Sans (+ Native System Monospace) -->
@@ -29,22 +29,17 @@
   <link rel="stylesheet" href="assets/tokens.css" />
   <link rel="stylesheet" href="assets/main.css" />
 
-  <script type="importmap">
-    {
-      "imports": {
-        "three": "https://cdn.jsdelivr.net/npm/three@0.175.0/build/three.module.js"
-      }
-    }
-  </script>
   <script>
     (function () {
       try {
         var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         if (reduced) return;
-        var force = /[?&]intro=1(?:&|$)/.test(window.location.search);
-        var seen = window.sessionStorage && window.sessionStorage.getItem('azriel_intro_seen');
+        var q = window.location.search;
+        if (/[?&]skip=1(?:&|$)/.test(q)) return;
+        var force = /[?&]intro=1(?:&|$)/.test(q);
+        var seen = window.sessionStorage && window.sessionStorage.getItem('azriel_video_intro_seen');
         if (force || !seen) {
-          document.documentElement.classList.add('intro-active');
+          document.documentElement.classList.add('intro-locked');
         }
       } catch (e) {}
     })();
@@ -54,54 +49,24 @@
   <a href="#konten-utama" class="skip-link">Langsung ke konten utama</a>
   <div id="scrollProgress" class="scroll-progress" aria-hidden="true"></div>
 
-  <!-- Matte Architectural 3D Logo "A" & Interactive "Get to know me" Welcome Gate -->
-  <div id="introOverlay" class="intro-overlay" role="dialog" aria-modal="true" aria-labelledby="introTagline" aria-hidden="true" hidden>
-    <div id="introBackdrop" class="intro-backdrop" aria-hidden="true"></div>
-
-    <div id="introTopbar" class="intro-topbar" aria-hidden="true">
-      <span>AZRIEL ARIA</span>
-      <span>PORTOFOLIO · 2026</span>
-    </div>
-
-    <div class="intro-center">
-      <div id="introLogoStage" class="intro-logo-stage" aria-hidden="true">
-        <svg id="introFallbackSvg" class="intro-fallback-svg" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" hidden>
-          <polygon points="50,12 12,88 26,88 50,40 74,88 88,88" fill="#F7F2E9" />
-          <polygon points="38,67 69,56 73,67 34,79" fill="#C8A274" />
-        </svg>
-      </div>
-
-      <div id="introCopy" class="intro-copy">
-        <p id="introTagline" class="intro-tagline">Get to know me</p>
-        <p class="intro-sub">Web Developer, UI/UX &amp; Otomasi Python — Surabaya</p>
-        <div class="intro-cta-wrap">
-          <button id="introStartBtn" type="button" class="intro-cta">
-            <span>Get Started</span>
-            <span class="intro-cta-arrow" aria-hidden="true">→</span>
-          </button>
-          <p class="intro-hint">Klik tombol di atas atau tekan Enter</p>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Sticky Navigation (Matches Figma Portofolio 02 order) -->
-  <header id="siteHeader" class="site-header">
+  <!-- Sticky Navigation (Frosted Dark on Hero -> Frosted Translucent Ivory on Scroll) -->
+  <header id="siteHeader" class="site-header is-intro-hidden">
     <div class="container header-inner">
       <a href="#beranda" class="brand-link" aria-label="Beranda Azriel Aria">
-        <svg id="headerLogoMark" viewBox="0 0 100 100" width="42" height="42" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <svg id="headerLogoMark" viewBox="0 0 100 100" width="30" height="30" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
           <polygon class="logo-chevron" points="50,12 12,88 26,88 50,40 74,88 88,88" fill="#F7F2E9" />
           <polygon points="38,67 69,56 73,67 34,79" fill="#C8A274" />
         </svg>
-        <span id="headerBrandText">Azriel Aria</span>
+        <span>Azriel Aria</span>
       </a>
 
       <nav class="nav-desktop" id="desktopNav" aria-label="Navigasi utama">
         <span id="navIndicator" class="nav-indicator" aria-hidden="true"></span>
         <a href="#proyek">Proyek</a>
-        <a href="#tentang">Tentang</a>
         <a href="#layanan">Layanan</a>
-        <a href="#proses">Alur kerja</a>
+        <a href="#proses">Proses</a>
+        <a href="#tentang">Tentang</a>
+        <a href="#lab">Eksperimen</a>
         <a href="#faq">FAQ</a>
       </nav>
 
@@ -117,59 +82,124 @@
 
     <div id="mobileDrawer" class="mobile-drawer" hidden>
       <a href="#proyek">01. Karya pilihan</a>
-      <a href="#lab">02. Eksperimen &amp; prototipe</a>
-      <a href="#tentang">03. Tentang saya</a>
-      <a href="#layanan">04. Layanan</a>
-      <a href="#proses">05. Alur kerja</a>
+      <a href="#layanan">02. Layanan</a>
+      <a href="#proses">03. Alur kerja</a>
+      <a href="#tentang">04. Tentang saya</a>
+      <a href="#lab">05. Eksperimen &amp; journal</a>
       <a href="#faq">06. Pertanyaan umum</a>
       <a href="#kontak" style="border-bottom:0;">07. Kontak</a>
     </div>
   </header>
 
   <main id="konten-utama">
-    <!-- HERO — Beranda dan navigasi (Figma node 8:3) -->
-    <section id="beranda" class="hero-section">
-      <div class="hero-bg-wrap" aria-hidden="true">
-        <picture>
-          <source srcset="assets/hero-mountain.webp" type="image/webp" />
-          <img src="assets/hero-mountain.jpg" alt="" width="1344" height="756" class="hero-bg-img" fetchpriority="high" />
-        </picture>
-        <div class="hero-scrim"></div>
+    <!-- UNIFIED SEAMLESS DUAL-VIDEO INTRO & HERO SECTION -->
+    <section id="beranda" class="hero-stage" aria-label="Beranda dan intro interaktif Azriel Aria">
+      <!-- Seamless Dual-Video & Preloaded Transition Stage -->
+      <div class="intro-video-wrap" aria-hidden="true">
+        <div id="introVideoStage" class="intro-video-stage">
+          <!-- Video 1 Layer A & B: Dual-video crossfade loop (no native loop stutter) -->
+          <video id="introLoopA" class="intro-video-layer layer-loop" src="assets/video/intro-loop.mp4" muted playsinline preload="auto" disablepictureinpicture></video>
+          <video id="introLoopB" class="intro-video-layer layer-loop" src="assets/video/intro-loop.mp4" muted playsinline preload="auto" disablepictureinpicture></video>
+          <!-- Video 2: Preloaded transition (Bromo dissolves, matte "A" glides to left & freezes) -->
+          <video id="introTransition" class="intro-video-layer layer-transition" src="assets/video/intro-transition.mp4" muted playsinline preload="auto" disablepictureinpicture></video>
+        </div>
+        <div class="intro-vignette"></div>
+        <div class="hero-handoff-scrim"></div>
       </div>
 
-      <div class="container">
-        <div class="hero-content">
-          <p class="hero-kicker">
-            <span class="hero-kicker-rule" aria-hidden="true"></span>
-            <span>AZRIEL ARIA WIRATA NUGRAHA &nbsp;/&nbsp; SURABAYA, ID</span>
-          </p>
-          <h1 class="hero-title">
-            Web Developer
-            <em>&amp; Otomasi Python</em>
-          </h1>
-          <p class="hero-desc">
-            Saya membantu bisnis lokal dan kreator membangun website yang ringan, merancang antarmuka, dan mengotomatiskan pekerjaan berulang dengan Python.
-          </p>
-          <div class="hero-actions">
-            <a href="#kontak" class="btn-ivory">Konsultasi proyek <span aria-hidden="true">↗</span></a>
-            <a href="#proyek" class="btn-hero-link">Lihat karya <span aria-hidden="true">↓</span></a>
+      <!-- STATE 1 — Interactive Welcome Gate UI -->
+      <div id="introGateUI" class="intro-gate-ui" role="region" aria-label="Gerbang pembuka portofolio">
+        <div class="intro-gate-topbar">
+          <span>AZRIEL ARIA</span>
+          <div style="display:inline-flex;align-items:center;gap:14px;">
+            <span class="intro-year">PORTOFOLIO · 2026</span>
+            <button id="introSkipBtn" type="button" class="intro-skip-btn" aria-label="Lewati animasi intro">
+              Lewati intro →
+            </button>
           </div>
+        </div>
+
+        <div class="intro-gate-copy">
+          <p class="intro-tagline intro-gate-stagger">Get to know me</p>
+          <p class="intro-sub intro-gate-stagger">Web Developer, UI/UX &amp; Otomasi Python — Surabaya</p>
+          <button id="introStartBtn" type="button" class="intro-cta intro-gate-stagger">
+            <span>Get Started</span>
+            <span class="intro-cta-arrow" aria-hidden="true">→</span>
+          </button>
+          <p class="intro-hint intro-gate-stagger">Klik tombol di atas atau tekan Enter</p>
         </div>
       </div>
 
-      <div class="hero-replay-wrap">
-        <button id="replayIntroBtn" type="button" class="hero-replay-btn" aria-label="Putar ulang animasi intro logo 3D">
-          ↺ Putar intro 3D
-        </button>
+      <!-- STATE 3 — Seamless Handoff Hero Content (Right side beside Frozen Matte "A" on Left) -->
+      <div class="hero-handoff-wrap">
+        <div class="container">
+          <div class="hero-handoff-grid">
+            <div class="hero-main-col">
+              <p class="hero-kicker hero-stagger">
+                <span class="hero-kicker-rule" aria-hidden="true"></span>
+                <span>PORTOFOLIO TEKNIS &amp; DESAIN EDITORIAL</span>
+              </p>
+
+              <!-- Original Headline Preserved -->
+              <h1 class="hero-title hero-stagger">
+                Web Developer
+                <em>&amp; Otomasi Python</em>
+              </h1>
+
+              <p class="hero-desc hero-stagger">
+                Saya Azriel Aria — pengembang web, perancang UI/UX, dan spesialis otomasi Python di Surabaya. Setiap karya dibangun dengan bukti verifikasi nyata, bukan sekadar klaim visual.
+              </p>
+
+              <div class="hero-pills hero-stagger" aria-label="Fokus keahlian">
+                <span class="hero-pill">Web Development</span>
+                <span class="hero-pill">UI/UX &amp; Design System</span>
+                <span class="hero-pill">Otomasi Python</span>
+                <span class="hero-pill is-gold">Surabaya, Indonesia</span>
+              </div>
+
+              <div class="hero-actions hero-stagger">
+                <a href="#kontak" class="btn-ivory">Konsultasi proyek <span aria-hidden="true">↗</span></a>
+                <a href="#proyek" class="btn-hero-outline">Lihat karya <span aria-hidden="true">↓</span></a>
+                <button id="replayIntroBtn" type="button" class="btn-replay-subtle" aria-label="Putar ulang animasi intro video">
+                  ↺ Putar intro
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
-    <!-- 01 / PROYEK — Karya pilihan (Figma node 8:4, Ivory) -->
+    <!-- Verified Evidence Strip (4-Col Dark Warm Ink Bar) -->
+    <section aria-label="Ringkasan bukti terverifikasi" class="evidence-strip">
+      <div class="container">
+        <div class="evidence-grid">
+          <div class="evidence-cell">
+            <span class="evidence-val">45/52 DPT</span>
+            <span class="evidence-lbl">Partisipasi teramati GOVOTE (86,5%)</span>
+          </div>
+          <div class="evidence-cell">
+            <span class="evidence-val">50 tes</span>
+            <span class="evidence-lbl">Suite otomatis Vitest (28 + 17 + 5)</span>
+          </div>
+          <div class="evidence-cell">
+            <span class="evidence-val">0 duplikat</span>
+            <span class="evidence-lbl">Tagihan ganda pada uji paralel LedgerGuard</span>
+          </div>
+          <div class="evidence-cell">
+            <span class="evidence-val">3 studi kasus</span>
+            <span class="evidence-lbl">Dokumentasi arsitektur, artefak &amp; kegagalan</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 01 / PROYEK — Karya pilihan (Ivory, 2x2 Soft Mat-Framed Cards with Our Local Project Screenshots) -->
     <section id="proyek" class="sec-pad band-ivory">
       <div class="container">
-        <div class="sec-head-row">
+        <div class="sec-header">
           <div>
-            <p class="sec-kicker">01 &nbsp;&nbsp;/&nbsp;&nbsp; PROYEK</p>
+            <span class="sec-kicker">01 / PROYEK</span>
             <h2 class="sec-heading">Karya pilihan</h2>
           </div>
           <div class="filter-row" role="group" aria-label="Filter kategori proyek">
@@ -184,240 +214,342 @@
       </div>
     </section>
 
-    <!-- 02 / LAB — Eksperimen & prototipe (Figma node 8:5, Sand) -->
-    <section id="lab" class="sec-pad band-sand">
+    <!-- 02 / LAYANAN — 2x2 Dark Warm Ink Bento Grid -->
+    <section id="layanan" class="sec-pad band-ink">
       <div class="container">
-        <div class="sec-head-row">
+        <div class="sec-header">
           <div>
-            <p class="sec-kicker">02 &nbsp;&nbsp;/&nbsp;&nbsp; LAB</p>
-            <h2 class="sec-heading">Eksperimen &amp; prototipe</h2>
+            <span class="sec-kicker">02 / LAYANAN</span>
+            <h2 class="sec-heading">Yang bisa saya bantu</h2>
           </div>
-          <p class="sec-aside-note">Empat konsep untuk kebutuhan sehari-hari.</p>
+          <p class="sec-sub">
+            Lingkup kerja terstruktur dengan estimasi waktu jelas, pengujian otomatis, dan serah terima kode penuh.
+          </p>
         </div>
 
-        <div id="labGrid" class="lab-grid"></div>
+        <div class="bento-services">
+          <article class="bento-card">
+            <div>
+              <span class="bento-kicker">01 / WEB DEVELOPMENT</span>
+              <h3 class="bento-title">Aplikasi Web &amp; Landing Page</h3>
+              <p class="bento-desc">Membangun situs perusahaan, portal internal, hingga aplikasi web penuh dengan performa cepat, SEO teknis rapi, dan arsitektur yang mudah dirawat.</p>
+            </div>
+            <div class="bento-foot">Next.js / TypeScript / Tailwind / Supabase</div>
+          </article>
 
-        <!-- Developer Journal Editorial Strip -->
-        <article id="journal" class="journal-strip">
+          <article class="bento-card">
+            <div>
+              <span class="bento-kicker">02 / UI/UX &amp; PROTOTYPING</span>
+              <h3 class="bento-title">Sistem Desain &amp; Audit Antarmuka</h3>
+              <p class="bento-desc">Merancang alur pengguna, wireframe, prototipe interaktif Figma, hingga token desain siap pakai yang selaras dengan implementasi kode.</p>
+            </div>
+            <div class="bento-foot">Figma / Design Tokens / WCAG AA Audit</div>
+          </article>
+
+          <article class="bento-card">
+            <div>
+              <span class="bento-kicker">03 / OTOMASI PYTHON</span>
+              <h3 class="bento-title">Pipeline Data &amp; Integrasi API</h3>
+              <p class="bento-desc">Mengotomasi pemrosesan dokumen, pembersihan data katalog, penghapusan duplikat, hingga ekspor rekap CSV/Excel secara terjadwal.</p>
+            </div>
+            <div class="bento-foot">Python 3 / BeautifulSoup / CSV &amp; Excel / Playwright</div>
+          </article>
+
+          <article class="bento-card">
+            <div>
+              <span class="bento-kicker">04 / PENGUJIAN &amp; KEANDALAN</span>
+              <h3 class="bento-title">Verifikasi &amp; Pemulihan Sistem</h3>
+              <p class="bento-desc">Menambahkan suite tes otomatis, validasi idempotensi transaksi, cek keamanan SSRF/HMAC, dan dokumentasi keputusan teknis sebelum rilis.</p>
+            </div>
+            <div class="bento-foot">Vitest / Playwright / CI/CD / Audit Log</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 / PROSES — 3x2 Grid, 6 Structured Phases -->
+    <section id="proses" class="sec-pad band-ivory">
+      <div class="container">
+        <div class="sec-header">
           <div>
-            <p class="journal-meta">CATATAN TEKNIS #01 &nbsp;/&nbsp; KONKURENSI API &nbsp;/&nbsp; 27 DES 2026</p>
-            <h3 class="journal-title">Mencegah Tagihan Ganda Saat 5 Request Tiba di Milidetik yang Sama</h3>
-            <p class="journal-sub">
-              Mengapa pengecekan idempotency sederhana bocor pada tes paralel <code>Promise.all</code> di LedgerGuard, dan bagaimana SHA-256 fingerprint + <em>promise coalescing</em> menyelesaikannya.
-            </p>
+            <span class="sec-kicker">03 / PROSES</span>
+            <h2 class="sec-heading">Alur kerja terstruktur</h2>
           </div>
-          <a href="journal/mencegah-tagihan-ganda-ledgerguard.html" class="journal-link">Baca catatan (± 4 mnt) →</a>
+        </div>
+
+        <div class="process-grid">
+          <article class="process-step">
+            <span class="process-num">01</span>
+            <h3>Konsultasi &amp; Pemetaan</h3>
+            <p>Memahami tujuan bisnis, batasan teknis, dan metrik keberhasilan sebelum menulis satu baris kode pun.</p>
+          </article>
+          <article class="process-step">
+            <span class="process-num">02</span>
+            <h3>Arsitektur &amp; Struktur Data</h3>
+            <p>Menyusun skema basis data, alur API, dan peta informasi agar tidak ada jalan buntu saat fitur berkembang.</p>
+          </article>
+          <article class="process-step">
+            <span class="process-num">03</span>
+            <h3>Desain Antarmuka &amp; Token</h3>
+            <p>Membangun sistem desain yang konsisten dengan kontras teruji dan hierarki baca yang tenang.</p>
+          </article>
+          <article class="process-step">
+            <span class="process-num">04</span>
+            <h3>Pengembangan Bertahap</h3>
+            <p>Implementasi mingguan dengan pratinjau langsung sehingga Anda dapat menguji kemajuan secara nyata.</p>
+          </article>
+          <article class="process-step">
+            <span class="process-num">05</span>
+            <h3>Pengujian &amp; Audit Kualitas</h3>
+            <p>Menjalankan tes unit, uji integrasi, serta pengecekan aksesibilitas lintas ukuran layar mobile hingga desktop.</p>
+          </article>
+          <article class="process-step">
+            <span class="process-num">06</span>
+            <h3>Publikasi &amp; Serah Terima</h3>
+            <p>Deploy ke produksi, penyerahan penuh repositori Git, serta panduan operasional untuk tim Anda.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 / TENTANG SAYA — 2-Col Split: Bio + Dossier Left, 3 Skill Layer Cards Right -->
+    <section id="tentang" class="sec-pad band-sand">
+      <div class="container split-12">
+        <div class="bio-col">
+          <div>
+            <span class="sec-kicker">04 / TENTANG SAYA</span>
+            <h2 class="sec-heading">Azriel Aria Wirata Nugraha</h2>
+          </div>
+          <p class="bio-text">
+            Berbasis di Surabaya dan menempuh studi Sistem dan Teknologi Informasi di Universitas 17 Agustus 1945 Surabaya, saya memadukan ketelitian rekayasa perangkat lunak dengan kepekaan tata letak editorial. Saya percaya antarmuka yang baik tidak perlu berteriak — cukup jelas, cepat, dan dapat dipertanggungjawabkan.
+          </p>
+          <div class="dossier-box">
+            <div class="dossier-row">
+              <span class="dossier-k">DOMISILI</span>
+              <span class="dossier-v">Surabaya, Indonesia</span>
+            </div>
+            <div class="dossier-row">
+              <span class="dossier-k">FOKUS UTAMA</span>
+              <span class="dossier-v">Web, UI/UX &amp; Python</span>
+            </div>
+            <div class="dossier-row">
+              <span class="dossier-k">KETERSEDIAAN</span>
+              <span class="dossier-v is-open">Terbuka untuk proyek</span>
+            </div>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:12px;">
+            <a href="https://github.com/AzrielAria" target="_blank" rel="noopener noreferrer" class="btn-crimson">GitHub ↗</a>
+            <a href="assets/CV-Azriel-Aria.pdf" target="_blank" download="CV-Azriel-Aria.pdf" class="btn-outline">Unduh CV (PDF) ↓</a>
+          </div>
+        </div>
+
+        <div class="skill-layers">
+          <article class="skill-card">
+            <span class="skill-kicker">LAPISAN 01 · FRONTEND &amp; WEB</span>
+            <h3>Next.js 16, React, TypeScript, Tailwind CSS &amp; Aksesibilitas</h3>
+            <p>Membangun antarmuka responsif, arsitektur App Router, WebRTC/Canvas API, pengelolaan state bersih, serta standar WCAG AA.</p>
+          </article>
+          <article class="skill-card">
+            <span class="skill-kicker">LAPISAN 02 · UI/UX &amp; SISTEM DESAIN</span>
+            <h3>Figma, Tokenisasi Warna, Tipografi Editorial &amp; Prototyping</h3>
+            <p>Merancang pustaka komponen yang konsisten dari kanvas desain hingga implementasi kode produksi tanpa gaya generik.</p>
+          </article>
+          <article class="skill-card">
+            <span class="skill-kicker">LAPISAN 03 · BACKEND, DATA &amp; OTOMASI PYTHON</span>
+            <h3>PostgreSQL, Supabase (RLS), Python 3, Vitest &amp; Playwright</h3>
+            <p>Merancang API tangguh terhadap duplikasi data (idempotency &amp; HMAC), pipeline otomasi data CSV/Excel, dan pengujian otomatis.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 / EKSPERIMEN & JOURNAL — 2x2 Lab Cards + 1 Journal Spotlight Card -->
+    <section id="lab" class="sec-pad band-ivory">
+      <div class="container">
+        <div class="sec-header">
+          <div>
+            <span class="sec-kicker">05 / EKSPERIMEN &amp; JOURNAL</span>
+            <h2 class="sec-heading">Eksperimen &amp; catatan teknis</h2>
+          </div>
+        </div>
+
+        <div class="lab-grid">
+          <article class="lab-card">
+            <div>
+              <span class="lab-kicker">LAB 01 · WEBRTC + CANVAS</span>
+              <h3>Web Photobooth</h3>
+              <p>Aplikasi kamera peramban dengan preset bingkai dan ekspor strip foto PNG instan 100% di sisi klien tanpa unggah ke server.</p>
+            </div>
+            <a href="demos/photobooth/index.html" target="_blank" rel="noopener noreferrer" class="lab-link">Coba demo →</a>
+          </article>
+
+          <article class="lab-card">
+            <div>
+              <span class="lab-kicker">LAB 02 · LANDING UMKM</span>
+              <h3>Kopi Seduh Nusantara</h3>
+              <p>Katalog produk ringan dengan kalkulator pesanan biji kopi otomatis yang langsung diteruskan ke WhatsApp.</p>
+            </div>
+            <a href="demos/landing-umkm/index.html" target="_blank" rel="noopener noreferrer" class="lab-link">Coba demo →</a>
+          </article>
+
+          <article class="lab-card">
+            <div>
+              <span class="lab-kicker">LAB 03 · OPERASIONAL</span>
+              <h3>Inventaris UMKM</h3>
+              <p>Manajemen stok harian berbasis peramban dengan status menipis/habis otomatis dan ekspor rekap CSV satu klik.</p>
+            </div>
+            <a href="demos/katalog-inventaris/index.html" target="_blank" rel="noopener noreferrer" class="lab-link">Coba demo →</a>
+          </article>
+
+          <article class="lab-card">
+            <div>
+              <span class="lab-kicker">LAB 04 · DATA PIPELINE</span>
+              <h3>Otomasi Data Python</h3>
+              <p>Simulasi pembersihan laporan katalog berantakan (normalisasi harga, hapus duplikat) menjadi CSV siap pakai.</p>
+            </div>
+            <a href="demos/python-automation/index.html" target="_blank" rel="noopener noreferrer" class="lab-link">Coba demo →</a>
+          </article>
+        </div>
+
+        <!-- 1 Journal Spotlight Card -->
+        <article id="journal" class="journal-spotlight">
+          <div>
+            <span class="sec-kicker" style="margin-bottom:6px;">CATATAN TEKNIS #01 · JOURNAL ARSITEKTUR</span>
+            <h3>Mencegah Tagihan Ganda di LEDGERGUARD</h3>
+            <p>Bagaimana kombinasi kunci idempotensi, hash payload SHA-256, <em>promise coalescing</em>, dan penguncian baris basis data menjaga keutuhan transaksi saat 5 request tiba bersamaan.</p>
+          </div>
+          <a href="journal/mencegah-tagihan-ganda-ledgerguard.html" class="btn-crimson">Baca catatan teknis →</a>
         </article>
       </div>
     </section>
 
-    <!-- 03 / PROFIL — Tentang saya (Figma node 8:6, Ivory) -->
-    <section id="tentang" class="sec-pad band-ivory">
-      <div class="container split-profile">
-        <div class="profile-intro">
-          <div>
-            <p class="sec-kicker">03 &nbsp;&nbsp;/&nbsp;&nbsp; PROFIL</p>
-            <h2 class="sec-heading">Tentang saya</h2>
-          </div>
-          <p class="profile-lead">
-            Saya Azriel Aria Wirata Nugraha, pengembang web dan mahasiswa Sistem dan Teknologi Informasi di Universitas 17 Agustus 1945 Surabaya.
-          </p>
-          <p class="profile-body">
-            Saya menyukai web yang lugas: HTML semantik, CSS responsif, dan JavaScript seperlunya. Untuk pekerjaan data yang berulang, saya menggunakan Python agar waktu tidak habis untuk menyalin dan merapikan data.
-          </p>
-          <div class="profile-links">
-            <a href="https://github.com/AzrielAria" target="_blank" rel="noopener noreferrer" class="text-link-crimson">GitHub / AzrielAria &nbsp;↗</a>
-            <a href="assets/CV-Azriel-Aria.pdf" target="_blank" download="CV-Azriel-Aria.pdf" class="text-link-crimson">Unduh CV (PDF) &nbsp;↓</a>
-          </div>
-        </div>
-
-        <div class="hairline-rows">
-          <div class="hairline-row">
-            <h3>Frontend web</h3>
-            <p>HTML5, CSS3, Tailwind CSS, JavaScript ES6+, TypeScript, React, Next.js 16, WebRTC, Canvas API</p>
-          </div>
-          <div class="hairline-row">
-            <h3>UI/UX &amp; prototyping</h3>
-            <p>Figma, user flow, wireframe responsif untuk desktop dan mobile</p>
-          </div>
-          <div class="hairline-row">
-            <h3>Backend, data &amp; pengujian</h3>
-            <p>PostgreSQL, Supabase (RLS), REST API, validasi Zod, pengujian otomatis Vitest &amp; Playwright</p>
-          </div>
-          <div class="hairline-row">
-            <h3>Python, otomasi &amp; deployment</h3>
-            <p>Python 3, Requests, BeautifulSoup, CSV dan Excel, Git, GitHub Pages, Vercel, Chrome DevTools</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 04 / LAYANAN — Yang bisa saya bantu (Figma node 8:7, Dark Warm Ink) -->
-    <section id="layanan" class="sec-pad band-ink">
-      <div class="container">
-        <p class="sec-kicker">04 &nbsp;&nbsp;/&nbsp;&nbsp; LAYANAN</p>
-        <h2 class="sec-heading">Yang bisa saya bantu</h2>
-
-        <div class="service-list">
-          <article class="service-row">
-            <p class="service-idx">01</p>
-            <h3 class="service-name">Web Development</h3>
-            <p class="service-desc">Landing page dengan tombol WhatsApp, profil usaha dan katalog produk, hingga fitur kamera di browser. Saya juga membantu publikasi ke hosting pilihan Anda.</p>
-          </article>
-          <article class="service-row">
-            <p class="service-idx">02</p>
-            <h3 class="service-name">UI/UX &amp; Prototyping</h3>
-            <p class="service-desc">Mulai dari memetakan alur pengguna, menyusun wireframe, hingga membuat prototipe interaktif di Figma yang bisa diuji sebelum pengembangan.</p>
-          </article>
-          <article class="service-row">
-            <p class="service-idx">03</p>
-            <h3 class="service-name">Otomasi Python</h3>
-            <p class="service-desc">Mengumpulkan data publik secara terjadwal, membersihkan format yang tidak konsisten, membuang duplikat, dan mengekspor hasil ke CSV atau Excel.</p>
-          </article>
-        </div>
-
-        <p class="service-note">Biaya mengikuti lingkup dan tingkat kesulitan proyek. Silakan hubungi saya untuk estimasi awal tanpa ikatan.</p>
-      </div>
-    </section>
-
-    <!-- 05 / PROSES — Alur kerja (Figma node 8:8, Ivory) -->
-    <section id="proses" class="sec-pad band-ivory">
-      <div class="container">
-        <p class="sec-kicker">05 &nbsp;&nbsp;/&nbsp;&nbsp; PROSES</p>
-        <h2 class="sec-heading">Alur kerja</h2>
-
-        <div class="process-grid">
-          <article class="process-step">
-            <p class="process-num">01</p>
-            <div class="process-rule" aria-hidden="true"></div>
-            <h3>Konsultasi</h3>
-            <p>Kita sepakati tujuan, fitur, tenggat waktu, dan biaya pengerjaan.</p>
-          </article>
-          <article class="process-step">
-            <p class="process-num">02</p>
-            <div class="process-rule" aria-hidden="true"></div>
-            <h3>Desain &amp; pengembangan</h3>
-            <p>Saya membuat wireframe dan mengembangkan fitur bertahap. Anda bisa meninjau progresnya.</p>
-          </article>
-          <article class="process-step">
-            <p class="process-num">03</p>
-            <div class="process-rule" aria-hidden="true"></div>
-            <h3>Pengujian bersama</h3>
-            <p>Kita cek tampilan di ponsel dan laptop, lalu sesuaikan konten dan fungsi yang diperlukan.</p>
-          </article>
-          <article class="process-step">
-            <p class="process-num">04</p>
-            <div class="process-rule" aria-hidden="true"></div>
-            <h3>Publikasi &amp; serah terima</h3>
-            <p>Website tayang di hosting pilihan Anda, atau skrip diserahkan beserta panduan pemakaian.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- 06 / FAQ — Pertanyaan umum (Figma node 8:9, Sand) -->
+    <!-- 06 / FAQ — 2-Col Split with 4 Accordions -->
     <section id="faq" class="sec-pad band-sand">
-      <div class="container split-profile">
-        <div class="profile-intro">
+      <div class="container split-12">
+        <div class="bio-col">
           <div>
-            <p class="sec-kicker">06 &nbsp;&nbsp;/&nbsp;&nbsp; FAQ</p>
-            <h2 class="sec-heading">Pertanyaan<br />umum</h2>
+            <span class="sec-kicker">06 / FAQ</span>
+            <h2 class="sec-heading">Pertanyaan umum</h2>
           </div>
-          <p class="profile-body">Masih ada yang ingin ditanyakan?</p>
-          <div>
-            <a href="https://wa.me/6285163114969?text=Halo%20Azriel%20Aria%2C%20saya%20ingin%20bertanya%20mengenai%20proyek%20web%20%2F%20otomasi." target="_blank" rel="noopener noreferrer" class="text-link-crimson">
-              Tanya lewat WhatsApp &nbsp;↗
-            </a>
-          </div>
+          <p class="sec-sub">Masih ada hal teknis atau jadwal yang ingin dipastikan sebelum memulai proyek?</p>
+          <a href="https://wa.me/6285163114969?text=Halo%20Azriel%20Aria%2C%20saya%20ingin%20bertanya%20mengenai%20proyek%20web%20%2F%20otomasi." target="_blank" rel="noopener noreferrer" class="lab-link" style="width:fit-content;">
+            Tanya langsung via WhatsApp ↗
+          </a>
         </div>
 
         <div class="faq-list">
-          <article class="faq-item">
-            <h3>Berapa lama estimasi pengerjaan website atau skrip automasi?</h3>
-            <p>Landing page atau website profil usaha umumnya memerlukan 3–7 hari kerja, sedangkan skrip otomasi Python sekitar 2–5 hari kerja — menyesuaikan kompleksitas fitur dan sumber data.</p>
-          </article>
-          <article class="faq-item">
-            <h3>Bagaimana ketentuan revisi setelah proyek selesai?</h3>
-            <p>Penyesuaian minor seperti penggantian teks, gambar, atau perbaikan bug tampilan gratis selama 14 hari kerja setelah situs aktif atau hasil diserahkan.</p>
-          </article>
-          <article class="faq-item">
-            <h3>Bagaimana skema pembayarannya?</h3>
-            <p>Untuk kerja sama langsung, DP sebesar 30%–50%. Pelunasan dilakukan setelah hasil final teruji bersama di staging preview.</p>
-          </article>
-          <article class="faq-item">
-            <h3>Apakah dibantu sampai website bisa dibuka?</h3>
-            <p>Ya. Saya membantu publikasi ke GitHub Pages atau Vercel, dan dapat menghubungkannya ke domain pilihan Anda.</p>
-          </article>
+          <details open class="faq-item">
+            <summary>
+              <span>Berapa lama estimasi pengerjaan satu proyek web?</span>
+              <span class="faq-plus" aria-hidden="true">+</span>
+            </summary>
+            <p class="faq-answer">Landing page atau website profil usaha umumnya memerlukan 3–7 hari kerja, sedangkan aplikasi web penuh rata-rata 2–4 minggu menyesuaikan kompleksitas integrasi backend dan pengujian.</p>
+          </details>
+          <details class="faq-item">
+            <summary>
+              <span>Apakah kode sumber dan dokumentasi diserahkan penuh?</span>
+              <span class="faq-plus" aria-hidden="true">+</span>
+            </summary>
+            <p class="faq-answer">Ya, seluruh repositori Git, konfigurasi publikasi, dan panduan pemeliharaan diserahkan penuh pada tahap serah terima.</p>
+          </details>
+          <details class="faq-item">
+            <summary>
+              <span>Bisakah memesan hanya desain UI/UX atau hanya skrip otomasi Python?</span>
+              <span class="faq-plus" aria-hidden="true">+</span>
+            </summary>
+            <p class="faq-answer">Bisa. Layanan tersedia secara modular sesuai kebutuhan Anda — baik desain Figma saja, pengembangan web, maupun skrip otomasi Python.</p>
+          </details>
+          <details class="faq-item">
+            <summary>
+              <span>Bagaimana sistem pembayaran dan ketentuan revisi setelah rilis?</span>
+              <span class="faq-plus" aria-hidden="true">+</span>
+            </summary>
+            <p class="faq-answer">Pembayaran dibagi per termin pencapaian yang disepakati bersama (DP 30%–50%), disertai perbaikan bug dan penyesuaian minor selama 14 hari kerja setelah rilis.</p>
+          </details>
         </div>
       </div>
     </section>
 
-    <!-- 07 / KONTAK — Mari bahas proyek Anda. (Figma node 8:10, Crimson) -->
+    <!-- 07 / KONTAK — Crimson Band + Ivory Form Card -->
     <section id="kontak" class="sec-pad band-crimson">
-      <div class="container contact-grid">
-        <div>
-          <p class="sec-kicker">07 &nbsp;&nbsp;/&nbsp;&nbsp; KONTAK</p>
-          <h2 class="contact-heading">
-            Mari bahas
-            <em>proyek Anda.</em>
-          </h2>
+      <div class="container split-12">
+        <div class="bio-col">
+          <div>
+            <span class="sec-kicker">07 / KONTAK</span>
+            <h2 class="contact-heading">Mari bahas <em>proyek Anda.</em></h2>
+          </div>
           <p class="contact-desc">
-            Ceritakan website yang ingin Anda bangun atau pekerjaan yang ingin Anda otomatisasi.
+            Ceritakan kebutuhan web, desain antarmuka, atau otomasi yang sedang Anda rencanakan. Saya membalas pesan maksimal dalam 1 hari kerja.
           </p>
-          <div class="contact-direct">
-            <a href="https://wa.me/6285163114969" target="_blank" rel="noopener noreferrer">
-              <span>WhatsApp</span>
-              <span style="font-weight:400;opacity:0.92;">+62 851-6311-4969 &nbsp;↗</span>
-            </a>
-            <a href="mailto:azrielaria@gmail.com">azrielaria@gmail.com &nbsp;↗</a>
+          <div class="contact-meta">
+            <div>
+              <span class="contact-meta-label">WHATSAPP</span>
+              <a href="https://wa.me/6285163114969" target="_blank" rel="noopener noreferrer">+62 851-6311-4969 ↗</a>
+            </div>
+            <div>
+              <span class="contact-meta-label">EMAIL LANGSUNG</span>
+              <a href="mailto:azrielaria@gmail.com">azrielaria@gmail.com ↗</a>
+            </div>
+            <div>
+              <span class="contact-meta-label">LOKASI</span>
+              <span class="val">Surabaya, Jawa Timur</span>
+            </div>
           </div>
         </div>
 
         <form id="contactForm" class="contact-card">
-          <h3 class="contact-card-title">Formulir pesan</h3>
-
-          <div class="field-group">
-            <label for="fName" class="field-label">Nama atau instansi</label>
-            <input id="fName" name="name" type="text" required placeholder="Tulis nama Anda atau nama instansi" class="field-input" />
+          <div>
+            <h3>Formulir pesan</h3>
+            <p style="margin:0;font-size:14.5px;color:var(--muted);">Pilih kirim via WhatsApp atau buat draf email otomatis.</p>
           </div>
 
-          <div class="field-group">
+          <div>
+            <label for="fName" class="field-label">Nama lengkap</label>
+            <input id="fName" name="name" type="text" required placeholder="Nama atau organisasi Anda" class="field-input" />
+          </div>
+
+          <div>
             <label for="fType" class="field-label">Kebutuhan proyek</label>
             <select id="fType" name="type" class="field-input">
-              <option value="Web Development (Landing Page / Profil)">Web Development (Landing Page / Profil)</option>
-              <option value="UI/UX &amp; Prototyping">UI/UX &amp; Prototyping</option>
-              <option value="Custom Web Application (Fullstack)">Custom Web Application (Fullstack)</option>
-              <option value="Otomasi Python &amp; Pengolahan Data">Otomasi Python &amp; Pengolahan Data</option>
+              <option value="Web Development (Landing Page / Aplikasi)">Web Development (Landing Page / Aplikasi)</option>
+              <option value="UI/UX &amp; Design System">UI/UX &amp; Design System</option>
+              <option value="Otomasi Python &amp; Pipeline Data">Otomasi Python &amp; Pipeline Data</option>
+              <option value="Pengujian &amp; Audit Keandalan">Pengujian &amp; Audit Keandalan</option>
               <option value="Rekrutmen / Kolaborasi Tim">Rekrutmen / Kolaborasi Tim</option>
             </select>
           </div>
 
-          <div class="field-group">
-            <label for="fDesc" class="field-label">Gambaran kebutuhan</label>
-            <textarea id="fDesc" name="desc" rows="3" required placeholder="Ceritakan singkat tentang proyek Anda" class="field-input field-textarea"></textarea>
+          <div>
+            <label for="fDesc" class="field-label">Ringkasan kebutuhan</label>
+            <textarea id="fDesc" name="desc" rows="3" required placeholder="Ceritakan singkat tujuan proyek dan target waktunya..." class="field-input field-textarea"></textarea>
           </div>
 
-          <div class="contact-actions">
-            <button type="submit" class="btn-crimson">Kirim ke WhatsApp &nbsp;↗</button>
-            <button type="button" id="draftEmailBtn" class="btn-outline">Draft Email &nbsp;↗</button>
+          <div style="display:flex;flex-wrap:wrap;gap:10px;padding-top:4px;">
+            <button type="submit" class="btn-crimson">Kirim ke WhatsApp ↗</button>
+            <button type="button" id="draftEmailBtn" class="btn-outline">Draft Email ↗</button>
           </div>
         </form>
       </div>
     </section>
   </main>
 
-  <!-- Kaki halaman (Figma node 8:11, Dark Ink) -->
+  <!-- Footer (Warm Ink) -->
   <footer class="site-footer">
     <div class="container footer-inner">
-      <a href="#beranda" class="footer-brand" aria-label="Kembali ke atas — Azriel Aria">
-        <svg viewBox="0 0 100 100" width="38" height="38" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-          <polygon points="50,12 12,88 26,88 50,40 74,88 88,88" fill="#F7F2E9" />
-          <polygon points="38,67 69,56 73,67 34,79" fill="#C8A274" />
-        </svg>
-        <span>Azriel Aria</span>
-      </a>
-      <p class="footer-copy">&copy; Azriel Aria Wirata Nugraha &nbsp;&nbsp;/&nbsp;&nbsp; Surabaya, Indonesia</p>
-      <a href="https://github.com/AzrielAria" target="_blank" rel="noopener noreferrer" class="footer-link">GitHub &nbsp;↗</a>
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+        <a href="#beranda" class="footer-brand" aria-label="Kembali ke atas — Azriel Aria">
+          <svg viewBox="0 0 100 100" width="24" height="24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <polygon points="50,12 12,88 26,88 50,40 74,88 88,88" fill="#F7F2E9" />
+            <polygon points="38,67 69,56 73,67 34,79" fill="#C8A274" />
+          </svg>
+          <span>Azriel Aria</span>
+        </a>
+        <span class="footer-meta">· Surabaya, Indonesia</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:20px;flex-wrap:wrap;">
+        <span class="footer-meta">&copy; 2026 Azriel Aria Wirata Nugraha</span>
+        <a href="https://github.com/AzrielAria" target="_blank" rel="noopener noreferrer" class="footer-link">GitHub ↗</a>
+      </div>
     </div>
   </footer>
 
@@ -463,51 +595,27 @@
   <script>
     const FEATURED_WORKS = [
       {
-        id: 'kronik-dossier',
-        title: 'KRONIK',
-        fullTitle: 'KRONIK — Evidence-First Research Workspace',
-        mat: 'mat-kronik',
-        image: 'assets/projects/kronik-dossier.jpg',
-        imageWebp: 'assets/projects/kronik-dossier.webp',
-        summary: 'Ruang riset yang menghubungkan setiap klaim dengan kutipan sumbernya, dari draf pertama hingga publikasi.',
-        stack: ['Next.js 16', 'TypeScript', 'Supabase'],
-        categories: ['web', 'uiux'],
-        buktiFact: '28 tes otomatis Vitest',
-        caseStudyUrl: 'projects/kronik.html',
-        liveUrl: 'https://kronik-dossier.vercel.app',
-        liveLabel: 'Buka demo ↗',
-        codeUrl: 'https://github.com/AzrielAria/kronik-dossier',
-        codeLabel: 'GitHub ↗',
-        problem: 'Alat riset AI umum sering memisahkan teks hasil sintesis dari dokumen aslinya dan menyelipkan nomor sitasi yang tidak merujuk sumber nyata.',
-        solution: 'Meja riset 5 langkah (Sumber → Rencana → Draf → Periksa → Terbit) dengan Tepi Bukti sinkron, Matriks Tinjauan Literatur jujur, pemeriksaan klaim pasca-draf, dan ekspor APA 7/IEEE/BibTeX.',
-        highlights: [
-          'Teruji via Vitest (27 Des 2026): 28/28 tes otomatis lulus (SSRF IPv4/IPv6 guard, chunking/RRF, sanitasi sitasi palsu, ekspor CSV aman formula).',
-          'Render Markdown aman di React tanpa dangerouslySetInnerHTML.',
-          'Isolasi sandbox per sesi browser (cookie HttpOnly) + pengecekan magic header %PDF-.'
-        ]
-      },
-      {
         id: 'go-vote',
         title: 'GOVOTE',
         fullTitle: 'GOVOTE — E-Voting Blockchain HIMASISTA × SISTEKIN',
         mat: 'mat-govote',
         image: 'assets/projects/go-vote.jpg',
         imageWebp: 'assets/projects/go-vote.webp',
-        summary: 'Platform e-voting berbasis blockchain bersama tim HIMASISTA × SISTEKIN. Sebanyak 45 dari 52 mahasiswa ikut memilih (86,5%).',
-        stack: ['React', 'Vite', 'Blockchain EVM'],
+        summary: 'Platform pemilihan suara elektronik berbasis blockchain untuk HIMASISTA × SISTEKIN dengan enkripsi RSA-OAEP di browser, verifikasi DPT, dan portal audit publik.',
+        stack: ['React 19', 'Vite', 'PostgreSQL', 'Solidity EVM'],
         categories: ['web', 'uiux'],
-        buktiFact: '45/52 DPT (86,5%)',
+        evidence: '45/52 DPT teramati (86,5%)',
         caseStudyUrl: 'projects/govote.html',
         liveUrl: 'https://www.go-vote.tech/',
         liveLabel: 'Buka situs ↗',
         codeUrl: 'https://www.go-vote.tech/audit/pemilihan-ketua-himasista',
         codeLabel: 'Audit on-chain ↗',
-        problem: 'Prodi SISTEKIN sempat buntu saat pemilihan Ketua Himpunan (HIMASISTA) memasuki hari libur dan mahasiswa berada di luar kota, sementara pemilihan tetap harus transparan dan bebas manipulasi.',
-        solution: 'Bersama tim kami membangun GOVOTE (go-vote.tech): bilik suara jarak jauh dengan enkripsi RSA-OAEP di browser, kode akses 6 digit sekali pakai, pencatatan on-chain, serta halaman audit publik 1 klik.',
+        problem: 'Prodi SISTEKIN sempat buntu saat pemilihan Ketua HIMASISTA memasuki hari libur dan mahasiswa berada di luar kota, sementara pemilihan harus bebas manipulasi.',
+        solution: 'Bersama tim kami membangun GOVOTE: bilik suara jarak jauh dengan enkripsi RSA-OAEP 2048-bit di browser, kode akses 6 digit sekali pakai, pencatatan on-chain, serta halaman audit terbuka.',
         highlights: [
           'Teramati pada pemilihan resmi HIMASISTA × SISTEKIN UNTAG Surabaya 2026/2027: 45 suara on-chain dari 52 DPT (86,5%).',
           'Seluruh 45 ballot tercatat pada kontrak 0x9F9FBf9527cE20F7E8F144733e5665aB9955CB17 dengan Public Key Hash terbuka.',
-          'Peran saya: perancangan alur produk, UI/UX bilik suara & konsol panitia, serta pengujian sistem end-to-end bersama tim.'
+          'Kontribusi saya: perancangan alur produk, UI/UX bilik suara & konsol panitia, serta pengujian sistem end-to-end bersama tim.'
         ]
       },
       {
@@ -517,21 +625,45 @@
         mat: 'mat-ledger',
         image: 'assets/projects/ledgerguard.jpg',
         imageWebp: 'assets/projects/ledgerguard.webp',
-        summary: 'Menelusuri transaksi, memeriksa webhook, dan menguji cara sistem pembayaran mencegah tagihan ganda.',
-        stack: ['Next.js 16', 'TypeScript', 'PostgreSQL'],
+        summary: 'Demo pembukuan ganda integer untuk mencegah tagihan ganda saat request paralel dengan idempotency key, verifikasi tanda tangan webhook HMAC-SHA256, dan DLQ replay.',
+        stack: ['Next.js 16', 'TypeScript', 'PostgreSQL', 'Vitest'],
         categories: ['web'],
-        buktiFact: '17 tes otomatis Vitest',
+        evidence: '17 tes otomatis lulus · 0 duplikat',
         caseStudyUrl: 'projects/ledgerguard.html',
         liveUrl: 'https://ledgerguard-iota.vercel.app',
         liveLabel: 'Buka demo ↗',
         codeUrl: 'https://github.com/AzrielAria/ledgerguard',
         codeLabel: 'GitHub ↗',
         problem: 'Sistem pembayaran rentan tagihan ganda akibat klik ulang atau retry jaringan, galat pembulatan floating-point, serta webhook gagal yang sulit ditelusuri.',
-        solution: 'Mesin pembukuan ganda integer (Σ debit + kredit = 0) dengan simulasi Rel Transaksi 5→1, penerima webhook internal berverifikasi HMAC-SHA256, uji mutasi 1 karakter, dan DLQ replay.',
+        solution: 'Mesin pembukuan ganda integer (Σ debit + kredit = 0) dengan simulasi Rel Transaksi 5→1, verifikasi webhook HMAC-SHA256 constant-time, dan DLQ replay dalam sandbox per sesi.',
         highlights: [
-          'Teruji via Vitest (27 Des 2026): 17/17 tes otomatis lulus, termasuk uji 10x Promise.all paralel, konflik payload 422, overdraft 409, dan mutasi 1-byte HMAC.',
+          'Teruji via Vitest (27 Des 2026): 17/17 tes otomatis lulus termasuk uji 10x Promise.all paralel, konflik payload 422, overdraft 409, dan mutasi 1-byte HMAC.',
           'Verifikasi HMAC-SHA256 constant-time (crypto.timingSafeEqual) dalam jendela 300 detik.',
           'Sandbox terisolasi per sesi browser (cookie HttpOnly).'
+        ]
+      },
+      {
+        id: 'kronik-dossier',
+        title: 'KRONIK',
+        fullTitle: 'KRONIK — Evidence-First Research Workspace',
+        mat: 'mat-kronik',
+        image: 'assets/projects/kronik-dossier.jpg',
+        imageWebp: 'assets/projects/kronik-dossier.webp',
+        summary: 'Ruang kerja riset 5 langkah berbasis penggabungan pencarian kata kunci dan vektor (Hybrid RRF) yang selalu menautkan setiap klaim ke kutipan dokumen aslinya.',
+        stack: ['Next.js 16', 'TypeScript', 'Supabase pgvector', 'Vitest'],
+        categories: ['web', 'uiux'],
+        evidence: '28 tes otomatis lulus · Tepi Bukti sinkron',
+        caseStudyUrl: 'projects/kronik.html',
+        liveUrl: 'https://kronik-dossier.vercel.app',
+        liveLabel: 'Buka demo ↗',
+        codeUrl: 'https://github.com/AzrielAria/kronik-dossier',
+        codeLabel: 'GitHub ↗',
+        problem: 'Alat riset AI umum sering memisahkan teks hasil sintesis dari dokumen aslinya dan menyelipkan nomor sitasi yang tidak merujuk sumber nyata.',
+        solution: 'Meja riset 5 langkah (Sumber → Rencana → Draf → Periksa → Terbit) dengan Tepi Bukti sinkron, Matriks Literatur jujur, pemeriksaan klaim pasca-draf, dan ekspor APA 7/IEEE/BibTeX.',
+        highlights: [
+          'Teruji via Vitest (27 Des 2026): 28/28 tes otomatis lulus mencakup SSRF IPv4/IPv6 guard, chunking/RRF, sanitasi sitasi palsu, dan ekspor CSV aman formula.',
+          'Render Markdown aman di React (dossier-markdown.tsx) tanpa dangerouslySetInnerHTML.',
+          'Isolasi sandbox per sesi browser (cookie HttpOnly) + pengecekan magic header %PDF-.'
         ]
       },
       {
@@ -541,10 +673,10 @@
         mat: 'mat-starter',
         image: 'assets/projects/next-editorial-ai-starter.jpg',
         imageWebp: 'assets/projects/next-editorial-ai-starter.webp',
-        summary: 'Fondasi aplikasi web sumber terbuka dengan antarmuka editorial, autentikasi, dan pengaturan keamanan.',
-        stack: ['Next.js 16', 'Tailwind CSS', 'Supabase'],
+        summary: 'Fondasi siap pakai sumber terbuka untuk aplikasi Next.js 16 dengan antarmuka editorial, Supabase SSR HttpOnly, SSRF guard, rate limiter, dan header keamanan CSP/HSTS.',
+        stack: ['Next.js 16', 'Tailwind CSS', 'Supabase', 'Vitest'],
         categories: ['web', 'uiux'],
-        buktiFact: '5 tes SSRF Vitest',
+        evidence: '5 tes SSRF Vitest · Siap clone',
         caseStudyUrl: '',
         liveUrl: 'https://github.com/AzrielAria/next-editorial-ai-starter',
         liveLabel: 'Repositori ↗',
@@ -555,156 +687,52 @@
         highlights: [
           'Teruji via Vitest (27 Des 2026): 5/5 tes otomatis pada SSRF URL guard + build Next.js 16 bersih.',
           'Header keamanan CSP, HSTS, X-Frame-Options: DENY serta antarmuka bilingual ID | EN.',
-          'Siap di-clone langsung sebagai fondasi prototipe maupun situs klien.'
+          'Dapat langsung di-clone dan disesuaikan untuk prototipe maupun proyek klien.'
         ]
       }
     ];
 
-    const LAB_WORKS = [
-      {
-        id: 'photobooth-web',
-        title: 'Web Photobooth',
-        fullTitle: 'Web Photobooth & Strip Generator',
-        image: 'assets/projects/photobooth-web.jpg',
-        imageWebp: 'assets/projects/photobooth-web.webp',
-        summary: 'Ambil tiga foto dan unduh strip PNG langsung di browser.',
-        stack: ['WebRTC', 'Canvas API'],
-        categories: ['web', 'uiux'],
-        problem: 'Acara pop-up butuh photobooth instan lewat browser tanpa instalasi aplikasi dan tanpa mengunggah foto ke server.',
-        solution: 'Photobooth studio di sisi klien memakai WebRTC getUserMedia, hitungan mundur otomatis, preset bingkai, dan unduh PNG langsung dari Canvas API.',
-        highlights: [
-          '100% diproses di browser — kamera otomatis dimatikan setelah foto selesai.',
-          'Mendukung mode demo apabila perangkat tidak memiliki kamera.'
-        ],
-        liveUrl: 'demos/photobooth/index.html',
-        liveLabel: 'Coba Photobooth ↗',
-        codeUrl: 'https://github.com/AzrielAria',
-        codeLabel: 'Profil GitHub ↗'
-      },
-      {
-        id: 'landing-umkm',
-        title: 'Kopi Seduh Nusantara',
-        fullTitle: 'Landing Page Kopi Seduh Nusantara',
-        image: 'assets/projects/landing-umkm.jpg',
-        imageWebp: 'assets/projects/landing-umkm.webp',
-        summary: 'Susun pesan WhatsApp dari pilihan biji kopi dan jumlah pesanan.',
-        stack: ['Tailwind CSS', 'Figma'],
-        categories: ['web', 'uiux'],
-        problem: 'Pelaku usaha kopi lokal sering kehilangan calon pembeli karena info varian dan cara pesan tersebar di media sosial.',
-        solution: 'Landing page mobile-first dengan pilihan varian sangrai mingguan dan pesan pemesanan WhatsApp otomatis.',
-        highlights: [
-          'Hierarki tipografi editorial yang nyaman dibaca di layar ponsel.',
-          'Format pesanan otomatis merakit varian, jumlah, dan total harga.'
-        ],
-        liveUrl: 'demos/landing-umkm/index.html',
-        liveLabel: 'Coba Landing Page ↗',
-        codeUrl: 'https://github.com/AzrielAria',
-        codeLabel: 'Profil GitHub ↗'
-      },
-      {
-        id: 'katalog-inventaris',
-        title: 'Inventaris UMKM',
-        fullTitle: 'Katalog & Inventaris Ringan UMKM',
-        image: 'assets/projects/katalog-inventaris.jpg',
-        imageWebp: 'assets/projects/katalog-inventaris.webp',
-        summary: 'Pantau stok bahan baku dan lihat barang yang perlu diisi ulang.',
-        stack: ['JavaScript', 'HTML5'],
-        categories: ['web', 'uiux'],
-        problem: 'Usaha mikro kesulitan melacak bahan baku menipis karena perangkat lunak gudang konvensional terlalu rumit.',
-        solution: 'Antarmuka inventaris ringan dengan kontrol stok instan, status otomatis (Tersedia / Terbatas / Habis), dan ekspor rekap CSV.',
-        highlights: [
-          'Filter kategori bahan baku, kemasan, dan produk jadi tanpa reload.',
-          'Status stok diperbarui real-time setiap angka berubah.'
-        ],
-        liveUrl: 'demos/katalog-inventaris/index.html',
-        liveLabel: 'Coba Inventaris ↗',
-        codeUrl: 'https://github.com/AzrielAria',
-        codeLabel: 'Profil GitHub ↗'
-      },
-      {
-        id: 'python-automation',
-        title: 'Otomasi Data Python',
-        fullTitle: 'Pipeline Scraping & Otomasi Data Python',
-        image: 'assets/projects/python-automation.jpg',
-        imageWebp: 'assets/projects/python-automation.webp',
-        summary: 'Bersihkan data, hapus duplikat, dan ekspor hasilnya ke CSV.',
-        stack: ['Python 3', 'BeautifulSoup'],
-        categories: ['python'],
-        problem: 'Rekap harga katalog manual memakan berjam-jam tiap minggu dan rawan kesalahan ketik serta baris ganda.',
-        solution: 'Skrip Python modular tiga tahap (ambil → bersihkan regex & deduplikasi → ekspor CSV) dengan log proses terstruktur.',
-        highlights: [
-          'Normalisasi spasi, kapitalisasi, dan format mata uang secara otomatis.',
-          'Membuang duplikat berbasis kunci bersih sebelum menulis CSV.'
-        ],
-        liveUrl: 'demos/python-automation/index.html',
-        liveLabel: 'Coba Simulasi Skrip ↗',
-        codeUrl: 'https://github.com/AzrielAria',
-        codeLabel: 'Profil GitHub ↗'
-      }
-    ];
-
-    const ALL_WORKS = [...FEATURED_WORKS, ...LAB_WORKS];
     const featuredGrid = document.getElementById('featuredGrid');
-    const labGrid = document.getElementById('labGrid');
 
-    function renderGalleries(filter, animateFilter) {
-      const feat = filter === 'all' ? FEATURED_WORKS : FEATURED_WORKS.filter(w => w.categories.includes(filter));
-      const labs = filter === 'all' ? LAB_WORKS : LAB_WORKS.filter(w => w.categories.includes(filter));
+    function renderFeatured(filter, animateFilter) {
+      const items = filter === 'all' ? FEATURED_WORKS : FEATURED_WORKS.filter(w => w.categories.includes(filter));
       const animCls = animateFilter ? ' filter-enter' : '';
 
-      featuredGrid.innerHTML = feat.length
-        ? feat.map((w, idx) => `
+      featuredGrid.innerHTML = items.length
+        ? items.map((w, idx) => `
           <article class="work-card${animCls}" style="${animateFilter ? `animation-delay:${idx * 50}ms` : ''}">
-            <button type="button" class="mat-frame ${w.mat}" data-open="${w.id}" aria-label="Lihat ringkasan cepat ${w.title}">
-              <div class="shot-wrap">
-                <picture>
-                  <source srcset="${w.imageWebp}" type="image/webp" />
-                  <img src="${w.image}" alt="Tangkapan layar ${w.title}" width="1200" height="750" class="shot-img" loading="lazy" decoding="async" />
-                </picture>
-              </div>
-            </button>
-            <div class="work-meta">
-              <div class="work-head">
-                <h3 class="work-title">${w.title}</h3>
+            <div class="work-card-top">
+              <button type="button" class="mat-frame ${w.mat}" data-open="${w.id}" aria-label="Lihat ringkasan cepat ${w.title}">
+                <div class="shot-wrap">
+                  <picture>
+                    <source srcset="${w.imageWebp}" type="image/webp" />
+                    <img src="${w.image}" alt="Tangkapan layar antarmuka ${w.title}" width="1200" height="750" class="shot-img" loading="lazy" decoding="async" />
+                  </picture>
+                </div>
+              </button>
+              <header class="work-head">
+                <div>
+                  <h3 class="work-title">${w.title}</h3>
+                  <p class="work-stack">${w.stack.join(' / ')}</p>
+                </div>
                 <a href="${w.liveUrl}" target="_blank" rel="noopener noreferrer" class="circle-arrow" aria-label="Buka ${w.title} (${w.liveLabel})">↗</a>
-              </div>
+              </header>
               <p class="work-desc">${w.summary}</p>
-              <p class="work-stack">${w.stack.join('   /   ')}</p>
-              <div class="work-bukti">
-                <span class="work-bukti-fact">${w.buktiFact}</span>
+            </div>
+            <footer class="work-footer">
+              <span class="work-evidence">${w.evidence}</span>
+              <div class="work-links">
                 ${w.caseStudyUrl
                   ? `<a href="${w.caseStudyUrl}">Studi kasus →</a>`
                   : `<button type="button" data-open="${w.id}">Ringkasan arsitektur →</button>`}
-                ${w.codeUrl !== w.liveUrl
-                  ? `<a href="${w.codeUrl}" target="_blank" rel="noopener noreferrer" class="work-bukti-sec">${w.codeLabel}</a>`
-                  : `<a href="${w.codeUrl}" target="_blank" rel="noopener noreferrer" class="work-bukti-sec">${w.codeLabel}</a>`}
+                <a href="${w.codeUrl}" target="_blank" rel="noopener noreferrer" class="link-muted">${w.codeLabel}</a>
               </div>
-            </div>
+            </footer>
           </article>
         `).join('')
-        : `<p style="grid-column:1/-1;font-size:15px;color:var(--muted);">Belum ada karya pilihan di kategori ini — lihat bagian Eksperimen &amp; prototipe di bawah.</p>`;
+        : `<p style="grid-column:1/-1;font-size:15px;color:var(--muted);">Belum ada karya utama di kategori Python — lihat <strong>LAB 04 · Otomasi Data Python</strong> pada bagian Eksperimen di bawah.</p>`;
 
-      labGrid.innerHTML = labs.length
-        ? labs.map((w, idx) => `
-          <article class="lab-card${animCls}" style="${animateFilter ? `animation-delay:${idx * 50}ms` : ''}">
-            <a href="${w.liveUrl}" target="_blank" rel="noopener noreferrer" class="lab-thumb-link" aria-label="Buka demo ${w.title}">
-              <picture>
-                <source srcset="${w.imageWebp}" type="image/webp" />
-                <img src="${w.image}" alt="Pratinjau ${w.title}" width="1000" height="625" loading="lazy" decoding="async" />
-              </picture>
-            </a>
-            <div class="lab-body">
-              <div class="lab-title-row">
-                <h3 class="lab-title"><a href="${w.liveUrl}" target="_blank" rel="noopener noreferrer">${w.title}</a></h3>
-              </div>
-              <p class="lab-desc">${w.summary}</p>
-              <p class="lab-tags">${w.stack.join('  /  ')}</p>
-            </div>
-          </article>
-        `).join('')
-        : `<p style="grid-column:1/-1;font-size:15px;color:var(--muted);">Tidak ada prototipe pada filter ini.</p>`;
-
-      document.querySelectorAll('[data-open]').forEach(el => {
+      featuredGrid.querySelectorAll('[data-open]').forEach(el => {
         el.addEventListener('click', () => openModal(el.getAttribute('data-open'), el));
       });
       if (animateFilter && window.ScrollTrigger) window.ScrollTrigger.refresh();
@@ -713,7 +741,7 @@
     document.querySelectorAll('.filter-pill').forEach(btn => {
       btn.addEventListener('click', () => {
         document.querySelectorAll('.filter-pill').forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
-        renderGalleries(btn.getAttribute('data-filter'), true);
+        renderFeatured(btn.getAttribute('data-filter'), true);
       });
     });
 
@@ -723,11 +751,11 @@
     let modalCloseTimer = null;
 
     function openModal(id, trigger) {
-      const work = ALL_WORKS.find(w => w.id === id);
+      const work = FEATURED_WORKS.find(w => w.id === id);
       if (!work) return;
       clearTimeout(modalCloseTimer);
       lastTrigger = trigger || document.activeElement;
-      document.getElementById('mMeta').textContent = (work.buktiFact ? work.buktiFact + ' · ' : '') + work.stack.join(' / ');
+      document.getElementById('mMeta').textContent = `${work.evidence} · ${work.stack.join(' / ')}`;
       document.getElementById('mTitle').textContent = work.fullTitle;
       const img = document.getElementById('mImg');
       img.src = work.imageWebp || work.image;
@@ -735,14 +763,10 @@
       document.getElementById('mProblem').textContent = work.problem;
       document.getElementById('mSolution').textContent = work.solution;
       document.getElementById('mHighlights').innerHTML = work.highlights.map(h => `<li>${h}</li>`).join('');
-      document.getElementById('mStack').textContent = work.stack.join('   /   ');
+      document.getElementById('mStack').textContent = work.stack.join(' / ');
       const caseBtn = document.getElementById('mCaseBtn');
-      if (work.caseStudyUrl) {
-        caseBtn.href = work.caseStudyUrl;
-        caseBtn.hidden = false;
-      } else {
-        caseBtn.hidden = true;
-      }
+      if (work.caseStudyUrl) { caseBtn.href = work.caseStudyUrl; caseBtn.hidden = false; }
+      else { caseBtn.hidden = true; }
       const liveBtn = document.getElementById('mLiveBtn');
       liveBtn.href = work.liveUrl;
       liveBtn.textContent = work.liveLabel;
@@ -779,17 +803,16 @@
     const syncHeader = () => {
       const y = window.scrollY;
       const hero = document.getElementById('beranda');
-      const threshold = hero ? Math.max(120, hero.offsetHeight - 84) : 180;
-      const pastHero = y > threshold;
-      header.classList.toggle('hero-tinted', y > 36 && !pastHero);
-      header.classList.toggle('scrolled', pastHero);
+      const threshold = hero ? Math.max(160, hero.offsetHeight - 80) : 220;
+      header.classList.toggle('scrolled', y > threshold);
       if (backTopBtn) backTopBtn.classList.toggle('is-visible', y > 520);
     };
     window.addEventListener('scroll', syncHeader, { passive: true });
     syncHeader();
+
     if (backTopBtn) {
       backTopBtn.addEventListener('click', () => {
-        if (window.__lenis) window.__lenis.scrollTo(0, { duration: 1.05 });
+        if (window.__lenis) window.__lenis.scrollTo(0, { duration: 1.0 });
         else window.scrollTo({ top: 0, behavior: 'smooth' });
       });
     }
@@ -811,7 +834,7 @@
       const name = document.getElementById('fName').value.trim() || 'Calon Klien';
       const type = document.getElementById('fType').value;
       const desc = document.getElementById('fDesc').value.trim() || '-';
-      return `Halo Azriel Aria,\n\nSaya ${name} ingin mendiskusikan kebutuhan proyek:\n- Layanan: ${type}\n- Gambaran kebutuhan: ${desc}`;
+      return `Halo Azriel Aria,\n\nSaya ${name} ingin mendiskusikan kebutuhan proyek:\n- Layanan: ${type}\n- Ringkasan kebutuhan: ${desc}`;
     }
     contactForm.addEventListener('submit', e => {
       e.preventDefault();
@@ -822,10 +845,13 @@
       window.location.href = `mailto:azrielaria@gmail.com?subject=${encodeURIComponent('Diskusi Proyek — ' + type)}&body=${encodeURIComponent(buildContactText())}`;
     });
 
-    renderGalleries('all', false);
+    renderFeatured('all', false);
   </script>
 
-  <!-- Single-Loop GSAP + ScrollTrigger + Lenis Editorial Motion -->
+  <!-- Modular Dual-Video Intro Controller (Zero external CDN dependency) -->
+  <script type="module" src="assets/intro-video.js"></script>
+
+  <!-- Single-Loop GSAP + ScrollTrigger + Lenis Smooth Editorial Motion -->
   <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js"></script>
@@ -847,28 +873,28 @@
       window.addEventListener('resize', () => { if (currentActiveLink) moveNavIndicator(currentActiveLink); }, { passive: true });
 
       const progressBar = document.getElementById('scrollProgress');
-      const updateProgressFallback = () => {
+      const updateProgress = () => {
         if (!progressBar) return;
         const max = document.documentElement.scrollHeight - window.innerHeight;
         const ratio = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
         progressBar.style.transform = `scaleX(${ratio})`;
       };
-      window.addEventListener('scroll', updateProgressFallback, { passive: true });
-      updateProgressFallback();
+      window.addEventListener('scroll', updateProgress, { passive: true });
+      updateProgress();
 
-      const observedSections = navLinks
+      const observed = navLinks
         .map(link => ({ link, sec: document.querySelector(link.getAttribute('href')) }))
         .filter(item => item.sec);
       if ('IntersectionObserver' in window) {
-        const secIO = new IntersectionObserver(entries => {
+        const io = new IntersectionObserver(entries => {
           entries.forEach(entry => {
             if (entry.isIntersecting) {
-              const found = observedSections.find(o => o.sec === entry.target);
+              const found = observed.find(o => o.sec === entry.target);
               if (found) moveNavIndicator(found.link);
             }
           });
         }, { rootMargin: '-38% 0px -54% 0px', threshold: 0 });
-        observedSections.forEach(o => secIO.observe(o.sec));
+        observed.forEach(o => io.observe(o.sec));
         const heroEl = document.getElementById('beranda');
         if (heroEl) {
           new IntersectionObserver(entries => {
@@ -889,6 +915,7 @@
         touchMultiplier: 1.4
       });
       window.__lenis = lenis;
+      if (document.documentElement.classList.contains('intro-locked')) lenis.stop();
       lenis.on('scroll', ScrollTrigger.update);
       gsap.ticker.add(time => { lenis.raf(time * 1000); });
       gsap.ticker.lagSmoothing(0);
@@ -900,88 +927,32 @@
           const target = document.querySelector(id);
           if (!target) return;
           e.preventDefault();
-          lenis.scrollTo(target, { offset: id === '#beranda' ? 0 : -64, duration: 1.0 });
+          lenis.scrollTo(target, { offset: id === '#beranda' ? 0 : -64, duration: 0.95 });
         });
       });
 
-      const heroItems = gsap.utils.toArray('.hero-content > *');
-      window.__revealHeroAfterIntro = ({ immediate = false } = {}) => {
-        if (immediate) {
-          gsap.set(heroItems, { opacity: 1, y: 0, clearProps: 'transform,opacity' });
-          return;
-        }
-        gsap.fromTo(heroItems,
-          { y: 18, opacity: 0 },
-          { y: 0, opacity: 1, duration: 0.68, stagger: 0.06, ease: 'power3.out', clearProps: 'transform,opacity' }
-        );
-      };
-
-      const replayBtn = document.getElementById('replayIntroBtn');
-      if (replayBtn) {
-        replayBtn.addEventListener('click', () => {
-          if (typeof window.__replayIntro3D === 'function') window.__replayIntro3D();
-        });
-      }
-
       const ctx = gsap.context(() => {
-        if (!document.documentElement.classList.contains('intro-active')) {
-          window.__revealHeroAfterIntro();
-        }
-
-        gsap.to('.hero-bg-img', {
-          yPercent: 7,
-          scale: 1.09,
-          ease: 'none',
-          scrollTrigger: { trigger: '#beranda', start: 'top top', end: 'bottom top', scrub: true }
-        });
-
-        gsap.from('.work-card', {
-          y: 22,
-          opacity: 0,
-          duration: 0.68,
-          stagger: 0.08,
-          ease: 'power3.out',
-          clearProps: 'transform,opacity',
-          scrollTrigger: { trigger: '#featuredGrid', start: 'top 86%', once: true }
-        });
-
-        gsap.from('.lab-card', {
-          y: 18,
-          opacity: 0,
-          duration: 0.6,
-          stagger: 0.07,
-          ease: 'power2.out',
-          clearProps: 'transform,opacity',
-          scrollTrigger: { trigger: '#labGrid', start: 'top 88%', once: true }
-        });
-
-        gsap.from('.service-row', {
-          y: 18,
-          opacity: 0,
-          duration: 0.6,
-          stagger: 0.08,
-          ease: 'power2.out',
-          clearProps: 'transform,opacity',
-          scrollTrigger: { trigger: '.service-list', start: 'top 88%', once: true }
-        });
-
-        gsap.from('.process-step', {
-          y: 18,
-          opacity: 0,
-          duration: 0.6,
-          stagger: 0.07,
-          ease: 'power2.out',
-          clearProps: 'transform,opacity',
-          scrollTrigger: { trigger: '.process-grid', start: 'top 88%', once: true }
-        });
-
-        gsap.from('.contact-card', {
-          y: 20,
-          opacity: 0,
-          duration: 0.68,
-          ease: 'power3.out',
-          clearProps: 'transform,opacity',
-          scrollTrigger: { trigger: '#kontak', start: 'top 86%', once: true }
+        // Subtle GPU lift on scroll without ever trapping cards at opacity: 0
+        const revealTargets = [
+          { sel: '.work-card', trig: '#featuredGrid' },
+          { sel: '.bento-card', trig: '.bento-services' },
+          { sel: '.process-step', trig: '.process-grid' },
+          { sel: '.lab-card', trig: '.lab-grid' }
+        ];
+        revealTargets.forEach(({ sel, trig }) => {
+          const els = gsap.utils.toArray(sel);
+          if (!els.length) return;
+          ScrollTrigger.create({
+            trigger: trig,
+            start: 'top 92%',
+            once: true,
+            onEnter: () => {
+              gsap.fromTo(els,
+                { y: 18, opacity: 0.25 },
+                { y: 0, opacity: 1, duration: 0.56, stagger: 0.06, ease: 'power3.out', clearProps: 'transform,opacity' }
+              );
+            }
+          });
         });
       });
 
@@ -989,6 +960,5 @@
       window.addEventListener('pagehide', () => { ctx.revert(); lenis.destroy(); });
     });
   </script>
-  <script type="module" src="assets/intro-3d.js" onerror="document.documentElement.classList.remove('intro-active')"></script>
 </body>
 </html>
