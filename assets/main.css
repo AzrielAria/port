@@ -86,13 +86,13 @@ p, li { text-wrap: pretty; }
   left: 0;
   right: 0;
   z-index: 50;
-  background: rgba(26, 23, 17, 0.42);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  border-bottom: 1px solid rgba(247, 242, 233, 0.12);
+  background: rgba(108, 19, 33, 0.72);
+  backdrop-filter: blur(12px) saturate(130%);
+  -webkit-backdrop-filter: blur(12px) saturate(130%);
+  border-bottom: 1px solid rgba(247, 242, 233, 0.16);
   transition:
-    transform 520ms var(--ease),
-    opacity 420ms var(--ease),
+    transform 560ms var(--ease),
+    opacity 460ms var(--ease),
     background-color 260ms var(--ease),
     border-color 260ms var(--ease);
 }
@@ -262,29 +262,119 @@ html.intro-locked .hero-stage {
   --intro-loop-fade: 800ms;
   --intro-switch-fade: 150ms;
   --intro-copy-exit: 350ms;
+  --intro-morph-dur: 920ms;
 
   position: relative;
-  min-height: 100svh;
-  background-color: var(--intro-bg);
+  min-height: 620px;
+  background-color: var(--crimson-deep);
   color: var(--ivory);
   overflow: hidden;
   display: flex;
   align-items: center;
   border-bottom: 1px solid var(--rule-ink);
 }
+@media (min-width: 1024px) {
+  .hero-stage { min-height: 700px; }
+}
+html.intro-locked .hero-stage {
+  background-color: var(--intro-bg);
+}
 
-/* Full-bleed seamless video stage with radial edge mask & vignette */
-.intro-video-wrap {
+/* Rich Macedonian Crimson Mount Bromo Backdrop (Blooms smoothly on State 3 Handoff) */
+.hero-backdrop {
   position: absolute;
   inset: 0;
   z-index: 1;
+  pointer-events: none;
+  overflow: hidden;
+  opacity: 0;
+  transition: opacity 920ms var(--ease);
+}
+.hero-stage.is-handoff .hero-backdrop { opacity: 1; }
+.hero-stage.is-instant-handoff .hero-backdrop { transition: none; opacity: 1; }
+
+.hero-backdrop picture { display: block; width: 100%; height: 100%; }
+.hero-backdrop-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: right center;
+  display: block;
+  transform: scale(1.12);
+  transition: transform 1200ms var(--ease);
+  will-change: transform;
+}
+.hero-stage.is-handoff .hero-backdrop-img { transform: scale(1.06); }
+.hero-stage.is-instant-handoff .hero-backdrop-img { transition: none; transform: scale(1.06); }
+
+.hero-backdrop-scrim {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(108, 19, 33, 0.96) 0%,
+      rgba(108, 19, 33, 0.88) 38%,
+      rgba(108, 19, 33, 0.56) 62%,
+      rgba(30, 23, 20, 0.22) 100%
+    ),
+    radial-gradient(ellipse 60% 70% at 84% 38%, rgba(233, 194, 148, 0.14) 0%, transparent 65%);
+}
+@media (max-width: 959px) {
+  .hero-backdrop-scrim {
+    background: linear-gradient(
+      180deg,
+      rgba(108, 19, 33, 0.92) 0%,
+      rgba(108, 19, 33, 0.82) 56%,
+      rgba(108, 19, 33, 0.72) 100%
+    );
+  }
+}
+
+.hero-contours {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  opacity: 0.9;
+}
+
+/* Full-bleed seamless video stage (Dissolves gracefully into Bromo Hero on State 3) */
+.intro-video-wrap {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
   display: flex;
   align-items: center;
   justify-content: center;
   background-color: var(--intro-bg);
   pointer-events: none;
   overflow: hidden;
+  opacity: 1;
+  transition: opacity 860ms var(--ease), visibility 860ms var(--ease);
 }
+.hero-stage.is-handoff .intro-video-wrap {
+  opacity: 0;
+  visibility: hidden;
+}
+.hero-stage.is-instant-handoff .intro-video-wrap {
+  transition: none;
+  opacity: 0;
+  visibility: hidden;
+  display: none;
+}
+
+/* Clean Flat Geometric "A" Morph Layer (Matches #headerLogoMark — zero ceramic bulk) */
+.morph-logo-a {
+  position: fixed;
+  z-index: 65;
+  pointer-events: none;
+  transform-origin: center center;
+  will-change: transform, opacity;
+  filter: drop-shadow(0 6px 20px rgba(0, 0, 0, 0.28));
+}
+.morph-logo-a[hidden] { display: none; }
 
 .intro-video-stage {
   position: relative;
@@ -321,7 +411,7 @@ html.intro-locked .hero-stage {
 }
 .intro-video-layer.is-active { opacity: 1; }
 
-/* Subtle radial vignette + directional readability veil */
+/* Subtle radial vignette fading video edges seamlessly into #1A1711 */
 .intro-vignette {
   position: absolute;
   inset: 0;
@@ -330,28 +420,6 @@ html.intro-locked .hero-stage {
   background:
     radial-gradient(ellipse 76% 74% at 50% 48%, transparent 44%, rgba(26, 23, 17, 0.64) 80%, #1A1711 100%),
     linear-gradient(180deg, rgba(26, 23, 17, 0.42) 0%, transparent 22%, transparent 62%, rgba(26, 23, 17, 0.88) 100%);
-  transition: opacity 600ms var(--ease);
-}
-
-/* Extra soft scrim on mobile in State 3 so Hero text stays crisp over video */
-.hero-handoff-scrim {
-  position: absolute;
-  inset: 0;
-  z-index: 2;
-  pointer-events: none;
-  opacity: 0;
-  background: linear-gradient(90deg, transparent 0%, rgba(26, 23, 17, 0.35) 38%, rgba(26, 23, 17, 0.88) 62%, rgba(26, 23, 17, 0.94) 100%);
-  transition: opacity 700ms var(--ease);
-}
-.hero-stage.is-handoff .hero-handoff-scrim { opacity: 1; }
-
-@media (max-width: 959px) {
-  .hero-stage.is-handoff .intro-video-layer.layer-transition {
-    object-position: 27% 32%;
-  }
-  .hero-handoff-scrim {
-    background: linear-gradient(180deg, rgba(26, 23, 17, 0.25) 0%, rgba(26, 23, 17, 0.72) 42%, rgba(26, 23, 17, 0.96) 72%, #1A1711 100%);
-  }
 }
 
 /* ==========================================================================
@@ -498,14 +566,14 @@ html.intro-locked .hero-stage {
 }
 
 /* ==========================================================================
- * State 3 — Hero Handoff Content (Right Side beside Frozen Matte "A" on Left)
+ * State 3 — Hero Handoff Content (Left Editorial Stack over Rich Bromo Backdrop)
  * ========================================================================== */
 .hero-handoff-wrap {
   position: relative;
   z-index: 4;
   width: 100%;
-  padding-top: 112px;
-  padding-bottom: 64px;
+  padding-top: 126px;
+  padding-bottom: 72px;
   pointer-events: none;
   visibility: hidden;
 }
@@ -513,10 +581,10 @@ html.intro-locked .hero-stage {
   pointer-events: auto;
   visibility: visible;
 }
-@media (min-width: 960px) {
+@media (min-width: 1024px) {
   .hero-handoff-wrap {
-    padding-top: 118px;
-    padding-bottom: 72px;
+    padding-top: 146px;
+    padding-bottom: 88px;
   }
 }
 
@@ -524,40 +592,27 @@ html.intro-locked .hero-stage {
   display: grid;
   grid-template-columns: 1fr;
   align-items: center;
-  gap: 32px;
-}
-@media (min-width: 960px) {
-  /* Left 5 cols intentionally open so frozen matte "A" from Video 2 shines unobstructed */
-  .hero-handoff-grid {
-    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-  }
-}
-@media (max-width: 959px) {
-  .hero-handoff-wrap { padding-top: 38vh; }
 }
 
 .hero-main-col {
-  grid-column: 1;
+  max-width: 720px;
   display: flex;
   flex-direction: column;
   gap: 20px;
 }
-@media (min-width: 960px) {
-  .hero-main-col { grid-column: 2; }
-}
 
-/* Staggered Reveal on State 3 Handoff */
+/* Staggered Reveal on State 3 Handoff (Synced with Bromo Bloom & Flat-A Dock) */
 .hero-stagger {
   opacity: 0;
-  transform: translateY(20px);
-  transition: opacity 680ms var(--ease), transform 680ms var(--ease);
+  transform: translateY(22px);
+  transition: opacity 760ms var(--ease), transform 760ms var(--ease);
 }
 .hero-stage.is-handoff .hero-stagger { opacity: 1; transform: translateY(0); }
-.hero-stage.is-handoff .hero-stagger:nth-child(1) { transition-delay: 60ms; }
-.hero-stage.is-handoff .hero-stagger:nth-child(2) { transition-delay: 140ms; }
-.hero-stage.is-handoff .hero-stagger:nth-child(3) { transition-delay: 220ms; }
-.hero-stage.is-handoff .hero-stagger:nth-child(4) { transition-delay: 300ms; }
-.hero-stage.is-handoff .hero-stagger:nth-child(5) { transition-delay: 380ms; }
+.hero-stage.is-handoff .hero-stagger:nth-child(1) { transition-delay: 240ms; }
+.hero-stage.is-handoff .hero-stagger:nth-child(2) { transition-delay: 320ms; }
+.hero-stage.is-handoff .hero-stagger:nth-child(3) { transition-delay: 400ms; }
+.hero-stage.is-handoff .hero-stagger:nth-child(4) { transition-delay: 480ms; }
+.hero-stage.is-handoff .hero-stagger:nth-child(5) { transition-delay: 560ms; }
 .hero-stage.is-instant-handoff .hero-stagger {
   transition: none !important;
   opacity: 1;

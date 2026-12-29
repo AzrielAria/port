@@ -49,6 +49,12 @@
   <a href="#konten-utama" class="skip-link">Langsung ke konten utama</a>
   <div id="scrollProgress" class="scroll-progress" aria-hidden="true"></div>
 
+  <!-- Clean Flat Geometric "A" Morph Bridge (Outside overflow:hidden Hero, Glides into #headerLogoMark) -->
+  <svg id="morphLogoA" class="morph-logo-a" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" hidden>
+    <polygon points="50,12 12,88 26,88 50,40 74,88 88,88" fill="#F7F2E9" />
+    <polygon points="38,67 69,56 73,67 34,79" fill="#C8A274" />
+  </svg>
+
   <!-- Sticky Navigation (Frosted Dark on Hero -> Frosted Translucent Ivory on Scroll) -->
   <header id="siteHeader" class="site-header is-intro-hidden">
     <div class="container header-inner">
@@ -92,19 +98,34 @@
   </header>
 
   <main id="konten-utama">
-    <!-- UNIFIED SEAMLESS DUAL-VIDEO INTRO & HERO SECTION -->
+    <!-- UNIFIED SEAMLESS DUAL-VIDEO INTRO & RICH BROMO HERO SECTION -->
     <section id="beranda" class="hero-stage" aria-label="Beranda dan intro interaktif Azriel Aria">
-      <!-- Seamless Dual-Video & Preloaded Transition Stage -->
+      <!-- Rich Macedonian Crimson Mount Bromo Backdrop (Blooms on State 3 Handoff) -->
+      <div class="hero-backdrop" aria-hidden="true">
+        <picture>
+          <source srcset="assets/hero-mountain.webp" type="image/webp" />
+          <img src="assets/hero-mountain.jpg" alt="" width="1344" height="756" class="hero-backdrop-img" fetchpriority="high" />
+        </picture>
+        <div class="hero-backdrop-scrim"></div>
+        <!-- Subtle Golden Topographic Arcs & Caldera Hairlines (No print-plate card) -->
+        <svg class="hero-contours" viewBox="0 0 1440 760" preserveAspectRatio="xMidYMid slice" fill="none">
+          <circle cx="1160" cy="240" r="210" stroke="#E9C294" stroke-opacity="0.16" stroke-width="1" stroke-dasharray="3 6"></circle>
+          <circle cx="1160" cy="240" r="146" stroke="#F7F2E9" stroke-opacity="0.12" stroke-width="1"></circle>
+          <path d="M980 180 Q 1140 120 1320 200" stroke="#E9C294" stroke-opacity="0.22" stroke-width="1"></path>
+          <path d="M940 230 Q 1130 165 1360 250" stroke="#E9C294" stroke-opacity="0.15" stroke-width="1"></path>
+        </svg>
+      </div>
+
+      <!-- Seamless Dual-Video & Preloaded Transition Stage (Dissolves smoothly into Bromo Hero) -->
       <div class="intro-video-wrap" aria-hidden="true">
         <div id="introVideoStage" class="intro-video-stage">
           <!-- Video 1 Layer A & B: Dual-video crossfade loop (no native loop stutter) -->
           <video id="introLoopA" class="intro-video-layer layer-loop" src="assets/video/intro-loop.mp4" muted playsinline preload="auto" disablepictureinpicture></video>
           <video id="introLoopB" class="intro-video-layer layer-loop" src="assets/video/intro-loop.mp4" muted playsinline preload="auto" disablepictureinpicture></video>
-          <!-- Video 2: Preloaded transition (Bromo dissolves, matte "A" glides to left & freezes) -->
+          <!-- Video 2: Preloaded transition (Bromo dissolves, A glides left -> morphs into flat brand A) -->
           <video id="introTransition" class="intro-video-layer layer-transition" src="assets/video/intro-transition.mp4" muted playsinline preload="auto" disablepictureinpicture></video>
         </div>
         <div class="intro-vignette"></div>
-        <div class="hero-handoff-scrim"></div>
       </div>
 
       <!-- STATE 1 — Interactive Welcome Gate UI -->
