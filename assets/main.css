@@ -293,6 +293,21 @@ p, li { text-wrap: pretty; }
   border-bottom: 1px solid var(--rule-ink);
   animation: bromoDawn 4s ease both;
 }
+.hero-stage::after {
+  content: "";
+  position: absolute;
+  inset: 18px;
+  z-index: 3;
+  pointer-events: none;
+  box-shadow: inset 0 0 180px rgba(30, 5, 8, 0.7);
+  transition: opacity 0.9s var(--ease);
+  animation: bromoFade 2.4s 1.2s both;
+}
+.hero-stage.is-entered::after,
+.hero-stage.is-instant::after {
+  opacity: 0;
+  animation: none;
+}
 .hero-stage.is-entered {
   min-height: min(100svh, 820px);
 }
@@ -301,6 +316,17 @@ html.intro-locked .hero-stage {
   max-height: 100svh;
 }
 @keyframes bromoDawn { from { filter: brightness(0.35); } }
+
+/* Calm minimal intro scene: hanya gunung, matahari, logo A, nama, tombol */
+.bromo-scene circle.land,
+.bromo-scene path[stroke="#F7F2E9"],
+.bromo-scene path[d^="M0 0C"],
+.bromo-scene .sun path {
+  display: none;
+}
+.bromo-scene .sun circle[fill="none"] {
+  opacity: 0.3;
+}
 
 .bromo-scene {
   position: absolute;
@@ -367,52 +393,75 @@ html.intro-locked .hero-stage {
   .bromo-shade { background: linear-gradient(180deg, rgba(115, 20, 34, 0.86) 0%, rgba(115, 20, 34, 0.74) 100%); }
 }
 
-/* Intro Action Bar (Masuk + subtle Lewati before entering) */
+/* Intro Action Bar (Calm Minimal: AZRIEL ARIA + Get Started) */
 .intro-enter-wrap {
   position: fixed;
   left: 50%;
-  bottom: clamp(32px, 8vh, 72px);
+  bottom: clamp(40px, 7vh, 80px);
   transform: translateX(-50%);
   z-index: 45;
+  width: min(92vw, 680px);
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 10px;
-  animation: bromoFade 1s 2.2s both;
-  transition: opacity 0.4s var(--ease), visibility 0.4s var(--ease);
+  gap: 28px;
+  transition: opacity 0.45s var(--ease), visibility 0.45s var(--ease);
 }
 .hero-stage.is-entered .intro-enter-wrap {
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
-  animation: none;
+}
+.intro-name {
+  text-align: center;
+  text-shadow: 0 2px 24px #1e0508;
+}
+.intro-name strong {
+  display: block;
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: clamp(28px, 3.4vw, 46px);
+  line-height: 1;
+  letter-spacing: 0.22em;
+  margin-right: -0.22em;
+  text-transform: uppercase;
+  color: #F7F2E9;
+  animation: bromoFade 1.8s 1.6s both;
+}
+@media (max-width: 560px) {
+  .intro-name strong {
+    letter-spacing: 0.16em;
+    margin-right: -0.16em;
+  }
 }
 .intro-enter-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 10px;
-  min-height: 48px;
-  min-width: 152px;
-  padding: 0 32px;
+  min-height: 50px;
+  padding: 0 36px;
   border-radius: 999px;
-  border: 1px solid var(--ivory);
-  background: var(--ivory);
-  color: #731422;
+  border: 1px solid rgba(231, 189, 142, 0.6);
+  background: rgba(42, 7, 14, 0.6);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: #F7F2E9;
   font-family: var(--font-sans);
   font-size: 15px;
-  font-weight: 700;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
   cursor: pointer;
-  box-shadow: 0 12px 32px rgba(30, 10, 13, 0.36);
-  transition: transform 160ms var(--ease), background-color 160ms var(--ease);
+  animation: bromoFade 1.2s 2.2s both;
+  transition: background-color 0.35s var(--ease), color 0.35s var(--ease), border-color 0.35s var(--ease), transform 0.2s var(--ease);
 }
-.intro-enter-btn:hover { background: #FFFFFF; transform: translateY(-2px); }
-.intro-enter-hint {
-  margin: 0;
-  font-family: var(--font-mono);
-  font-size: 12px;
-  color: rgba(247, 242, 233, 0.82);
-  text-shadow: 0 1px 10px rgba(30, 10, 13, 0.65);
+.intro-enter-btn:is(:hover, :focus-visible) {
+  background: #F7F2E9;
+  border-color: #F7F2E9;
+  color: #731422;
+}
+.intro-enter-btn:active {
+  transform: scale(0.97);
 }
 .intro-skip-top {
   position: fixed;
