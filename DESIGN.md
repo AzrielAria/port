@@ -31,17 +31,16 @@ Seluruh token utama didefinisikan terpusat di `assets/tokens.css`.
 ### 2.1 Warna Inti & Permukaan
 | Token CSS | Nilai | Peran & Penggunaan |
 | --- | --- | --- |
-| `--crimson` | `#8E1B2C` | Aksen merek utama: label seksi, tautan aktif, tombol utama, filter aktif, pita `07 Kontak`, dan monogram `A` pada header saat digulir |
-| `--crimson-deep` | `#6C1321` | Hover tombol Crimson, kontras teks tombol Ivory di header/hero |
-| `--crimson-hover` | `#731422` | Latar lembar proyek `GOVOTE`, bayangan keterbacaan Hero (`.bromo-shade`), dan teks tombol `Get Started` saat hover |
+| `--crimson` | `#8E1B2C` | Aksen merek utama: label seksi, tautan aktif, tombol utama, filter aktif, pita `04 Kontak`, dan monogram `A` pada header saat digulir |
+| `--crimson-deep` / `--crimson-hover` | `#6C1321` / `#731422` | Hover tombol Crimson, latar lembar proyek `GOVOTE`, bayangan keterbacaan Hero (`.bromo-shade`), dan teks tombol Ivory |
 | `--camel` | `#C19A6B` | Aksen sekunder, garis fokus `:focus-visible`, palang diagonal monogram `A`, latar lembar proyek `KRONIK`, dan garis ukir ornamen |
 | `--camel-gold` | `#E5C59F` | Kicker, nomor, tag `◇`, dan aksen garis pada latar gelap (`Warm Ink`) |
-| `--hero-gold` | `#E9C294` | Garis progres gulir atas, tautan aktif header di Hero, dan kicker pada latar `Crimson` |
-| `--ivory` | `#F7F2E9` | Kanvas utama terang (`02 Karya pilihan`, `04 Proses`, `06 FAQ`) serta teks terang di latar gelap |
-| `--sand` | `#EFE9DC` | Kanvas sekunder hangat (`01 Tentang saya`, `05 Eksperimen & Journal`) — serta `#EFE8DA` untuk lembar proyek `Next Editorial AI Starter Kit` |
-| `--surface` | `#FCF9F4` | Kartu dossier, kartu keahlian, kartu eksperimen, sorotan journal, formulir kontak, dan modal ringkasan proyek |
-| `--ink` | `#1E1714` | Teks utama di latar terang, pita ringkasan, pita `03 Layanan`, lembar proyek `LEDGERGUARD`, dan Footer |
-| `--ink-surface` | `#2A211D` | Permukaan kartu bento `03 Layanan` (`rgba(42, 33, 29, 0.65)`) |
+| `--hero-gold` | `#E9C294` | Garis progres gulir atas, tautan aktif header di Hero, dan kicker/label pada latar `Crimson` |
+| `--ivory` | `#F7F2E9` | Kanvas utama terang (`02 Karya pilihan`) serta teks terang di latar gelap |
+| `--sand` | `#EFE9DC` | Kanvas sekunder hangat (`01 Tentang saya`) — serta `#EFE8DA` untuk lembar proyek `Next Editorial AI Starter Kit` |
+| `--surface` | `#FCF9F4` | Kartu `Dossier Singkat`, kartu `Mulai percakapan singkat`, dan modal ringkasan proyek |
+| `--ink` | `#1E1714` | Teks utama di latar terang, pita ringkasan, pita `03 Layanan Inti`, lembar proyek `LEDGERGUARD`, dan Footer |
+| `--ink-surface` | `#2A211D` | Permukaan 3 kartu layanan `03 Layanan Inti` (`rgba(42, 33, 29, 0.65)`) |
 | `--muted` | `#584D46` | Teks deskripsi, keterangan sekunder, dan metadata di atas latar terang |
 | `--rule` | `#DFD5C5` | Garis pemisah tipis `1px` (*hairline*) di atas `Ivory` dan `Sand` |
 | `--rule-ink` | `#594337` | Garis pemisah tipis `1px` di atas latar gelap `Warm Ink` |
@@ -78,12 +77,11 @@ Menggunakan **maksimal 2 keluarga Google Web Fonts** ditambah monospace sistem n
 | Hero Title (`h1`) | Newsreader `400` + Italic `<em>` | `clamp(2.65rem, 6.2vw, 5.2rem)` | `1.01` | `-0.03em` |
 | Section Heading (`h2`) | Newsreader `400` | `clamp(1.9rem, 3.6vw, 3rem)` | `1.08` | `-0.03em` |
 | Stacking Project Title (`.work-title`) | Newsreader `400` | `clamp(26px, 4.1vw, 56px)` | `1.05` | `-0.025em` |
-| Contact Heading (`07`) | Newsreader `400` + Italic | `clamp(2.1rem, 3.8vw, 3rem)` | `1.08` | `-0.03em` |
+| Contact Heading (`04`) | Newsreader `400` + Italic | `clamp(2.1rem, 3.8vw, 3rem)` | `1.08` | `-0.03em` |
 | Evidence Value & Bento Title | Newsreader `400` | `clamp(1.5rem, 2.2vw, 1.85rem)` / `26px` | `1.20` | `-0.02em` |
-| Process Step Number | Newsreader Italic `400` | `30px` | `1.10` | `0` (`tabular-nums`) |
-| Card Subheading (`h3` proses/skill/lab) | Plus Jakarta Sans `700` | `18px` | `1.40` | `0` |
-| Body Copy | Plus Jakarta Sans `400` | `15px`–`16.5px` (`14px` di kartu proyek HP) | `1.56`–`1.70` | `0` |
-| Section Kicker / Mono Metadata | System Mono `400` | `12px`–`13px` (**minimum absolut `12px`**) | `1.50` | `0.04em`–`0.08em` |
+| Dossier & Quick Contact Title | Newsreader `400` | `22px` / `28px` | `1.20` | `0` |
+| Body Copy | Plus Jakarta Sans `400` | `14.5px`–`16.5px` (`14px` di kartu proyek HP) | `1.56`–`1.70` | `0` |
+| Section Kicker / Mono Metadata | System Mono `400` | `12px`–`13.5px` (**minimum absolut `12px`**) | `1.50` | `0.04em`–`0.08em` |
 
 ### Aturan Tipografi
 - Semua heading menerapkan `text-wrap: balance;`, semua paragraf menerapkan `text-wrap: pretty;`.
@@ -125,17 +123,14 @@ Agar kanvas terang maupun gelap terasa hidup dan berkarakter tanpa menjadi ramai
 
 1. **Tekstur Kertas Titik Halus (*Micro Dot-Grain*):** Pola `radial-gradient` `1px` berjarak `28px–32px` pada opacity `5.5%–8%` di `.band-ivory`, `.band-sand`, `.band-ink`, dan `.band-crimson`.
 2. **Rel Margin Arsip Desktop (`>= 1360px`):** Garis vertikal halus `1px` di tepi kiri-kanan luar kontainer (`1344px`) dengan gradasi memudar di ujung atas dan bawah.
-3. **Medali Pemisah Seksi (`.band-medallion`):** 7 medali bundar `34×34px` berposisi tepat di garis sambungan tengah antar-seksi, berisi ikon garis tipis monogram `A`, bintang kompas `✦`, atau belah ketupat `◇`.
-4. **Tanda Sudut Cetak (`.orn-tick`):** 4 siku registrasi cetak `18×18px` di empat sudut seksi pada tablet/desktop (disembunyikan di `< 768px`).
-5. **11 Ilustrasi SVG Ukiran Garis Halus (`.ornament-layer`):**
+3. **Medali Pemisah Seksi (`.band-medallion`):** 4 medali bundar `34×34px` berposisi tepat di garis sambungan tengah antar-seksi (`#tentang`, `#proyek`, `#layanan`, `#kontak`), berisi ikon garis tipis monogram `A`, bintang kompas `✦`, atau belah ketupat `◇`.
+4. **Tanda Sudut Cetak (`.orn-tick`):** 4 siku registrasi cetak `18×18px` di empat sudut tiap seksi pada tablet/desktop (disembunyikan di `< 768px`).
+5. **8 Ilustrasi SVG Ukiran Garis Halus (`.ornament-layer`):**
    - Dibungkus dalam `<div class="ornament-layer" aria-hidden="true">` dengan `position: absolute; inset: 0; overflow: clip; pointer-events: none; z-index: 0;` — **tidak pernah** memasang `overflow: hidden` pada `<section>` agar `position: sticky` tetap bekerja sempurna.
    - Opacity dibatasi lembut (`0.12–0.16`, turun ke `0.08` di mobile) di bawah konten (`z-index: 2`):
      - `#tentang`: stempel guilloché monogram `A` + sudut filigri belah ketupat.
      - `#proyek`: kompas matahari ukir + kontur Mega Mendung.
      - `#layanan`: awan Mega Mendung emas + siluet garis punggung Bromo.
-     - `#proses`: kontur elevasi topografi Bromo.
-     - `#lab`: busur drafting geometris & bintang.
-     - `#faq`: kontur Mega Mendung lembut di bawah kolom kiri.
      - `#kontak`: siluet ukir Gunung Bromo & sinar fajar (mengikat kembali tema visual pembuka situs).
 
 ---
@@ -152,7 +147,12 @@ Agar kanvas terang maupun gelap terasa hidup dan berkarakter tanpa menjadi ramai
 - **Mobile (`< 900px`):** Tetap menggunakan `position: -webkit-sticky; position: sticky;` dengan offset kaskade `top: 70px / 80px / 90px / 100px`, `z-index: 1–4`, `min-height: 484px`, `margin-bottom: 10vh`, tangkapan layar di atas (`order: -1`, `loading="eager" decoding="sync"` agar bebas kedip putih saat swipe cepat).
 - **Interaksi:** Klik tangkapan layar membuka modal ringkasan cepat (`#projectModal`), klik tombol bundar `↗` membuka demo/situs live, dan footer lembar memuat bukti terverifikasi + tautan `Studi kasus →` / `Uji sandbox & studi kasus →` + `GitHub ↗` / `Audit on-chain ↗`.
 
-### 6.3 Template Studi Kasus, Sandbox & Journal (`assets/case-study.css`)
+### 6.3 Kartu Ringkas Beranda (`Dossier Singkat`, `Layanan Inti 3 Kolom`, `Kontak Cepat`)
+- **`Dossier Singkat` (`.dossier-card`):** 1 kartu `#FCF9F4` ber-border `1px solid var(--rule)` (`radius 14px`) yang merangkum status `• TERSEDIA UNTUK PROYEK`, grid 3 kolom meta (`DOMISILI`, `FOKUS UTAMA`, `STANDAR RILIS`), serta 3 pilar bernomor `01–03`.
+- **`03 / LAYANAN INTI` (`.bento-services-3`):** Grid 3 kolom sejajar pada `>= 1024px` (2 kolom tablet, 1 kolom mobile) di atas latar gelap `Warm Ink` dengan permukaan kartu `rgba(42, 33, 29, 0.65)`.
+- **`Mulai percakapan singkat` (`.contact-quick-card`):** Kartu `#FCF9F4` ringkas tanpa input formulir panjang — langsung menyediakan tautan `Kirim ke WhatsApp ↗` (pesan sapaan terisi otomatis) dan `Draft Email ↗` (`mailto:azrielariawn@gmail.com`).
+
+### 6.4 Template Studi Kasus, Sandbox & Journal (`assets/case-study.css`)
 - Digunakan bersama oleh `projects/{govote,ledgerguard,kronik,starter-kit}.html` dan `journal/mencegah-tagihan-ganda-ledgerguard.html`.
 - Mencakup header gelap tipis `← Semua proyek`, `meta-strip` 4 kolom, TOC sticky 2 kolom, diagram arsitektur SVG, artefak proses asli GOVOTE (`ERD` & `DFD`), kartu keputusan teknis, seksi *Yang gagal dan kubetulkan*, serta 2 sandbox interaktif langsung di browser pada `projects/starter-kit.html` (**SSRF URL Guard Tester** & **Sliding-Window Rate Limiter Tester**).
 
@@ -178,7 +178,7 @@ Agar kanvas terang maupun gelap terasa hidup dan berkarakter tanpa menjadi ramai
 
 - **Target sentuh:** Semua tombol, filter, tautan aksi kartu proyek, menu mobile, dan panah bundar memiliki ukuran minimal `44×44px` (`50px` untuk tombol `Get Started`).
 - **Aksesibilitas:** `.skip-link`, `:focus-visible` `2px solid var(--camel)` (`offset: 3px`), `aria-pressed` pada filter, `aria-expanded` pada drawer mobile, `aria-hidden="true"` pada seluruh ornamen, dan modal yang mengembalikan fokus ke tombol pemicu saat ditutup (`Escape` / klik luar / `✕`).
-- **Media & Cache:** Screenshot proyek disajikan via `<picture>` (WebP prioritas + fallback JPG) dengan atribut `width`/`height` eksplisit (zero CLS), serta query string versi (`?v=20261229b`) pada CSS/JS inti agar pembaruan langsung terbaca di browser HP tanpa tersangkut cache.
+- **Media & Cache:** Screenshot proyek disajikan via `<picture>` (WebP prioritas + fallback JPG) dengan atribut `width`/`height` eksplisit (zero CLS), serta query string versi (`?v=20261229c`) pada CSS/JS inti agar pembaruan langsung terbaca di browser HP tanpa tersangkut cache.
 - **Mode Cetak (`@media print`):** Menyembunyikan header, overlay intro, tombol kembali ke atas, progress bar, dan modal.
 
 ### Larangan Desain (*Anti-AI-Slop Guardrails*)
@@ -192,7 +192,7 @@ Agar kanvas terang maupun gelap terasa hidup dan berkarakter tanpa menjadi ramai
 
 ```text
 portfolio/
-├── index.html                           # Homepage v2.7 (Calm Bromo Intro, 7 seksi, ornamen, modal)
+├── index.html                           # Homepage v2.8 (Calm Bromo Intro, 4 seksi utama, ornamen, modal)
 ├── DESIGN.md                            # Dokumen sistem desain ini
 ├── assets/
 │   ├── tokens.css                       # CSS custom properties (warna, spasi, tipografi, easing)
