@@ -26,8 +26,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,300;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="assets/tokens.css?v=20261229c" />
-  <link rel="stylesheet" href="assets/main.css?v=20261229c" />
+  <link rel="stylesheet" href="assets/tokens.css?v=20261229f" />
+  <link rel="stylesheet" href="assets/main.css?v=20261229f" />
 
   <script>
     (function () {
@@ -107,25 +107,30 @@
         </button>
       </div>
 
-      <!-- Entered Hero Content (Reveals smoothly after clicking Masuk) -->
+      <!-- Entered Hero Content (Reveals smoothly after clicking Get Started) -->
       <div class="hero-content-wrap">
         <div class="container">
           <div class="hero-main-col">
-            <!-- Original Headline Preserved -->
+            <p class="hero-kicker hero-f" style="--d:.55s">
+              <span class="hero-kicker-rule" aria-hidden="true"></span>
+              <span>AZRIEL ARIA WIRATA NUGRAHA &nbsp;/&nbsp; SURABAYA, ID</span>
+            </p>
+
+            <!-- Original Figma Headline -->
             <h1 class="hero-title">
-              <span class="hero-f" style="--d:.65s;display:block;">Web Developer</span>
-              <span class="hero-f" style="--d:.8s;display:block;"><em>&amp; Otomasi Python</em></span>
+              <span class="hero-f" style="--d:.68s;display:block;">Web Developer</span>
+              <span class="hero-f" style="--d:.82s;display:block;"><em>&amp; Otomasi Python</em></span>
             </h1>
 
-            <p class="hero-desc hero-f" style="--d:.95s">
-              Saya Azriel Aria dari Surabaya — merancang produk web yang cepat, antarmuka editorial yang jelas, dan skrip otomasi Python yang teruji sebelum dirilis.
+            <p class="hero-desc hero-f" style="--d:.96s">
+              Saya membantu bisnis lokal dan kreator membangun website yang ringan, merancang antarmuka, dan mengotomatiskan pekerjaan berulang dengan Python.
             </p>
 
             <div class="hero-actions hero-f" style="--d:1.1s">
-              <a href="#proyek" class="btn-ivory">Lihat karya pilihan <span aria-hidden="true">↓</span></a>
-              <a href="#kontak" class="btn-hero-outline">Konsultasi proyek <span aria-hidden="true">↗</span></a>
+              <a href="#kontak" class="btn-ivory">Konsultasi proyek <span aria-hidden="true">↗</span></a>
+              <a href="#proyek" class="btn-hero-link">Lihat karya <span aria-hidden="true">↓</span></a>
               <button id="replayIntroBtn" type="button" class="btn-replay-subtle" aria-label="Putar ulang animasi intro Gunung Bromo">
-                ↺ Putar intro
+                <span aria-hidden="true">↺</span> Putar intro
               </button>
             </div>
           </div>
@@ -185,57 +190,25 @@
           <path d="M126 28H64" stroke="currentColor" stroke-width="0.9" stroke-dasharray="3 4"/>
         </svg>
       </div>
-      <div class="container split-12 about-compact-grid">
-        <div class="bio-col">
-          <div>
-            <span class="sec-kicker">01 / TENTANG SAYA</span>
-            <h2 class="sec-heading">Fokus pada web yang cepat, rapi, dan terbukti bekerja.</h2>
-          </div>
-          <p class="bio-text">
-            Saya menggabungkan rekayasa antarmuka, logika backend yang aman, dan otomasi Python agar bisnis maupun tim produk bisa langsung mengandalkan hasilnya tanpa drama teknis.
-          </p>
-          <div style="display:flex;flex-wrap:wrap;gap:12px;">
-            <a href="https://github.com/AzrielAria" target="_blank" rel="noopener noreferrer" class="btn-outline">GitHub ↗</a>
-            <a href="#kontak" class="btn-crimson">Hubungi saya →</a>
-          </div>
+      <div class="container about-simple">
+        <div class="about-simple-head">
+          <span class="sec-kicker">01 / TENTANG SAYA</span>
+          <h2 class="sec-heading">Tentang saya</h2>
         </div>
 
-        <aside class="dossier-card" aria-label="Ringkasan profil dan kompetensi">
-          <div class="dossier-card-head">
-            <h3>Dossier Singkat</h3>
-            <span class="dossier-status">• TERSEDIA UNTUK PROYEK</span>
+        <div class="about-simple-body">
+          <p class="about-lead">
+            Saya <strong>Azriel Aria Wirata Nugraha</strong>, pengembang web dan mahasiswa Sistem dan Teknologi Informasi di Universitas 17 Agustus 1945 Surabaya.
+          </p>
+          <p class="bio-text">
+            Saya menyukai web yang cepat, tata letak yang rapi, dan antarmuka yang langsung nyaman dipakai di HP maupun desktop. Untuk pekerjaan data yang berulang, saya menggunakan Python agar proses merapikan, membersihkan, dan mengolah data berjalan otomatis.
+          </p>
+          <div class="about-simple-links">
+            <a href="https://github.com/AzrielAria" target="_blank" rel="noopener noreferrer" class="about-text-link">GitHub / AzrielAria <span aria-hidden="true">↗</span></a>
+            <span class="about-sep" aria-hidden="true">·</span>
+            <a href="#kontak" class="about-text-link is-crimson">Hubungi saya <span aria-hidden="true">→</span></a>
           </div>
-
-          <div class="dossier-meta-grid">
-            <div>
-              <span class="dossier-k">DOMISILI</span>
-              <span class="dossier-v">Surabaya, ID</span>
-            </div>
-            <div>
-              <span class="dossier-k">FOKUS UTAMA</span>
-              <span class="dossier-v">Web, UI/UX &amp; Python</span>
-            </div>
-            <div>
-              <span class="dossier-k">STANDAR RILIS</span>
-              <span class="dossier-v">Tes Otomatis &amp; Audit</span>
-            </div>
-          </div>
-
-          <ol class="dossier-pillars">
-            <li>
-              <span class="pillar-num">01</span>
-              <p><strong>Full-Stack Web:</strong> Next.js, TypeScript, dan API yang tahan terhadap duplikasi transaksi.</p>
-            </li>
-            <li>
-              <span class="pillar-num">02</span>
-              <p><strong>UI/UX Editorial:</strong> Sistem desain terstruktur dengan aksesibilitas sentuh minimal 44px.</p>
-            </li>
-            <li>
-              <span class="pillar-num">03</span>
-              <p><strong>Otomasi Python:</strong> Pembersihan data katalog, integrasi alur kerja, dan laporan siap pakai.</p>
-            </li>
-          </ol>
-        </aside>
+        </div>
       </div>
     </section>
 
@@ -710,7 +683,7 @@
   </script>
 
   <!-- Engraved SVG Mount Bromo Sunrise Intro Controller (Zero video/CDN dependency) -->
-  <script defer src="assets/intro-bromo.js?v=20261229c"></script>
+  <script defer src="assets/intro-bromo.js?v=20261229f"></script>
 
   <!-- Single-Loop GSAP + ScrollTrigger + Lenis Smooth Editorial Motion -->
   <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js"></script>
@@ -830,7 +803,7 @@
 
       const ctx = gsap.context(() => {
         const revealTargets = [
-          { sel: '.dossier-card', trig: '#tentang' },
+          { sel: '.about-simple-body', trig: '#tentang' },
           { sel: '.bento-card', trig: '.bento-services' },
           { sel: '.contact-quick-card', trig: '#kontak' }
         ];

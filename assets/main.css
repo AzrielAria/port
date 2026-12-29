@@ -555,15 +555,15 @@ html.intro-locked .hero-stage {
   display: block;
   font-style: italic;
   font-weight: 400;
-  color: #e7bd8e;
+  color: var(--ivory);
 }
 
 .hero-desc {
   margin: 0;
   font-size: clamp(15.5px, 1.4vw, 18px);
   line-height: 1.65;
-  color: rgba(247, 242, 233, 0.94);
-  max-width: 580px;
+  color: rgba(247, 242, 233, 0.92);
+  max-width: 540px;
 }
 
 .hero-pills {
@@ -609,6 +609,25 @@ html.intro-locked .hero-stage {
   transition: background-color 160ms var(--ease), transform 160ms var(--ease);
 }
 .btn-ivory:hover { background: var(--sand); transform: translateY(-1px); }
+
+.btn-hero-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 12px;
+  color: var(--ivory);
+  text-decoration: none;
+  font-size: 14.5px;
+  font-weight: 600;
+  transition: color 160ms var(--ease);
+}
+.btn-hero-link:hover {
+  color: var(--hero-gold);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
 
 .btn-hero-outline {
   display: inline-flex;
@@ -1255,7 +1274,74 @@ html.intro-locked .hero-stage {
 .bio-col { display: flex; flex-direction: column; gap: 20px; }
 .bio-text { margin: 0; font-size: 15.5px; line-height: 1.7; color: var(--muted); max-width: 520px; }
 
-/* Compact Single Dossier Card (01 / TENTANG SAYA) */
+/* Clean Personal Self-Introduction (01 / TENTANG SAYA) */
+.about-simple {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px 48px;
+  align-items: start;
+}
+@media (min-width: 900px) {
+  .about-simple {
+    grid-template-columns: minmax(0, 4.2fr) minmax(0, 7.8fr);
+  }
+}
+.about-simple-body {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-width: 680px;
+}
+.about-lead {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: clamp(18px, 1.7vw, 22px);
+  line-height: 1.52;
+  color: var(--ink);
+  font-weight: 400;
+}
+.about-lead strong {
+  font-weight: 700;
+  color: var(--ink);
+}
+.about-simple-body .bio-text {
+  max-width: 64ch;
+  font-size: 15.5px;
+  line-height: 1.72;
+  color: var(--muted);
+}
+.about-simple-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 14px;
+  padding-top: 6px;
+}
+.about-text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 44px;
+  font-size: 14.5px;
+  font-weight: 600;
+  color: var(--ink);
+  text-decoration: none;
+  transition: color 150ms var(--ease);
+}
+.about-text-link:hover {
+  color: var(--crimson);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.about-text-link.is-crimson {
+  color: var(--crimson);
+}
+.about-sep {
+  color: var(--muted);
+  opacity: 0.6;
+}
+
+/* Compact Single Dossier Card (kept for backwards compatibility) */
 .dossier-card {
   padding: 26px 28px;
   border-radius: 14px;
