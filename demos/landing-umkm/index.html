@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -8,44 +8,49 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <style>
     body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: #FAF8F5; color: #1E1714; }
-    .mono { font-family: 'JetBrains Mono', monospace; }
+    .serif { font-family: 'Newsreader', Georgia, serif; }
+    .mono { font-family: 'JetBrains Mono', monospace; font-variant-numeric: tabular-nums; }
   </style>
 </head>
 <body class="antialiased">
   <!-- Portfolio Return Bar -->
-  <aside class="border-b border-[#E2D8CC] bg-[#EFE9DF] px-4 py-2 text-xs text-[#1E1714] flex items-center justify-between">
-    <a href="../../index.html" class="inline-flex items-center gap-1.5 font-semibold text-[#8E1B2C] hover:underline">
+  <aside class="border-b border-[#E2D8CC] bg-[#EFE9DF] px-4 py-2 text-xs text-[#1E1714] flex flex-wrap items-center justify-between gap-2">
+    <a href="../../index.html#lab" class="inline-flex items-center gap-1.5 font-semibold text-[#8E1B2C] hover:underline">
       <span>&larr; Kembali ke Portofolio Azriel Aria</span>
     </a>
-    <span class="mono text-[10px] bg-[#FAF8F5] px-2 py-0.5 rounded border border-[#E2D8CC]">Contoh Desain Landing Page UMKM</span>
+    <span class="mono text-[11px] bg-[#FAF8F5] px-2.5 py-0.5 rounded border border-[#E2D8CC]">Prototype Interaktif &bull; Kalkulator Pesanan UMKM</span>
   </aside>
 
   <!-- Navbar -->
-  <header class="border-b border-[#E2D8CC] bg-[#FAF8F5]/90 backdrop-blur sticky top-0 z-30">
-    <div class="max-w-4xl mx-auto px-4 h-16 flex items-center justify-between">
+  <header class="border-b border-[#E2D8CC] bg-[#FAF8F5]/95 backdrop-blur sticky top-0 z-30">
+    <div class="max-w-4xl mx-auto px-4 h-16 flex items-center justify-between gap-4">
       <div class="flex items-center gap-2">
         <span class="w-8 h-8 rounded-lg bg-[#8E1B2C] text-[#FAF8F5] flex items-center justify-center font-bold text-sm">KS</span>
         <span class="font-bold text-base tracking-tight text-[#1E1714]">Kopi Seduh Nusantara</span>
       </div>
-      <a href="#pesan" class="px-3.5 py-2 rounded-xl bg-[#8E1B2C] text-[#FAF8F5] font-semibold text-xs hover:bg-[#731422] transition-colors">
-        Pesan Langsung
-      </a>
+      <div class="flex items-center gap-4">
+        <a href="#menu" class="hidden sm:inline text-xs font-semibold text-[#5A4D46] hover:text-[#8E1B2C]">Biji Kopi</a>
+        <a href="#tentang" class="hidden sm:inline text-xs font-semibold text-[#5A4D46] hover:text-[#8E1B2C]">Profil Sangrai</a>
+        <a href="#pesan" class="px-3.5 py-2.5 rounded-xl bg-[#8E1B2C] text-[#FAF8F5] font-semibold text-xs hover:bg-[#731422] transition-colors">
+          Keranjang (<span id="navCartCount">0</span>)
+        </a>
+      </div>
     </div>
   </header>
 
   <main>
     <!-- Hero -->
-    <section class="max-w-4xl mx-auto px-4 pt-12 pb-16 text-center sm:text-left sm:flex items-center justify-between gap-8">
+    <section class="max-w-4xl mx-auto px-4 pt-12 pb-14 text-center sm:text-left sm:flex items-center justify-between gap-8">
       <div class="sm:max-w-lg">
         <span class="mono text-xs font-semibold text-[#8E1B2C] tracking-wide uppercase">Biji Kopi Asli Petani Lokal</span>
-        <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-[#1E1714] mt-2 leading-tight">
+        <h1 class="serif text-3xl sm:text-5xl font-normal tracking-tight text-[#1E1714] mt-2 leading-tight">
           Cita Rasa Kopi Nusantara Segar, Diantar Langsung ke Pintu Anda.
         </h1>
         <p class="text-sm text-[#5A4D46] mt-4 leading-relaxed">
-          Dipanggang mingguan dengan standar artisan untuk menjaga profil rasa terbaik. Cocok untuk seduhan manual rumahan maupun kebutuhan kafe harian Anda.
+          Dipanggang mingguan dengan standar artisan untuk menjaga profil rasa terbaik. Pilih varian dan jumlah di bawah untuk langsung menyusun pesan WhatsApp otomatis.
         </p>
         <div class="mt-6 flex flex-wrap gap-3 justify-center sm:justify-start">
           <a href="#menu" class="px-5 py-3 rounded-xl bg-[#8E1B2C] text-[#FAF8F5] font-bold text-xs hover:bg-[#731422] transition-colors">
@@ -57,75 +62,90 @@
         </div>
       </div>
       <div class="mt-8 sm:mt-0 max-w-[260px] mx-auto sm:max-w-xs w-full bg-[#EFE9DF] border border-[#E2D8CC] rounded-2xl p-5 text-center">
-        <div class="w-20 h-20 mx-auto rounded-full bg-[#8E1B2C]/10 text-[#8E1B2C] flex items-center justify-center mb-3">
-          <svg class="w-10 h-10" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+        <div class="w-16 h-16 mx-auto rounded-full bg-[#8E1B2C]/10 text-[#8E1B2C] flex items-center justify-center mb-3">
+          <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
           </svg>
         </div>
         <p class="font-bold text-sm text-[#1E1714]">Roast on Demand</p>
-        <p class="text-xs text-[#5A4D46] mt-1">Pesanan Anda baru digiling dan dipacking setelah order masuk demi kesegaran aroma.</p>
+        <p class="text-xs text-[#5A4D46] mt-1">Pesanan baru digiling dan dikemas setelah order masuk demi kesegaran aroma maksimal.</p>
       </div>
     </section>
 
-    <!-- Menu List -->
-    <section id="menu" class="border-t border-[#E2D8CC] bg-white py-12">
+    <!-- Menu List with Live Quantity Stepper -->
+    <section id="menu" class="border-t border-[#E2D8CC] bg-white py-12 scroll-mt-16">
       <div class="max-w-4xl mx-auto px-4">
-        <div class="mb-8">
-          <span class="mono text-xs font-semibold text-[#8E1B2C]">PRODUK UNGGULAN</span>
-          <h2 class="text-xl sm:text-2xl font-bold text-[#1E1714] mt-1">Biji Kopi Pilihan Minggu Ini</h2>
+        <div class="mb-8 flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+          <div>
+            <span class="mono text-xs font-semibold text-[#8E1B2C]">PRODUK UNGGULAN</span>
+            <h2 class="serif text-2xl sm:text-3xl text-[#1E1714] mt-1">Biji Kopi Pilihan Minggu Ini</h2>
+          </div>
+          <p class="text-xs text-[#5A4D46]">Gunakan tombol <strong>+</strong> / <strong>&minus;</strong> untuk menghitung total otomatis.</p>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-5">
-          <div class="border border-[#E2D8CC] rounded-2xl p-5 bg-[#FAF8F5] flex flex-col justify-between">
-            <div>
-              <span class="mono text-[10px] px-2 py-0.5 rounded bg-[#C19A6B]/20 text-[#1E1714]">Arabika Single Origin</span>
-              <h3 class="font-bold text-base text-[#1E1714] mt-2">Gayo Wine Process</h3>
-              <p class="text-xs text-[#5A4D46] mt-1">Notes: Berries, fermented grape, dark chocolate sweetness.</p>
-            </div>
-            <div class="mt-5 pt-3 border-t border-[#E2D8CC] flex items-center justify-between">
-              <span class="mono font-bold text-sm text-[#8E1B2C]">Rp 85.000 <span class="text-[10px] text-[#5A4D46] font-normal">/ 250g</span></span>
-              <button onclick="orderItem('Gayo Wine 250g')" class="px-3 py-1.5 rounded-lg bg-[#1E1714] text-[#FAF8F5] text-xs font-medium hover:bg-[#8E1B2C]">Pilih</button>
-            </div>
-          </div>
+        <div id="productGrid" class="grid grid-cols-1 sm:grid-cols-3 gap-5"></div>
+      </div>
+    </section>
 
-          <div class="border border-[#8E1B2C] rounded-2xl p-5 bg-[#FAF8F5] flex flex-col justify-between relative shadow-sm">
-            <span class="absolute -top-2.5 right-4 mono text-[10px] bg-[#8E1B2C] text-white px-2 py-0.5 rounded-full font-bold">Terlaris</span>
-            <div>
-              <span class="mono text-[10px] px-2 py-0.5 rounded bg-[#C19A6B]/20 text-[#1E1714]">House Blend</span>
-              <h3 class="font-bold text-base text-[#1E1714] mt-2">Kopi Susu Espresso Blend</h3>
-              <p class="text-xs text-[#5A4D46] mt-1">Notes: Palm sugar, toasted peanut, thick body crema.</p>
-            </div>
-            <div class="mt-5 pt-3 border-t border-[#E2D8CC] flex items-center justify-between">
-              <span class="mono font-bold text-sm text-[#8E1B2C]">Rp 65.000 <span class="text-[10px] text-[#5A4D46] font-normal">/ 250g</span></span>
-              <button onclick="orderItem('Kopi Susu Blend 250g')" class="px-3 py-1.5 rounded-lg bg-[#8E1B2C] text-[#FAF8F5] text-xs font-medium hover:bg-[#731422]">Pilih</button>
-            </div>
+    <!-- Profil Sangrai (#tentang — Fixed working anchor!) -->
+    <section id="tentang" class="border-t border-[#E2D8CC] bg-[#EFE9DF]/65 py-12 scroll-mt-16">
+      <div class="max-w-4xl mx-auto px-4">
+        <span class="mono text-xs font-semibold text-[#8E1B2C]">PROFIL SANGRAI &amp; MUTU</span>
+        <h2 class="serif text-2xl sm:text-3xl text-[#1E1714] mt-1 mb-6">Tiga Tingkat Sangrai Terukur</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div class="bg-[#FAF8F5] border border-[#E2D8CC] rounded-2xl p-5">
+            <span class="mono text-[11px] font-semibold text-[#8E1B2C]">01 · MEDIUM-LIGHT</span>
+            <h3 class="font-bold text-sm text-[#1E1714] mt-1">Filter &amp; V60</h3>
+            <p class="text-xs text-[#5A4D46] mt-1.5 leading-relaxed">Menonjolkan keasaman buah segar dan aroma bunga, ideal untuk seduh manual pour-over.</p>
           </div>
-
-          <div class="border border-[#E2D8CC] rounded-2xl p-5 bg-[#FAF8F5] flex flex-col justify-between">
-            <div>
-              <span class="mono text-[10px] px-2 py-0.5 rounded bg-[#C19A6B]/20 text-[#1E1714]">Robusta Specialty</span>
-              <h3 class="font-bold text-base text-[#1E1714] mt-2">Dampit Fine Robusta</h3>
-              <p class="text-xs text-[#5A4D46] mt-1">Notes: Cacao nibs, caramel, bold aftertaste tanpa rasa gosong.</p>
-            </div>
-            <div class="mt-5 pt-3 border-t border-[#E2D8CC] flex items-center justify-between">
-              <span class="mono font-bold text-sm text-[#8E1B2C]">Rp 50.000 <span class="text-[10px] text-[#5A4D46] font-normal">/ 250g</span></span>
-              <button onclick="orderItem('Dampit Robusta 250g')" class="px-3 py-1.5 rounded-lg bg-[#1E1714] text-[#FAF8F5] text-xs font-medium hover:bg-[#8E1B2C]">Pilih</button>
-            </div>
+          <div class="bg-[#FAF8F5] border border-[#E2D8CC] rounded-2xl p-5">
+            <span class="mono text-[11px] font-semibold text-[#8E1B2C]">02 · MEDIUM-DARK</span>
+            <h3 class="font-bold text-sm text-[#1E1714] mt-1">Espresso &amp; Kopi Susu</h3>
+            <p class="text-xs text-[#5A4D46] mt-1.5 leading-relaxed">Body tebal dengan karakter gula aren dan cokelat pekat, seimbang saat dipadukan susu.</p>
+          </div>
+          <div class="bg-[#FAF8F5] border border-[#E2D8CC] rounded-2xl p-5">
+            <span class="mono text-[11px] font-semibold text-[#8E1B2C]">03 · BATCH SEGAR</span>
+            <h3 class="font-bold text-sm text-[#1E1714] mt-1">Kemasan One-Way Valve</h3>
+            <p class="text-xs text-[#5A4D46] mt-1.5 leading-relaxed">Setiap kantong 250g mencantumkan tanggal sangrai dan dilengkapi katup pelepas CO₂.</p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Order CTA Box -->
-    <section id="pesan" class="max-w-4xl mx-auto px-4 py-12">
-      <div class="bg-[#1E1714] text-[#FAF8F5] rounded-3xl p-6 sm:p-8 flex flex-col sm:flex-row items-center justify-between gap-6">
-        <div>
-          <h3 class="text-xl font-bold">Siap Pesan untuk Ngopi di Rumah?</h3>
-          <p class="text-xs sm:text-sm text-[#C7B9AE] mt-1">Klik tombol di samping untuk langsung chat ke WhatsApp admin dengan detail pesanan Anda.</p>
+    <!-- Interactive Order Calculator & WhatsApp Message Preview -->
+    <section id="pesan" class="max-w-4xl mx-auto px-4 py-12 scroll-mt-16">
+      <div class="bg-[#1E1714] text-[#FAF8F5] rounded-3xl p-6 sm:p-8 grid grid-cols-1 md:grid-cols-12 gap-6 items-start">
+        <div class="md:col-span-6 space-y-4">
+          <span class="mono text-xs text-[#E5C59F]">KALKULATOR PESANAN OTOMATIS</span>
+          <h3 class="serif text-2xl sm:text-3xl font-normal">Ringkasan Pesanan Anda</h3>
+
+          <div>
+            <label for="grindSelect" class="block mono text-[11px] text-[#E5C59F] mb-1.5">PILIHAN GILINGAN</label>
+            <select id="grindSelect" class="w-full rounded-xl bg-[#2A211D] border border-[#594337] text-[#FAF8F5] text-xs px-3.5 py-2.5 focus:outline-none focus:border-[#E5C59F]">
+              <option value="Biji Utuh (Whole Bean)">Biji Utuh (Whole Bean)</option>
+              <option value="Giling Sedang (V60 / Filter)">Giling Sedang (V60 / Filter)</option>
+              <option value="Giling Halus (Espresso / Tubruk)">Giling Halus (Espresso / Tubruk)</option>
+            </select>
+          </div>
+
+          <div class="border-t border-[#594337] pt-4 flex items-baseline justify-between">
+            <span class="text-xs text-[#C7B9AE]">Total estimasi (<span id="totalQty">0</span> bungkus)</span>
+            <span id="totalPrice" class="mono text-xl font-bold text-[#E5C59F]">Rp 0</span>
+          </div>
         </div>
-        <a id="waOrderBtn" href="https://wa.me/6285163114969?text=Halo%20Kopi%20Seduh%20Nusantara,%20saya%20ingin%20memesan%20biji%20kopi." target="_blank" class="px-6 py-3.5 rounded-xl bg-[#8E1B2C] text-[#FAF8F5] font-bold text-xs sm:text-sm hover:bg-[#731422] transition-colors shrink-0">
-          Chat WhatsApp Admin
-        </a>
+
+        <div class="md:col-span-6 bg-[#2A211D] border border-[#594337] rounded-2xl p-4 space-y-3">
+          <p class="mono text-[11px] text-[#E5C59F]">PRATINJAU PESAN WHATSAPP</p>
+          <pre id="waPreview" class="mono text-xs text-[#FAF8F5]/90 whitespace-pre-wrap leading-relaxed min-h-[96px] m-0"></pre>
+          <div class="flex flex-wrap gap-2 pt-2">
+            <a id="waOrderBtn" href="#" target="_blank" rel="noopener noreferrer" class="flex-1 text-center px-4 py-2.5 rounded-xl bg-[#8E1B2C] text-[#FAF8F5] font-bold text-xs hover:bg-[#731422] transition-colors">
+              Kirim ke WhatsApp &nearr;
+            </a>
+            <button id="copyOrderBtn" type="button" class="px-4 py-2.5 rounded-xl border border-[#594337] text-[#FAF8F5] text-xs font-semibold hover:border-[#E5C59F] transition-colors">
+              Salin Pesan
+            </button>
+          </div>
+        </div>
       </div>
     </section>
   </main>
@@ -135,10 +155,79 @@
   </footer>
 
   <script>
-    function orderItem(itemName) {
-      const msg = encodeURIComponent(`Halo Kopi Seduh Nusantara, saya tertarik memesan ${itemName}. Apakah stok masih tersedia?`);
-      window.open(`https://wa.me/6285163114969?text=${msg}`, '_blank');
+    const PRODUCTS = [
+      { id: 'gayo', badge: 'Arabika Single Origin', name: 'Gayo Wine Process', notes: 'Berries, fermented grape, dark chocolate sweetness.', price: 85000, featured: false },
+      { id: 'blend', badge: 'House Blend', name: 'Kopi Susu Espresso Blend', notes: 'Palm sugar, toasted peanut, thick body crema.', price: 65000, featured: true },
+      { id: 'dampit', badge: 'Robusta Specialty', name: 'Dampit Fine Robusta', notes: 'Cacao nibs, caramel, bold aftertaste tanpa rasa gosong.', price: 50000, featured: false }
+    ];
+    const cart = { gayo: 0, blend: 1, dampit: 0 };
+
+    const fmtRp = (n) => 'Rp ' + n.toLocaleString('id-ID');
+
+    function renderProducts() {
+      const grid = document.getElementById('productGrid');
+      grid.innerHTML = PRODUCTS.map(p => `
+        <div class="border ${p.featured ? 'border-[#8E1B2C] shadow-sm relative' : 'border-[#E2D8CC]'} rounded-2xl p-5 bg-[#FAF8F5] flex flex-col justify-between">
+          ${p.featured ? '<span class="absolute -top-2.5 right-4 mono text-[10px] bg-[#8E1B2C] text-white px-2.5 py-0.5 rounded-full font-bold">Terlaris</span>' : ''}
+          <div>
+            <span class="mono text-[10px] px-2 py-0.5 rounded bg-[#C19A6B]/20 text-[#1E1714]">${p.badge}</span>
+            <h3 class="font-bold text-base text-[#1E1714] mt-2">${p.name}</h3>
+            <p class="text-xs text-[#5A4D46] mt-1">${p.notes}</p>
+          </div>
+          <div class="mt-5 pt-3 border-t border-[#E2D8CC] flex items-center justify-between gap-2">
+            <span class="mono font-bold text-sm text-[#8E1B2C]">${fmtRp(p.price)} <span class="text-[10px] text-[#5A4D46] font-normal">/ 250g</span></span>
+            <div class="inline-flex items-center gap-1.5">
+              <button type="button" onclick="adjustQty('${p.id}', -1)" aria-label="Kurangi ${p.name}" class="w-8 h-8 rounded-lg bg-[#EFE9DF] text-[#1E1714] font-bold text-sm hover:bg-[#D9CBB3]">&minus;</button>
+              <span class="mono text-xs font-bold w-5 text-center">${cart[p.id]}</span>
+              <button type="button" onclick="adjustQty('${p.id}', 1)" aria-label="Tambah ${p.name}" class="w-8 h-8 rounded-lg bg-[#8E1B2C] text-[#FAF8F5] font-bold text-sm hover:bg-[#731422]">+</button>
+            </div>
+          </div>
+        </div>
+      `).join('');
+      updateOrderSummary();
     }
+
+    function updateOrderSummary() {
+      const grind = document.getElementById('grindSelect').value;
+      const lines = [];
+      let totalQty = 0;
+      let totalPrice = 0;
+      PRODUCTS.forEach(p => {
+        const q = cart[p.id];
+        if (q > 0) {
+          totalQty += q;
+          totalPrice += q * p.price;
+          lines.push(`- ${p.name} (250g) x${q} = ${fmtRp(q * p.price)}`);
+        }
+      });
+
+      document.getElementById('navCartCount').textContent = totalQty;
+      document.getElementById('totalQty').textContent = totalQty;
+      document.getElementById('totalPrice').textContent = fmtRp(totalPrice);
+
+      const message = totalQty > 0
+        ? `Halo Kopi Seduh Nusantara,\nSaya ingin memesan:\n${lines.join('\n')}\nGilingan: ${grind}\nTotal estimasi: ${fmtRp(totalPrice)}\nApakah stok tersedia?`
+        : 'Pilih minimal 1 varian biji kopi di atas menggunakan tombol + untuk menyusun pesan otomatis.';
+
+      document.getElementById('waPreview').textContent = message;
+      document.getElementById('waOrderBtn').href = `https://wa.me/6285163114969?text=${encodeURIComponent(totalQty > 0 ? message : 'Halo Kopi Seduh Nusantara, saya ingin memesan biji kopi.')}`;
+    }
+
+    window.adjustQty = function(id, delta) {
+      cart[id] = Math.max(0, (cart[id] || 0) + delta);
+      renderProducts();
+    };
+
+    document.getElementById('grindSelect').addEventListener('change', updateOrderSummary);
+    document.getElementById('copyOrderBtn').addEventListener('click', () => {
+      const text = document.getElementById('waPreview').textContent;
+      if (navigator.clipboard) navigator.clipboard.writeText(text).catch(() => {});
+      const btn = document.getElementById('copyOrderBtn');
+      btn.textContent = 'Tersalin!';
+      setTimeout(() => { btn.textContent = 'Salin Pesan'; }, 1600);
+    });
+
+    renderProducts();
   </script>
 </body>
 </html>

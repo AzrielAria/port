@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Katalog Digital & Sistem Inventaris Ringan — Visual Prototype</title>
+  <title>Katalog Digital &amp; Sistem Inventaris Ringan — Prototype Interaktif</title>
   <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg" />
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -11,53 +11,94 @@
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
   <style>
     body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: #F7F2E9; color: #1E1714; }
-    .mono { font-family: 'JetBrains Mono', monospace; }
+    .mono { font-family: 'JetBrains Mono', monospace; font-variant-numeric: tabular-nums; }
   </style>
 </head>
 <body class="min-h-screen flex flex-col justify-between">
-  <!-- Top Bar -->
   <header class="border-b border-[#D9CBB3] bg-[#FFFDF8] px-4 py-3">
-    <div class="max-w-5xl mx-auto flex items-center justify-between">
-      <a href="../../index.html" class="inline-flex items-center gap-2 text-xs font-semibold text-[#8E1B2C] hover:underline">
+    <div class="max-w-5xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <a href="../../index.html#lab" class="inline-flex items-center gap-2 text-xs font-semibold text-[#8E1B2C] hover:underline">
         <span>&larr; Kembali ke Portofolio</span>
       </a>
-      <span class="mono text-[11px] px-2.5 py-1 rounded bg-[#C19A6B]/20 text-[#1E1714] font-medium">Visual Prototype &bull; Client-Side Data</span>
+      <span class="mono text-[11px] px-2.5 py-1 rounded bg-[#C19A6B]/20 text-[#1E1714] font-medium">Prototype Interaktif &bull; CRUD Lokal + Ekspor CSV</span>
     </div>
   </header>
 
-  <main class="max-w-5xl mx-auto p-4 sm:p-6 w-full flex-1">
-    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 pb-4 border-b border-[#D9CBB3]">
+  <main class="max-w-5xl mx-auto p-4 sm:p-6 w-full flex-1 space-y-6">
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-[#D9CBB3]">
       <div>
         <h1 class="text-2xl sm:text-3xl font-bold tracking-tight text-[#1E1714]">Katalog &amp; Inventaris Ringan UMKM</h1>
-        <p class="text-xs sm:text-sm text-[#5A4D46] mt-1">Simulasi antarmuka pemantauan stok bahan baku dan produk jadi tanpa setup database yang rumit.</p>
+        <p class="text-xs sm:text-sm text-[#5A4D46] mt-1">Tambah item, ubah stok langsung, pantau peringatan barang menipis, dan ekspor rekap CSV aman formula.</p>
       </div>
-      <button id="exportCsvBtn" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#8E1B2C] text-[#F7F2E9] text-xs font-semibold hover:bg-[#731422] transition-colors shrink-0">
-        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
-        </svg>
-        <span>Ekspor Rekap CSV</span>
-      </button>
+      <div class="flex flex-wrap gap-2">
+        <button id="resetDataBtn" type="button" class="px-3.5 py-2.5 rounded-xl border border-[#D9CBB3] bg-[#FFFDF8] text-[#1E1714] text-xs font-semibold hover:border-[#8E1B2C] transition-colors">
+          Reset Contoh
+        </button>
+        <button id="exportCsvBtn" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-[#8E1B2C] text-[#F7F2E9] text-xs font-semibold hover:bg-[#731422] transition-colors shrink-0">
+          <span>Ekspor Rekap CSV</span>
+        </button>
+      </div>
     </div>
 
+    <!-- Live KPI Summary -->
+    <div class="grid grid-cols-3 gap-3">
+      <div class="bg-[#FFFDF8] border border-[#D9CBB3] rounded-2xl p-4">
+        <p class="mono text-[11px] text-[#5A4D46]">TOTAL SKU</p>
+        <p id="kpiTotal" class="mono text-2xl font-bold text-[#1E1714] mt-1">0</p>
+      </div>
+      <div class="bg-[#FFFDF8] border border-[#D9CBB3] rounded-2xl p-4">
+        <p class="mono text-[11px] text-amber-800">STOK TERBATAS</p>
+        <p id="kpiLow" class="mono text-2xl font-bold text-amber-700 mt-1">0</p>
+      </div>
+      <div class="bg-[#FFFDF8] border border-[#D9CBB3] rounded-2xl p-4">
+        <p class="mono text-[11px] text-red-800">STOK HABIS</p>
+        <p id="kpiEmpty" class="mono text-2xl font-bold text-[#8E1B2C] mt-1">0</p>
+      </div>
+    </div>
+
+    <!-- Add New Item Form -->
+    <form id="addItemForm" class="bg-[#FFFDF8] border border-[#D9CBB3] rounded-2xl p-4 grid grid-cols-1 sm:grid-cols-12 gap-3 items-end">
+      <div class="sm:col-span-2">
+        <label for="newSku" class="block mono text-[11px] text-[#5A4D46] mb-1">SKU</label>
+        <input id="newSku" required placeholder="BB-003" class="w-full px-3 py-2 rounded-xl border border-[#D9CBB3] bg-[#F7F2E9] text-xs" />
+      </div>
+      <div class="sm:col-span-4">
+        <label for="newName" class="block mono text-[11px] text-[#5A4D46] mb-1">NAMA BARANG</label>
+        <input id="newName" required placeholder="Susu Oat Barista 1L" class="w-full px-3 py-2 rounded-xl border border-[#D9CBB3] bg-[#F7F2E9] text-xs" />
+      </div>
+      <div class="sm:col-span-2">
+        <label for="newCat" class="block mono text-[11px] text-[#5A4D46] mb-1">KATEGORI</label>
+        <select id="newCat" class="w-full px-3 py-2 rounded-xl border border-[#D9CBB3] bg-[#F7F2E9] text-xs">
+          <option value="Bahan Baku">Bahan Baku</option>
+          <option value="Kemasan">Kemasan</option>
+          <option value="Produk Jadi">Produk Jadi</option>
+        </select>
+      </div>
+      <div class="sm:col-span-2">
+        <label for="newQty" class="block mono text-[11px] text-[#5A4D46] mb-1">STOK AWAL</label>
+        <input id="newQty" type="number" min="0" value="15" required class="w-full px-3 py-2 rounded-xl border border-[#D9CBB3] bg-[#F7F2E9] text-xs mono" />
+      </div>
+      <div class="sm:col-span-2">
+        <button type="submit" class="w-full py-2.5 px-3 rounded-xl bg-[#1E1714] text-[#F7F2E9] text-xs font-semibold hover:bg-[#8E1B2C] transition-colors">
+          + Tambah
+        </button>
+      </div>
+    </form>
+
     <!-- Filter & Search Bar -->
-    <div class="bg-[#FFFDF8] border border-[#D9CBB3] rounded-2xl p-4 mb-6 flex flex-col md:flex-row items-center justify-between gap-4">
+    <div class="bg-[#FFFDF8] border border-[#D9CBB3] rounded-2xl p-4 flex flex-col md:flex-row items-center justify-between gap-4">
       <div class="relative w-full md:w-80">
-        <input
-          type="text"
-          id="searchInput"
-          placeholder="Cari nama barang atau SKU..."
-          class="w-full pl-9 pr-3 py-2 rounded-xl border border-[#D9CBB3] bg-[#F7F2E9] text-xs text-[#1E1714] placeholder-[#5A4D46]/60 focus:outline-none focus:border-[#8E1B2C]"
-        />
-        <svg class="w-4 h-4 text-[#5A4D46] absolute left-3 top-2.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <input type="text" id="searchInput" placeholder="Cari nama barang atau SKU..." class="w-full pl-9 pr-3 py-2.5 rounded-xl border border-[#D9CBB3] bg-[#F7F2E9] text-xs text-[#1E1714] placeholder-[#5A4D46]/60 focus:outline-none focus:border-[#8E1B2C]" />
+        <svg class="w-4 h-4 text-[#5A4D46] absolute left-3 top-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
         </svg>
       </div>
 
       <div class="flex flex-wrap gap-1.5 w-full md:w-auto" id="categoryFilter">
-        <button class="cat-btn active px-3 py-1.5 rounded-lg border border-[#D9CBB3] text-xs font-medium bg-[#8E1B2C] text-[#F7F2E9]" data-cat="all">Semua</button>
-        <button class="cat-btn px-3 py-1.5 rounded-lg border border-[#D9CBB3] text-xs font-medium bg-[#FFFDF8] text-[#5A4D46]" data-cat="Bahan Baku">Bahan Baku</button>
-        <button class="cat-btn px-3 py-1.5 rounded-lg border border-[#D9CBB3] text-xs font-medium bg-[#FFFDF8] text-[#5A4D46]" data-cat="Kemasan">Kemasan</button>
-        <button class="cat-btn px-3 py-1.5 rounded-lg border border-[#D9CBB3] text-xs font-medium bg-[#FFFDF8] text-[#5A4D46]" data-cat="Produk Jadi">Produk Jadi</button>
+        <button type="button" class="cat-btn active px-3.5 py-2 rounded-lg border border-[#D9CBB3] text-xs font-medium bg-[#8E1B2C] text-[#F7F2E9]" data-cat="all">Semua</button>
+        <button type="button" class="cat-btn px-3.5 py-2 rounded-lg border border-[#D9CBB3] text-xs font-medium bg-[#FFFDF8] text-[#5A4D46]" data-cat="Bahan Baku">Bahan Baku</button>
+        <button type="button" class="cat-btn px-3.5 py-2 rounded-lg border border-[#D9CBB3] text-xs font-medium bg-[#FFFDF8] text-[#5A4D46]" data-cat="Kemasan">Kemasan</button>
+        <button type="button" class="cat-btn px-3.5 py-2 rounded-lg border border-[#D9CBB3] text-xs font-medium bg-[#FFFDF8] text-[#5A4D46]" data-cat="Produk Jadi">Produk Jadi</button>
       </div>
     </div>
 
@@ -86,35 +127,40 @@
   </footer>
 
   <script>
-    let inventory = [
+    const INITIAL_ITEMS = [
       { sku: 'BB-001', name: 'Biji Kopi Arabika Gayo (1kg)', category: 'Bahan Baku', qty: 18, min: 10 },
       { sku: 'BB-002', name: 'Biji Kopi Robusta Dampit (1kg)', category: 'Bahan Baku', qty: 6, min: 10 },
       { sku: 'KM-010', name: 'Pouch Standing Foil 250gr', category: 'Kemasan', qty: 150, min: 50 },
       { sku: 'KM-011', name: 'Stiker Segel Label Craft', category: 'Kemasan', qty: 0, min: 40 },
       { sku: 'PJ-101', name: 'Cold Brew Signature 250ml', category: 'Produk Jadi', qty: 24, min: 12 },
-      { sku: 'PJ-102', name: 'Drip Bag Filter Box (Isi 5)', category: 'Produk Jadi', qty: 8, min: 15 },
+      { sku: 'PJ-102', name: 'Drip Bag Filter Box (Isi 5)', category: 'Produk Jadi', qty: 8, min: 15 }
     ];
+    let inventory = INITIAL_ITEMS.map(x => ({ ...x }));
+
+    function safeCsvCell(v) {
+      const s = String(v ?? '').replace(/"/g, '""');
+      return /^[=+\-@]/.test(s) ? `"'${s}"` : `"${s}"`;
+    }
 
     function getStatusBadge(qty, min) {
-      if (qty === 0) {
-        return '<span class="mono px-2 py-0.5 rounded-full text-[10px] font-semibold bg-red-100 text-red-800 border border-red-200">Habis</span>';
-      } else if (qty <= min) {
-        return '<span class="mono px-2 py-0.5 rounded-full text-[10px] font-semibold bg-amber-100 text-amber-800 border border-amber-200">Terbatas</span>';
-      } else {
-        return '<span class="mono px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-100 text-emerald-800 border border-emerald-200">Tersedia</span>';
-      }
+      if (qty === 0) return '<span class="mono px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-red-100 text-red-800 border border-red-200">Habis</span>';
+      if (qty <= min) return '<span class="mono px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-amber-100 text-amber-800 border border-amber-200">Terbatas</span>';
+      return '<span class="mono px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-100 text-emerald-800 border border-emerald-200">Tersedia</span>';
     }
 
     function renderTable() {
+      document.getElementById('kpiTotal').textContent = inventory.length;
+      document.getElementById('kpiLow').textContent = inventory.filter(i => i.qty > 0 && i.qty <= i.min).length;
+      document.getElementById('kpiEmpty').textContent = inventory.filter(i => i.qty === 0).length;
+
       const q = document.getElementById('searchInput').value.toLowerCase();
       const activeCat = document.querySelector('.cat-btn.active').getAttribute('data-cat');
       const tbody = document.getElementById('inventoryBody');
 
-      const filtered = inventory.filter(item => {
-        const matchesQuery = item.name.toLowerCase().includes(q) || item.sku.toLowerCase().includes(q);
-        const matchesCat = activeCat === 'all' || item.category === activeCat;
-        return matchesQuery && matchesCat;
-      });
+      const filtered = inventory.filter(item =>
+        (item.name.toLowerCase().includes(q) || item.sku.toLowerCase().includes(q)) &&
+        (activeCat === 'all' || item.category === activeCat)
+      );
 
       if (!filtered.length) {
         tbody.innerHTML = '<tr><td colspan="6" class="p-6 text-center text-xs text-[#5A4D46]">Tidak ada data barang yang cocok.</td></tr>';
@@ -128,9 +174,9 @@
           <td class="p-3.5 text-[#5A4D46]">${item.category}</td>
           <td class="p-3.5 mono font-semibold text-[#1E1714]">${item.qty} unit</td>
           <td class="p-3.5">${getStatusBadge(item.qty, item.min)}</td>
-          <td class="p-3.5 text-right space-x-1">
-            <button onclick="updateQty('${item.sku}', -1)" class="w-6 h-6 rounded bg-[#EADFCB] text-[#1E1714] font-bold hover:bg-[#D9CBB3]">-</button>
-            <button onclick="updateQty('${item.sku}', 1)" class="w-6 h-6 rounded bg-[#8E1B2C] text-[#F7F2E9] font-bold hover:bg-[#731422]">+</button>
+          <td class="p-3.5 text-right whitespace-nowrap space-x-1.5">
+            <button type="button" onclick="updateQty('${item.sku}', -1)" aria-label="Kurangi stok ${item.name}" class="w-8 h-8 rounded-lg bg-[#EADFCB] text-[#1E1714] font-bold hover:bg-[#D9CBB3]">&minus;</button>
+            <button type="button" onclick="updateQty('${item.sku}', 1)" aria-label="Tambah stok ${item.name}" class="w-8 h-8 rounded-lg bg-[#8E1B2C] text-[#F7F2E9] font-bold hover:bg-[#731422]">+</button>
           </td>
         </tr>
       `).join('');
@@ -143,6 +189,24 @@
         renderTable();
       }
     };
+
+    document.getElementById('addItemForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const sku = document.getElementById('newSku').value.trim().toUpperCase();
+      const name = document.getElementById('newName').value.trim();
+      const category = document.getElementById('newCat').value;
+      const qty = Math.max(0, parseInt(document.getElementById('newQty').value, 10) || 0);
+      if (!sku || !name) return;
+      inventory.unshift({ sku, name, category, qty, min: 10 });
+      e.target.reset();
+      document.getElementById('newQty').value = '15';
+      renderTable();
+    });
+
+    document.getElementById('resetDataBtn').addEventListener('click', () => {
+      inventory = INITIAL_ITEMS.map(x => ({ ...x }));
+      renderTable();
+    });
 
     document.getElementById('searchInput').addEventListener('input', renderTable);
 
@@ -162,14 +226,15 @@
       let csv = 'SKU,Nama Barang,Kategori,Jumlah,Status\n';
       inventory.forEach(i => {
         const status = i.qty === 0 ? 'Habis' : (i.qty <= i.min ? 'Terbatas' : 'Tersedia');
-        csv += `"${i.sku}","${i.name}","${i.category}",${i.qty},"${status}"\n`;
+        csv += `${safeCsvCell(i.sku)},${safeCsvCell(i.name)},${safeCsvCell(i.category)},${i.qty},${safeCsvCell(status)}\n`;
       });
       const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
       const url = URL.createObjectURL(blob);
       const link = document.createElement('a');
-      link.setAttribute('href', url);
-      link.setAttribute('download', `rekap_stok_${Date.now()}.csv`);
+      link.href = url;
+      link.download = `rekap_stok_${Date.now()}.csv`;
       link.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
     });
 
     renderTable();

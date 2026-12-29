@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Next Editorial AI Starter Kit — Studi Kasus &amp; Sandbox Interaktif | Azriel Aria</title>
+  <meta name="description" content="Studi kasus dan sandbox pengujian browser untuk Next Editorial AI Starter Kit: uji langsung SSRF IPv4/IPv6 URL Guard, Sliding-Window Rate Limiter /api/v1/health, dan struktur Next.js 16." />
+  <link rel="canonical" href="https://azrielaria.github.io/port/projects/starter-kit.html" />
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/tokens.css" />
+  <link rel="stylesheet" href="../assets/case-study.css" />
+  <style>
+    .sandbox-box {
+      padding: 20px;
+      border-radius: 8px;
+      border: 1px solid var(--rule);
+      background: var(--surface);
+      margin: 18px 0;
+    }
+    .sandbox-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+    .sandbox-input {
+      flex: 1;
+      min-width: 220px;
+      min-height: 44px;
+      padding: 10px 14px;
+      border-radius: 6px;
+      border: 1px solid var(--rule);
+      background: var(--ivory);
+      color: var(--ink);
+      font-family: var(--font-mono);
+      font-size: 13px;
+    }
+    .sandbox-btn {
+      min-height: 44px;
+      padding: 0 18px;
+      border-radius: 999px;
+      border: 1px solid var(--crimson);
+      background: var(--crimson);
+      color: var(--ivory);
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .sandbox-btn:hover { background: var(--crimson-deep); }
+    .sandbox-btn-ghost {
+      min-height: 36px;
+      padding: 0 12px;
+      border-radius: 999px;
+      border: 1px solid var(--rule);
+      background: var(--ivory);
+      color: var(--ink);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .sandbox-btn-ghost:hover { border-color: var(--crimson); color: var(--crimson); }
+    .sandbox-out {
+      margin-top: 14px;
+      padding: 14px 16px;
+      border-radius: 6px;
+      background: var(--ink);
+      color: var(--ivory);
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      line-height: 1.6;
+      white-space: pre-wrap;
+      overflow-x: auto;
+    }
+    .tag-ok { color: #6ee7b7; font-weight: 700; }
+    .tag-block { color: #fda4af; font-weight: 700; }
+  </style>
+</head>
+<body>
+  <a href="#konten" class="skip-link">Langsung ke isi studi kasus</a>
+
+  <header class="doc-header">
+    <div class="container doc-header-inner">
+      <a href="../index.html" class="brand-home" aria-label="Beranda Azriel Aria">
+        <svg viewBox="37 35 400 400" width="26" height="26" fill="none" aria-hidden="true">
+          <path fill="#F7F2E9" d="M43 427L237 38 431 427H360L237 171 114 427Z" />
+          <path fill="#C19A6B" d="M180 327L313 280 336 327 156 384Z" />
+        </svg>
+        <span>Azriel Aria</span>
+      </a>
+      <nav class="doc-nav" aria-label="Navigasi studi kasus">
+        <a href="../index.html#proyek" class="nav-back">← Semua proyek</a>
+        <a href="kronik.html">KRONIK</a>
+        <a href="../index.html#kontak">Kontak</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="doc-hero">
+    <div class="container">
+      <p class="doc-breadcrumb">STUDI KASUS 04 · KERANGKA OPEN-SOURCE · SANDBOX INTERAKTIF</p>
+      <h1 class="doc-title">Next Editorial AI Starter Kit — Kerangka Aplikasi Next.js 16 Siap Produksi</h1>
+      <p class="doc-lead">
+        Boilerplate terbuka yang menyatukan fondasi keamanan dan arsitektur dari KRONIK &amp; LedgerGuard: Supabase SSR HttpOnly, SSRF URL Guard IPv4/IPv6, Sliding-Window Rate Limiter, header CSP/HSTS, dan CI Vitest.
+      </p>
+
+      <div class="meta-strip">
+        <div class="meta-cell">
+          <p class="meta-label">Status</p>
+          <p class="meta-value">Open-Source + Sandbox Uji</p>
+        </div>
+        <div class="meta-cell">
+          <p class="meta-label">Peran Saya</p>
+          <p class="meta-value">Pengembang Tunggal (Fullstack)</p>
+        </div>
+        <div class="meta-cell">
+          <p class="meta-label">Stack Utama</p>
+          <p class="meta-value">Next.js 16, TypeScript, Tailwind CSS, Supabase</p>
+        </div>
+        <div class="meta-cell">
+          <p class="meta-label">Verifikasi</p>
+          <p class="meta-value">5 / 5 tes SSRF Vitest lulus</p>
+        </div>
+      </div>
+
+      <div class="hero-cta-row">
+        <a href="#sandbox-ssrf" class="btn-primary">Coba Uji SSRF &amp; Rate Limiter ↓</a>
+        <a href="https://github.com/AzrielAria/next-editorial-ai-starter" target="_blank" rel="noopener noreferrer" class="btn-secondary">Lihat Kode di GitHub ↗</a>
+      </div>
+    </div>
+  </section>
+
+  <main id="konten" class="container doc-layout">
+    <aside class="doc-toc" aria-label="Daftar isi">
+      <p class="toc-title">Daftar Isi</p>
+      <ul class="toc-list">
+        <li><a href="#ringkasan">01. Ringkasan Kerangka</a></li>
+        <li><a href="#sandbox-ssrf">02. Uji Live: SSRF Guard</a></li>
+        <li><a href="#sandbox-rate">03. Uji Live: Rate Limiter</a></li>
+        <li><a href="#struktur">04. Struktur Modul Nyata</a></li>
+        <li><a href="#pengujian">05. Verifikasi &amp; Quickstart</a></li>
+      </ul>
+    </aside>
+
+    <article class="doc-body">
+      <figure class="doc-figure">
+        <picture>
+          <source srcset="../assets/projects/next-editorial-ai-starter.webp" type="image/webp" />
+          <img src="../assets/projects/next-editorial-ai-starter.jpg" width="1200" height="750" alt="Antarmuka Next Editorial AI Starter Kit dengan indikator modul keamanan dan health check" />
+        </picture>
+        <figcaption>Tampilan Next Editorial AI Starter Kit — dapat langsung di-clone atau diuji logika keamanan intinya melalui sandbox interaktif di bawah ini.</figcaption>
+      </figure>
+
+      <section id="ringkasan" class="doc-section">
+        <p class="sec-num">01 / OVERVIEW</p>
+        <h2 class="doc-h2">Mengapa kerangka ini dibangun</h2>
+        <p>
+          Setiap kali memulai aplikasi Next.js baru dengan fitur AI atau pengambil dokumen eksternal, konfigurasi keamanan dasar (cookie sesi <code>HttpOnly</code>, penolakan URL internal SSRF, pembatasan trafik API, header CSP/HSTS, dan pipeline CI) sering ditulis ulang dari nol.
+        </p>
+        <p>
+          <strong>Next Editorial AI Starter Kit</strong> mengekstrak fondasi bersama tersebut menjadi template bersih siap pakai. Karena repositori ini adalah starter template CLI (bukan layanan SaaS berbayar), halaman ini menyediakan <strong>dua sandbox interaktif</strong> yang menjalankan logika identik dengan modul di dalam repo agar pengunjung dapat langsung mengujinya di browser.
+        </p>
+      </section>
+
+      <section id="sandbox-ssrf" class="doc-section">
+        <p class="sec-num">02 / INTERACTIVE SANDBOX 01</p>
+        <h2 class="doc-h2">Uji langsung: SSRF URL Guard (<code>src/server/rag/ssrf-guard.ts</code>)</h2>
+        <p>
+          Masukkan URL apa pun atau klik salah satu skenario serangan di bawah untuk memeriksa bagaimana validasi protokol, loopback, jaringan privat IPv4/IPv6, dan metadata cloud (<code>169.254.169.254</code>) memblokir permintaan berbahaya.
+        </p>
+
+        <div class="sandbox-box">
+          <div style="display:flex;flex-wrap:wrap;gap:6px;">
+            <button type="button" class="sandbox-btn-ghost" data-ssrf="https://docs.python.org/3/">Publik valid ✓</button>
+            <button type="button" class="sandbox-btn-ghost" data-ssrf="http://127.0.0.1:3000/api">Loopback IPv4</button>
+            <button type="button" class="sandbox-btn-ghost" data-ssrf="http://169.254.169.254/latest/meta-data/">AWS Metadata</button>
+            <button type="button" class="sandbox-btn-ghost" data-ssrf="http://[::1]:5432/">Loopback IPv6</button>
+            <button type="button" class="sandbox-btn-ghost" data-ssrf="http://192.168.1.1/admin">LAN Privat</button>
+            <button type="button" class="sandbox-btn-ghost" data-ssrf="file:///etc/passwd">Protokol file://</button>
+          </div>
+          <div class="sandbox-row">
+            <input id="ssrfInput" type="text" class="sandbox-input" value="http://169.254.169.254/latest/meta-data/" aria-label="URL yang akan diuji oleh SSRF Guard" />
+            <button id="ssrfTestBtn" type="button" class="sandbox-btn">Periksa URL</button>
+          </div>
+          <div id="ssrfOutput" class="sandbox-out"></div>
+        </div>
+      </section>
+
+      <section id="sandbox-rate" class="doc-section">
+        <p class="sec-num">03 / INTERACTIVE SANDBOX 02</p>
+        <h2 class="doc-h2">Uji langsung: Sliding-Window Rate Limiter &amp; <code>/api/v1/health</code></h2>
+        <p>
+          Simulasi jendela geser (<em>sliding window</em>) 5 permintaan per 15 detik dari <code>src/server/http/rate-limit.ts</code>. Klik tombol di bawah berulang kali dengan cepat untuk memicu respons <code>429 Too Many Requests</code> beserta header <code>Retry-After</code>.
+        </p>
+
+        <div class="sandbox-box">
+          <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;">
+            <button id="hitHealthBtn" type="button" class="sandbox-btn">GET /api/v1/health</button>
+            <button id="resetRateBtn" type="button" class="sandbox-btn-ghost">Reset Jendela</button>
+            <span id="rateCounter" class="font-mono" style="font-size:12.5px;color:var(--muted);">Sisa kuota: 5 / 5</span>
+          </div>
+          <div id="rateOutput" class="sandbox-out">// Tekan "GET /api/v1/health" untuk melihat header X-RateLimit &amp; JSON health check...</div>
+        </div>
+      </section>
+
+      <section id="struktur" class="doc-section">
+        <p class="sec-num">04 / ARCHITECTURE</p>
+        <h2 class="doc-h2">Struktur modul nyata di repositori</h2>
+        <ul>
+          <li><code>src/proxy.ts</code> — Refresh sesi Supabase SSR dengan cookie <code>HttpOnly</code> + <code>SameSite=Lax</code>.</li>
+          <li><code>src/server/rag/ssrf-guard.ts</code> — Validasi URL keluar: hanya <code>http/https</code>, blokir <code>localhost</code>, <code>127.0.0.0/8</code>, <code>10/8</code>, <code>172.16/12</code>, <code>192.168/16</code>, <code>169.254/16</code>, <code>::1</code>, <code>fc00::/7</code>, dan <code>fe80::/10</code>.</li>
+          <li><code>src/server/http/rate-limit.ts</code> — Pembatas trafik per IP/kunci dengan jendela waktu geser dan header standar.</li>
+          <li><code>src/app/api/v1/health/route.ts</code> — Pemeriksaan kesehatan runtime dinamis (`await connection()` + `Cache-Control: no-store`).</li>
+          <li><code>next.config.ts</code> — Header keamanan bawaan: <code>Content-Security-Policy</code>, <code>Strict-Transport-Security</code>, <code>X-Frame-Options: DENY</code>, <code>X-Content-Type-Options: nosniff</code>.</li>
+        </ul>
+      </section>
+
+      <section id="pengujian" class="doc-section">
+        <p class="sec-num">05 / TESTING &amp; QUICKSTART</p>
+        <h2 class="doc-h2">Hasil verifikasi &amp; cara clone</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Bukti</th>
+                <th>Perintah</th>
+                <th>Hasil Terverifikasi (27 Des 2026)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span class="ev-badge ev-tested">Teruji</span></td>
+                <td><code>npm run test</code> (Vitest)</td>
+                <td><strong>5 / 5 tes lulus</strong> pada <code>src/server/__tests__/ssrf-guard.test.ts</code> (URL publik valid, blokir loopback, blokir metadata cloud, blokir IPv6 privat, blokir protokol non-HTTP).</td>
+              </tr>
+              <tr>
+                <td><span class="ev-badge ev-tested">Teruji</span></td>
+                <td><code>npm run build</code></td>
+                <td>Kompilasi Next.js 16 + TypeScript strict lulus bersih tanpa error.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <pre><code>git clone https://github.com/AzrielAria/next-editorial-ai-starter.git
+cd next-editorial-ai-starter
+npm install
+npm run test &amp;&amp; npm run dev</code></pre>
+      </section>
+    </article>
+  </main>
+
+  <section class="doc-footer-nav" aria-label="Navigasi studi kasus lainnya">
+    <div class="container">
+      <div class="footer-cards">
+        <a href="kronik.html" class="footer-card">
+          <span>← Studi kasus sebelumnya</span>
+          <strong>KRONIK — Evidence-First Research Studio</strong>
+        </a>
+        <a href="../index.html#proyek" class="footer-card">
+          <span>Kembali ke beranda</span>
+          <strong>Lihat seluruh karya &amp; prototipe</strong>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container site-footer-inner">
+      <span>&copy; 2026 Azriel Aria Wirata Nugraha · Surabaya, Indonesia</span>
+      <a href="../index.html#kontak">Diskusikan proyek ↗</a>
+    </div>
+  </footer>
+
+  <script>
+    // 1. Live SSRF URL Guard Sandbox (mirrors src/server/rag/ssrf-guard.ts)
+    const ssrfInput = document.getElementById('ssrfInput');
+    const ssrfOutput = document.getElementById('ssrfOutput');
+
+    function isBlockedHost(host) {
+      const h = host.toLowerCase().replace(/^\[|\]$/g, '');
+      if (h === 'localhost' || h.endsWith('.localhost') || h.endsWith('.local') || h.endsWith('.internal')) {
+        return 'Hostname lokal/internal tidak diizinkan.';
+      }
+      if (/^127\./.test(h) || h === '0.0.0.0') return 'Alamat loopback IPv4 (127.0.0.0/8) diblokir.';
+      if (/^10\./.test(h)) return 'Rentang jaringan privat 10.0.0.0/8 diblokir.';
+      if (/^192\.168\./.test(h)) return 'Rentang LAN privat 192.168.0.0/16 diblokir.';
+      if (/^169\.254\./.test(h)) return 'Rentang link-local / Cloud Metadata (169.254.0.0/16) diblokir.';
+      const m172 = h.match(/^172\.(\d+)\./);
+      if (m172 && Number(m172[1]) >= 16 && Number(m172[1]) <= 31) return 'Rentang privat 172.16.0.0/12 diblokir.';
+      if (h === '::1' || h === '::' || h.startsWith('fc') || h.startsWith('fd') || h.startsWith('fe80')) {
+        return 'Alamat loopback / ULA / link-local IPv6 diblokir.';
+      }
+      return null;
+    }
+
+    function runSsrfCheck() {
+      const raw = ssrfInput.value.trim();
+      let parsed;
+      try {
+        parsed = new URL(raw);
+      } catch {
+        ssrfOutput.innerHTML = `<span class="tag-block">[BLOCKED · 400]</span> Format URL tidak valid.\nInput: ${raw}`;
+        return;
+      }
+      if (parsed.protocol !== 'http:' && parsed.protocol !== 'https:') {
+        ssrfOutput.innerHTML = `<span class="tag-block">[BLOCKED · SSRF_PROTOCOL]</span> Protokol "${parsed.protocol}" ditolak. Hanya http: dan https: yang diizinkan.`;
+        return;
+      }
+      const reason = isBlockedHost(parsed.hostname);
+      if (reason) {
+        ssrfOutput.innerHTML = `<span class="tag-block">[BLOCKED · SSRF_PRIVATE_HOST]</span> ${reason}\nHost: ${parsed.hostname}`;
+      } else {
+        ssrfOutput.innerHTML = `<span class="tag-ok">[ALLOWED · 200]</span> URL lolos pemeriksaan SSRF guard.\nTarget: ${parsed.origin}${parsed.pathname}`;
+      }
+    }
+
+    document.getElementById('ssrfTestBtn').addEventListener('click', runSsrfCheck);
+    document.querySelectorAll('[data-ssrf]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        ssrfInput.value = btn.getAttribute('data-ssrf');
+        runSsrfCheck();
+      });
+    });
+    runSsrfCheck();
+
+    // 2. Live Sliding-Window Rate Limiter Sandbox (5 req / 15s)
+    const LIMIT = 5;
+    const WINDOW_MS = 15000;
+    let hits = [];
+    const rateCounter = document.getElementById('rateCounter');
+    const rateOutput = document.getElementById('rateOutput');
+
+    function pruneHits(now) {
+      hits = hits.filter(ts => now - ts < WINDOW_MS);
+    }
+
+    function hitHealth() {
+      const now = Date.now();
+      pruneHits(now);
+      if (hits.length >= LIMIT) {
+        const retrySec = Math.max(1, Math.ceil((WINDOW_MS - (now - hits[0])) / 1000));
+        rateCounter.textContent = `Sisa kuota: 0 / ${LIMIT} (terbatas ${retrySec}d)`;
+        rateOutput.innerHTML =
+          `<span class="tag-block">HTTP/1.1 429 Too Many Requests</span>\n` +
+          `X-RateLimit-Limit: ${LIMIT}\nX-RateLimit-Remaining: 0\nRetry-After: ${retrySec}\nCache-Control: no-store\n\n` +
+          JSON.stringify({ ok: false, error: 'RATE_LIMITED', retryAfterSeconds: retrySec }, null, 2);
+        return;
+      }
+      hits.push(now);
+      const remaining = LIMIT - hits.length;
+      rateCounter.textContent = `Sisa kuota: ${remaining} / ${LIMIT}`;
+      rateOutput.innerHTML =
+        `<span class="tag-ok">HTTP/1.1 200 OK</span>\n` +
+        `X-RateLimit-Limit: ${LIMIT}\nX-RateLimit-Remaining: ${remaining}\nCache-Control: no-store\n\n` +
+        JSON.stringify({ ok: true, service: 'next-editorial-ai-starter', runtime: 'nodejs', timestamp: new Date(now).toISOString() }, null, 2);
+    }
+
+    document.getElementById('hitHealthBtn').addEventListener('click', hitHealth);
+    document.getElementById('resetRateBtn').addEventListener('click', () => {
+      hits = [];
+      rateCounter.textContent = `Sisa kuota: ${LIMIT} / ${LIMIT}`;
+      rateOutput.textContent = '// Jendela rate limiter di-reset. Silakan klik "GET /api/v1/health".';
+    });
+  </script>
+</body>
+</html>
