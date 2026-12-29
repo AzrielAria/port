@@ -655,10 +655,131 @@ html.intro-locked .hero-stage {
 }
 @media (min-width: 1024px) { .sec-pad { padding-block: 84px; } }
 
-.band-ivory { background: var(--ivory); color: var(--ink); border-bottom: 1px solid var(--rule); }
-.band-sand { background: var(--sand); color: var(--ink); border-bottom: 1px solid var(--rule); }
-.band-ink { background: var(--ink); color: var(--ivory); border-bottom: 1px solid var(--rule-ink); }
-.band-crimson { background: var(--crimson); color: var(--ivory); }
+.band-ivory {
+  background-color: var(--ivory);
+  background-image: radial-gradient(rgba(142, 27, 44, 0.065) 1px, transparent 1px);
+  background-size: 28px 28px;
+  color: var(--ink);
+  border-bottom: 1px solid var(--rule);
+}
+.band-sand {
+  background-color: var(--sand);
+  background-image: radial-gradient(rgba(30, 23, 20, 0.055) 1px, transparent 1px);
+  background-size: 28px 28px;
+  color: var(--ink);
+  border-bottom: 1px solid var(--rule);
+}
+.band-ink {
+  background-color: var(--ink);
+  background-image: radial-gradient(rgba(193, 154, 107, 0.08) 1px, transparent 1px);
+  background-size: 32px 32px;
+  color: var(--ivory);
+  border-bottom: 1px solid var(--rule-ink);
+}
+.band-crimson {
+  background-color: var(--crimson);
+  background-image: radial-gradient(rgba(247, 242, 233, 0.075) 1px, transparent 1px);
+  background-size: 30px 30px;
+  color: var(--ivory);
+}
+
+/* Editorial Woodcut & Archival Ornaments (never clip sticky ancestors) */
+.sec-pad > .container {
+  position: relative;
+  z-index: 2;
+}
+.ornament-layer {
+  position: absolute;
+  inset: 0;
+  overflow: clip;
+  pointer-events: none;
+  z-index: 0;
+  user-select: none;
+}
+.ornament-svg {
+  position: absolute;
+  display: block;
+  pointer-events: none;
+}
+/* Desktop archival margin rails so wide screens feel framed, not empty */
+@media (min-width: 1360px) {
+  .sec-pad::before,
+  .sec-pad::after {
+    content: '';
+    position: absolute;
+    top: 28px;
+    bottom: 28px;
+    width: 1px;
+    pointer-events: none;
+    z-index: 1;
+    background: linear-gradient(180deg, transparent, rgba(193, 154, 107, 0.28) 12%, rgba(193, 154, 107, 0.28) 88%, transparent);
+  }
+  .sec-pad::before { left: max(18px, calc((100% - 1344px) / 2)); }
+  .sec-pad::after { right: max(18px, calc((100% - 1344px) / 2)); }
+  .band-ink::before,
+  .band-ink::after {
+    background: linear-gradient(180deg, transparent, rgba(193, 154, 107, 0.18) 12%, rgba(193, 154, 107, 0.18) 88%, transparent);
+  }
+  .band-crimson::before,
+  .band-crimson::after {
+    background: linear-gradient(180deg, transparent, rgba(247, 242, 233, 0.18) 12%, rgba(247, 242, 233, 0.18) 88%, transparent);
+  }
+}
+
+/* Band-seam diamond medallion ornament */
+.band-medallion {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 4;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  border: 1px solid var(--rule);
+  background: var(--ivory);
+  color: var(--camel);
+  pointer-events: none;
+}
+.band-sand > .band-medallion { background: var(--sand); color: var(--crimson); }
+.band-ink > .band-medallion { background: var(--ink); border-color: var(--rule-ink); color: var(--camel-gold); }
+.band-crimson > .band-medallion { background: var(--crimson); border-color: rgba(247, 242, 233, 0.28); color: var(--hero-gold); }
+
+/* Archival corner registration ticks inside ornament layer */
+.orn-tick {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  border-color: rgba(193, 154, 107, 0.45);
+  border-style: solid;
+  border-width: 0;
+}
+.orn-tick.tl { top: 20px; left: 20px; border-top-width: 1px; border-left-width: 1px; }
+.orn-tick.tr { top: 20px; right: 20px; border-top-width: 1px; border-right-width: 1px; }
+.orn-tick.bl { bottom: 20px; left: 20px; border-bottom-width: 1px; border-left-width: 1px; }
+.orn-tick.br { bottom: 20px; right: 20px; border-bottom-width: 1px; border-right-width: 1px; }
+.band-crimson .orn-tick { border-color: rgba(247, 242, 233, 0.28); }
+.band-ink .orn-tick { border-color: rgba(193, 154, 107, 0.3); }
+
+/* Specific engraving placements (gentle opacity, mobile-safe) */
+.orn-sunburst { top: -28px; right: -48px; width: clamp(220px, 28vw, 380px); height: auto; opacity: 0.16; color: var(--camel); }
+.orn-cloud-bl { bottom: 16px; left: -36px; width: clamp(200px, 24vw, 340px); height: auto; opacity: 0.13; color: var(--crimson); }
+.orn-cloud-tr { top: 18px; right: -28px; width: clamp(240px, 30vw, 420px); height: auto; opacity: 0.16; color: var(--camel-gold); }
+.orn-ridge-bl { bottom: -10px; left: -24px; width: clamp(280px, 36vw, 520px); height: auto; opacity: 0.12; color: var(--camel-gold); }
+.orn-ridge-tr { top: 12px; right: -20px; width: clamp(260px, 34vw, 480px); height: auto; opacity: 0.14; color: var(--camel); }
+.orn-seal-bl { bottom: 20px; left: -34px; width: clamp(200px, 22vw, 300px); height: auto; opacity: 0.12; color: var(--crimson); }
+.orn-filigree-tr { top: 24px; right: 16px; width: clamp(130px, 16vw, 220px); height: auto; opacity: 0.16; color: var(--camel); }
+.orn-lab-tr { top: 14px; right: -20px; width: clamp(200px, 26vw, 340px); height: auto; opacity: 0.14; color: var(--camel); }
+.orn-faq-bl { bottom: 18px; left: 24px; width: clamp(180px, 24vw, 320px); height: auto; opacity: 0.14; color: var(--crimson); }
+.orn-contact-bg { bottom: -18px; left: -40px; width: clamp(340px, 48vw, 720px); height: auto; opacity: 0.13; color: var(--ivory); }
+.orn-contact-tr { top: -32px; right: -32px; width: clamp(200px, 26vw, 360px); height: auto; opacity: 0.15; color: var(--hero-gold); }
+@media (max-width: 767px) {
+  .orn-tick { display: none; }
+  .orn-faq-bl, .orn-seal-bl { opacity: 0.08; }
+}
 
 .sec-header {
   display: flex;
@@ -707,7 +828,7 @@ html.intro-locked .hero-stage {
 .band-ink .sec-sub { color: var(--sand); }
 
 /* ==========================================================================
- * 01 / PROYEK — Karya pilihan (2x2 Soft Editorial Mat Frames)
+ * 01 / PROYEK — Karya pilihan (Stacking Sticky Editorial Colored Sheets)
  * ========================================================================== */
 .filter-row {
   display: flex;
@@ -735,56 +856,84 @@ html.intro-locked .hero-stage {
   color: var(--ivory);
 }
 
-.featured-grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 32px;
-}
-@media (min-width: 768px) {
-  .featured-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+#featuredGrid.featured-grid {
+  display: block;
 }
 
-.work-card {
+#featuredGrid .work-card {
+  --bg: #731422;
+  --fg: #F7F2E9;
+  --sheet-rule: rgba(247, 242, 233, 0.24);
+  --sheet-border: rgba(247, 242, 233, 0.14);
+  position: relative;
+  background: var(--bg);
+  color: var(--fg);
+  border: 1px solid var(--sheet-border);
+  border-radius: 16px;
+  overflow: hidden;
+  margin-bottom: 28px;
+  padding: 24px;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  gap: 16px;
+  gap: 18px;
   min-width: 0;
+  box-shadow: 0 14px 36px -14px rgba(30, 23, 20, 0.26);
 }
-.work-card-top {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
+#featuredGrid .work-card:last-child {
+  margin-bottom: 0;
+}
+#featuredGrid .work-card:nth-child(4n+2) {
+  --bg: #1E1714;
+  --fg: #F7F2E9;
+  --sheet-rule: rgba(247, 242, 233, 0.22);
+  --sheet-border: rgba(193, 154, 107, 0.22);
+}
+#featuredGrid .work-card:nth-child(4n+3) {
+  --bg: #C19A6B;
+  --fg: #1E1714;
+  --sheet-rule: rgba(30, 23, 20, 0.22);
+  --sheet-border: rgba(30, 23, 20, 0.14);
+}
+#featuredGrid .work-card:nth-child(4n) {
+  --bg: #EFE8DA;
+  --fg: #1E1714;
+  --sheet-rule: rgba(30, 23, 20, 0.2);
+  --sheet-border: rgba(30, 23, 20, 0.16);
 }
 
-.mat-frame {
+#featuredGrid .work-card-top {
+  display: contents;
+}
+
+#featuredGrid :is(.work-title, .work-stack, .work-desc, .work-evidence, .work-links a, .work-links button, .circle-arrow) {
+  color: inherit;
+}
+
+#featuredGrid .mat-frame {
   position: relative;
   display: block;
   width: 100%;
-  padding: 20px;
-  border-radius: 12px;
-  border: 1px solid var(--rule);
+  background: none;
+  border: 0;
+  padding: 0;
+  border-radius: 0;
+  order: -1;
   cursor: pointer;
-  transition: transform 200ms var(--ease), background-color 200ms var(--ease), border-color 200ms var(--ease);
 }
-.mat-frame:hover { transform: translateY(-2px); }
-.mat-frame:hover .shot-img { transform: scale(1.015); }
-.mat-govote { background: var(--mat-govote); border-color: var(--mat-govote-border); }
-.mat-govote:hover { background: rgba(193, 154, 107, 0.2); border-color: rgba(193, 154, 107, 0.4); }
-.mat-ledger { background: var(--mat-ledger); border-color: var(--mat-ledger-border); }
-.mat-ledger:hover { background: rgba(168, 138, 102, 0.17); border-color: rgba(168, 138, 102, 0.36); }
-.mat-kronik { background: var(--mat-kronik); border-color: var(--mat-kronik-border); }
-.mat-kronik:hover { background: rgba(142, 27, 44, 0.12); border-color: rgba(142, 27, 44, 0.3); }
-.mat-starter { background: var(--mat-starter); border-color: var(--mat-starter-border); }
-.mat-starter:hover { background: rgba(30, 23, 20, 0.1); border-color: rgba(30, 23, 20, 0.25); }
+#featuredGrid .mat-frame:hover {
+  transform: none;
+}
+#featuredGrid .mat-frame:hover .shot-img {
+  transform: scale(1.018);
+}
 
 .shot-wrap {
   width: 100%;
   aspect-ratio: 16 / 10;
-  border-radius: 6px;
+  border-radius: 10px;
   overflow: hidden;
   background: #FFFFFF;
-  box-shadow: 0 12px 28px -8px rgba(30, 23, 20, 0.16), 0 0 0 1px rgba(30, 23, 20, 0.06);
+  box-shadow: 0 14px 32px -10px rgba(18, 12, 10, 0.34), 0 0 0 1px rgba(30, 23, 20, 0.08);
 }
 .shot-wrap picture { display: block; width: 100%; height: 100%; }
 .shot-img {
@@ -793,7 +942,7 @@ html.intro-locked .hero-stage {
   object-fit: cover;
   object-position: top center;
   display: block;
-  transition: transform 240ms var(--ease);
+  transition: transform 260ms var(--ease);
 }
 
 .work-head {
@@ -802,20 +951,20 @@ html.intro-locked .hero-stage {
   justify-content: space-between;
   gap: 14px;
 }
-.work-title {
+#featuredGrid .work-title {
   margin: 0;
-  font-size: 24px;
-  font-weight: 700;
-  line-height: 1.25;
-  letter-spacing: -0.02em;
-  color: var(--ink);
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: clamp(32px, 4.1vw, 56px);
+  line-height: 1.03;
+  letter-spacing: -0.025em;
 }
 .work-stack {
-  margin: 4px 0 0;
+  margin: 8px 0 0;
   font-family: var(--font-mono);
   font-size: 12px;
   letter-spacing: 0.04em;
-  color: var(--crimson);
+  opacity: 0.8;
 }
 .circle-arrow {
   display: inline-flex;
@@ -831,20 +980,31 @@ html.intro-locked .hero-stage {
   font-size: 18px;
   flex-shrink: 0;
   cursor: pointer;
-  transition: border-color 150ms var(--ease), color 150ms var(--ease), background-color 150ms var(--ease);
+  transition: border-color 150ms var(--ease), color 150ms var(--ease), background-color 150ms var(--ease), transform 150ms var(--ease);
 }
 .circle-arrow:hover { border-color: var(--crimson); color: var(--crimson); }
+#featuredGrid .circle-arrow {
+  border-color: currentColor;
+  background: transparent;
+}
+#featuredGrid .circle-arrow:hover {
+  background: var(--fg);
+  color: var(--bg);
+  border-color: var(--fg);
+  transform: translate(1px, -1px);
+}
 
 .work-desc {
   margin: 0;
-  font-size: 15px;
+  font-size: 15.5px;
   line-height: 1.66;
-  color: var(--muted);
+  opacity: 0.92;
+  text-wrap: pretty;
 }
 
 .work-footer {
-  padding-top: 14px;
-  border-top: 1px solid var(--rule);
+  padding-top: 16px;
+  border-top: 1px solid var(--sheet-rule);
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -855,29 +1015,60 @@ html.intro-locked .hero-stage {
   font-family: var(--font-mono);
   font-size: 12px;
   font-variant-numeric: tabular-nums;
-  color: var(--ink);
+  opacity: 0.86;
 }
 .work-links {
   display: inline-flex;
   align-items: center;
-  gap: 16px;
+  flex-wrap: wrap;
+  gap: 4px 16px;
 }
 .work-links a,
 .work-links button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   border: 0;
   background: none;
   padding: 0;
   font-family: var(--font-sans);
   font-size: 14px;
   font-weight: 600;
-  color: var(--crimson);
   text-decoration: none;
   cursor: pointer;
 }
 .work-links a:hover,
-.work-links button:hover { text-decoration: underline; text-underline-offset: 3px; }
-.work-links .link-muted { color: var(--muted); }
-.work-links .link-muted:hover { color: var(--ink); }
+.work-links button:hover { text-decoration: underline; text-underline-offset: 4px; }
+#featuredGrid .work-links .link-muted { opacity: 0.78; }
+#featuredGrid .work-links .link-muted:hover { opacity: 1; }
+
+@media (min-width: 900px) {
+  #featuredGrid .work-card {
+    position: sticky;
+    top: 78px;
+    min-height: clamp(470px, calc(100svh - 148px), 600px);
+    margin-bottom: 9vh;
+    padding: 40px 0 0 44px;
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    grid-template-rows: auto auto 1fr;
+    column-gap: 44px;
+    row-gap: 16px;
+    box-shadow: 0 -14px 36px rgba(30, 23, 20, 0.24);
+  }
+  #featuredGrid .work-card:nth-child(4n+2) { top: 90px; }
+  #featuredGrid .work-card:nth-child(4n+3) { top: 102px; }
+  #featuredGrid .work-card:nth-child(4n) { top: 114px; }
+  #featuredGrid .work-card:last-child { margin-bottom: 0; }
+  #featuredGrid .work-head { grid-area: 1 / 1; }
+  #featuredGrid .work-desc { grid-area: 2 / 1; font-size: 16.5px; }
+  #featuredGrid .work-footer { grid-area: 3 / 1; align-self: end; padding-bottom: 32px; }
+  #featuredGrid .mat-frame { grid-area: 1 / 2 / 4 / 3; align-self: end; order: 0; }
+  #featuredGrid .shot-wrap {
+    border-radius: 12px 0 0 0;
+    box-shadow: -10px -10px 30px rgba(18, 12, 10, 0.28), 0 0 0 1px rgba(255, 255, 255, 0.14);
+  }
+}
 
 /* ==========================================================================
  * 02 / LAYANAN — 2x2 Dark Warm Ink Bento Grid
