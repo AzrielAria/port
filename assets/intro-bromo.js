@@ -205,7 +205,10 @@
     document.body.style.overflow = '';
     if (window.__lenis) window.__lenis.start();
     if (window.ScrollTrigger) {
-      setTimeout(() => window.ScrollTrigger && window.ScrollTrigger.refresh(), immediate ? 50 : 650);
+      setTimeout(() => window.ScrollTrigger && window.ScrollTrigger.refresh(), immediate ? 60 : 650);
+      if (!immediate) {
+        setTimeout(() => window.ScrollTrigger && window.ScrollTrigger.refresh(), 1650);
+      }
     }
   }
 

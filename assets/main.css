@@ -630,12 +630,26 @@ html.intro-locked .hero-stage {
   .evidence-cell:first-child { padding-left: 0; border-left: 0; }
   .evidence-cell:last-child { padding-right: 0; }
 }
+.evidence-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  color: rgba(231, 189, 142, 0.85);
+}
+.evidence-tag::before {
+  content: '◇';
+  color: var(--camel-gold);
+  font-size: 10px;
+}
 .evidence-val {
   font-family: var(--font-serif);
   font-size: clamp(1.5rem, 2.2vw, 1.85rem);
   line-height: 1.2;
   letter-spacing: -0.02em;
-  color: var(--camel-gold);
+  color: var(--ivory);
   font-variant-numeric: tabular-nums;
 }
 .evidence-lbl {
@@ -867,16 +881,17 @@ html.intro-locked .hero-stage {
   --sheet-border: rgba(247, 242, 233, 0.14);
   position: -webkit-sticky;
   position: sticky;
-  top: 72px;
+  top: 70px;
   z-index: 1;
+  transform-origin: center top;
   background: var(--bg);
   color: var(--fg);
   border: 1px solid var(--sheet-border);
   border-radius: 16px;
   overflow: hidden;
-  margin-bottom: 7vh;
+  margin-bottom: 10vh;
   padding: 18px;
-  min-height: 516px;
+  min-height: 484px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -892,7 +907,7 @@ html.intro-locked .hero-stage {
   --fg: #F7F2E9;
   --sheet-rule: rgba(247, 242, 233, 0.22);
   --sheet-border: rgba(193, 154, 107, 0.22);
-  top: 82px;
+  top: 80px;
   z-index: 2;
 }
 #featuredGrid .work-card:nth-child(4n+3) {
@@ -900,7 +915,7 @@ html.intro-locked .hero-stage {
   --fg: #1E1714;
   --sheet-rule: rgba(30, 23, 20, 0.22);
   --sheet-border: rgba(30, 23, 20, 0.14);
-  top: 92px;
+  top: 90px;
   z-index: 3;
 }
 #featuredGrid .work-card:nth-child(4n) {
@@ -908,7 +923,7 @@ html.intro-locked .hero-stage {
   --fg: #1E1714;
   --sheet-rule: rgba(30, 23, 20, 0.2);
   --sheet-border: rgba(30, 23, 20, 0.16);
-  top: 102px;
+  top: 100px;
   z-index: 4;
 }
 
@@ -1259,7 +1274,7 @@ html.intro-locked .hero-stage {
 .journal-spotlight {
   padding: 28px 32px;
   border-radius: 12px;
-  background: var(--sand);
+  background: var(--surface);
   border: 1px solid var(--rule);
   display: flex;
   flex-direction: column;
