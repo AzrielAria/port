@@ -865,19 +865,24 @@ html.intro-locked .hero-stage {
   --fg: #F7F2E9;
   --sheet-rule: rgba(247, 242, 233, 0.24);
   --sheet-border: rgba(247, 242, 233, 0.14);
-  position: relative;
+  position: -webkit-sticky;
+  position: sticky;
+  top: 72px;
+  z-index: 1;
   background: var(--bg);
   color: var(--fg);
   border: 1px solid var(--sheet-border);
   border-radius: 16px;
   overflow: hidden;
-  margin-bottom: 28px;
-  padding: 24px;
+  margin-bottom: 7vh;
+  padding: 18px;
+  min-height: 516px;
   display: flex;
   flex-direction: column;
-  gap: 18px;
+  justify-content: space-between;
+  gap: 12px;
   min-width: 0;
-  box-shadow: 0 14px 36px -14px rgba(30, 23, 20, 0.26);
+  box-shadow: 0 -10px 28px rgba(30, 23, 20, 0.22);
 }
 #featuredGrid .work-card:last-child {
   margin-bottom: 0;
@@ -887,18 +892,24 @@ html.intro-locked .hero-stage {
   --fg: #F7F2E9;
   --sheet-rule: rgba(247, 242, 233, 0.22);
   --sheet-border: rgba(193, 154, 107, 0.22);
+  top: 82px;
+  z-index: 2;
 }
 #featuredGrid .work-card:nth-child(4n+3) {
   --bg: #C19A6B;
   --fg: #1E1714;
   --sheet-rule: rgba(30, 23, 20, 0.22);
   --sheet-border: rgba(30, 23, 20, 0.14);
+  top: 92px;
+  z-index: 3;
 }
 #featuredGrid .work-card:nth-child(4n) {
   --bg: #EFE8DA;
   --fg: #1E1714;
   --sheet-rule: rgba(30, 23, 20, 0.2);
   --sheet-border: rgba(30, 23, 20, 0.16);
+  top: 102px;
+  z-index: 4;
 }
 
 #featuredGrid .work-card-top {
@@ -955,12 +966,12 @@ html.intro-locked .hero-stage {
   margin: 0;
   font-family: var(--font-serif);
   font-weight: 400;
-  font-size: clamp(32px, 4.1vw, 56px);
-  line-height: 1.03;
+  font-size: clamp(26px, 4.1vw, 56px);
+  line-height: 1.05;
   letter-spacing: -0.025em;
 }
 .work-stack {
-  margin: 8px 0 0;
+  margin: 6px 0 0;
   font-family: var(--font-mono);
   font-size: 12px;
   letter-spacing: 0.04em;
@@ -996,20 +1007,20 @@ html.intro-locked .hero-stage {
 
 .work-desc {
   margin: 0;
-  font-size: 15.5px;
-  line-height: 1.66;
+  font-size: 14px;
+  line-height: 1.56;
   opacity: 0.92;
   text-wrap: pretty;
 }
 
 .work-footer {
-  padding-top: 16px;
+  padding-top: 12px;
   border-top: 1px solid var(--sheet-rule);
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 8px 16px;
+  gap: 4px 12px;
 }
 .work-evidence {
   font-family: var(--font-mono);
