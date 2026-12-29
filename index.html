@@ -26,8 +26,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,300;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="assets/tokens.css?v=20261229b" />
-  <link rel="stylesheet" href="assets/main.css?v=20261229b" />
+  <link rel="stylesheet" href="assets/tokens.css?v=20261229c" />
+  <link rel="stylesheet" href="assets/main.css?v=20261229c" />
 
   <script>
     (function () {
@@ -63,11 +63,9 @@
       <nav class="nav-desktop nav-reveal" id="desktopNav" aria-label="Navigasi utama">
         <span id="navIndicator" class="nav-indicator" aria-hidden="true"></span>
         <a href="#tentang">Tentang</a>
-        <a href="#proyek">Proyek</a>
+        <a href="#proyek">Karya Pilihan</a>
         <a href="#layanan">Layanan</a>
-        <a href="#proses">Proses</a>
-        <a href="#lab">Eksperimen</a>
-        <a href="#faq">FAQ</a>
+        <a href="#kontak">Kontak</a>
       </nav>
 
       <div class="nav-reveal" style="display:flex;align-items:center;gap:10px;">
@@ -84,10 +82,7 @@
       <a href="#tentang">01. Tentang saya</a>
       <a href="#proyek">02. Karya pilihan</a>
       <a href="#layanan">03. Layanan</a>
-      <a href="#proses">04. Alur kerja</a>
-      <a href="#lab">05. Eksperimen &amp; journal</a>
-      <a href="#faq">06. Pertanyaan umum</a>
-      <a href="#kontak" style="border-bottom:0;">07. Kontak</a>
+      <a href="#kontak" style="border-bottom:0;">04. Kontak</a>
     </div>
   </header>
 
@@ -123,19 +118,12 @@
             </h1>
 
             <p class="hero-desc hero-f" style="--d:.95s">
-              Saya Azriel Aria — pengembang web, perancang UI/UX, dan otomasi Python berbasis di Surabaya.
+              Saya Azriel Aria dari Surabaya — merancang produk web yang cepat, antarmuka editorial yang jelas, dan skrip otomasi Python yang teruji sebelum dirilis.
             </p>
 
-            <div class="hero-pills hero-f" style="--d:1.05s" aria-label="Fokus keahlian">
-              <span class="hero-pill">Web Development</span>
-              <span class="hero-pill">UI/UX &amp; Design System</span>
-              <span class="hero-pill">Otomasi Python</span>
-              <span class="hero-pill is-gold">Surabaya, Indonesia</span>
-            </div>
-
-            <div class="hero-actions hero-f" style="--d:1.15s">
-              <a href="#kontak" class="btn-ivory">Konsultasi proyek <span aria-hidden="true">↗</span></a>
-              <a href="#proyek" class="btn-hero-outline">Lihat karya <span aria-hidden="true">↓</span></a>
+            <div class="hero-actions hero-f" style="--d:1.1s">
+              <a href="#proyek" class="btn-ivory">Lihat karya pilihan <span aria-hidden="true">↓</span></a>
+              <a href="#kontak" class="btn-hero-outline">Konsultasi proyek <span aria-hidden="true">↗</span></a>
               <button id="replayIntroBtn" type="button" class="btn-replay-subtle" aria-label="Putar ulang animasi intro Gunung Bromo">
                 ↺ Putar intro
               </button>
@@ -167,7 +155,7 @@
           <div class="evidence-cell">
             <span class="evidence-tag">SANDBOX &amp; LAB</span>
             <span class="evidence-val">4 demo aktif</span>
-            <span class="evidence-lbl">Prototipe &amp; uji keamanan langsung di browser</span>
+            <span class="evidence-lbl">Uji langsung di browser tanpa setup</span>
           </div>
         </div>
       </div>
@@ -197,52 +185,57 @@
           <path d="M126 28H64" stroke="currentColor" stroke-width="0.9" stroke-dasharray="3 4"/>
         </svg>
       </div>
-      <div class="container split-12">
+      <div class="container split-12 about-compact-grid">
         <div class="bio-col">
           <div>
             <span class="sec-kicker">01 / TENTANG SAYA</span>
-            <h2 class="sec-heading">Azriel Aria Wirata Nugraha</h2>
+            <h2 class="sec-heading">Fokus pada web yang cepat, rapi, dan terbukti bekerja.</h2>
           </div>
           <p class="bio-text">
-            Berbasis di Surabaya dan menempuh studi Sistem dan Teknologi Informasi di Universitas 17 Agustus 1945 Surabaya, saya memadukan ketelitian rekayasa perangkat lunak dengan kepekaan tata letak editorial. Saya percaya antarmuka yang baik tidak perlu berteriak — cukup jelas, cepat, dan dapat dipertanggungjawabkan.
+            Saya menggabungkan rekayasa antarmuka, logika backend yang aman, dan otomasi Python agar bisnis maupun tim produk bisa langsung mengandalkan hasilnya tanpa drama teknis.
           </p>
-          <div class="dossier-box">
-            <div class="dossier-row">
-              <span class="dossier-k">DOMISILI</span>
-              <span class="dossier-v">Surabaya, Indonesia</span>
-            </div>
-            <div class="dossier-row">
-              <span class="dossier-k">FOKUS UTAMA</span>
-              <span class="dossier-v">Web, UI/UX &amp; Python</span>
-            </div>
-            <div class="dossier-row">
-              <span class="dossier-k">KETERSEDIAAN</span>
-              <span class="dossier-v is-open">Terbuka untuk proyek</span>
-            </div>
-          </div>
           <div style="display:flex;flex-wrap:wrap;gap:12px;">
-            <a href="https://github.com/AzrielAria" target="_blank" rel="noopener noreferrer" class="btn-crimson">GitHub ↗</a>
-            <a href="#kontak" class="btn-outline">Hubungi saya →</a>
+            <a href="https://github.com/AzrielAria" target="_blank" rel="noopener noreferrer" class="btn-outline">GitHub ↗</a>
+            <a href="#kontak" class="btn-crimson">Hubungi saya →</a>
           </div>
         </div>
 
-        <div class="skill-layers">
-          <article class="skill-card">
-            <span class="skill-kicker">LAPISAN 01 · FRONTEND &amp; WEB</span>
-            <h3>Next.js 16, React, TypeScript, Tailwind CSS &amp; Aksesibilitas</h3>
-            <p>Membangun antarmuka responsif, arsitektur App Router, WebRTC/Canvas API, pengelolaan state bersih, serta standar WCAG AA.</p>
-          </article>
-          <article class="skill-card">
-            <span class="skill-kicker">LAPISAN 02 · UI/UX &amp; SISTEM DESAIN</span>
-            <h3>Figma, Tokenisasi Warna, Tipografi Editorial &amp; Prototyping</h3>
-            <p>Merancang pustaka komponen yang konsisten dari kanvas desain hingga implementasi kode produksi tanpa gaya generik.</p>
-          </article>
-          <article class="skill-card">
-            <span class="skill-kicker">LAPISAN 03 · BACKEND, DATA &amp; OTOMASI PYTHON</span>
-            <h3>PostgreSQL, Supabase (RLS), Python 3, Vitest &amp; Playwright</h3>
-            <p>Merancang API tangguh terhadap duplikasi data (idempotency &amp; HMAC), pipeline otomasi data CSV/Excel, dan pengujian otomatis.</p>
-          </article>
-        </div>
+        <aside class="dossier-card" aria-label="Ringkasan profil dan kompetensi">
+          <div class="dossier-card-head">
+            <h3>Dossier Singkat</h3>
+            <span class="dossier-status">• TERSEDIA UNTUK PROYEK</span>
+          </div>
+
+          <div class="dossier-meta-grid">
+            <div>
+              <span class="dossier-k">DOMISILI</span>
+              <span class="dossier-v">Surabaya, ID</span>
+            </div>
+            <div>
+              <span class="dossier-k">FOKUS UTAMA</span>
+              <span class="dossier-v">Web, UI/UX &amp; Python</span>
+            </div>
+            <div>
+              <span class="dossier-k">STANDAR RILIS</span>
+              <span class="dossier-v">Tes Otomatis &amp; Audit</span>
+            </div>
+          </div>
+
+          <ol class="dossier-pillars">
+            <li>
+              <span class="pillar-num">01</span>
+              <p><strong>Full-Stack Web:</strong> Next.js, TypeScript, dan API yang tahan terhadap duplikasi transaksi.</p>
+            </li>
+            <li>
+              <span class="pillar-num">02</span>
+              <p><strong>UI/UX Editorial:</strong> Sistem desain terstruktur dengan aksesibilitas sentuh minimal 44px.</p>
+            </li>
+            <li>
+              <span class="pillar-num">03</span>
+              <p><strong>Otomasi Python:</strong> Pembersihan data katalog, integrasi alur kerja, dan laporan siap pakai.</p>
+            </li>
+          </ol>
+        </aside>
       </div>
     </section>
 
@@ -286,7 +279,7 @@
       </div>
     </section>
 
-    <!-- 02 / LAYANAN — 2x2 Dark Warm Ink Bento Grid -->
+    <!-- 03 / LAYANAN INTI — Concise 3-Col Dark Warm Ink Cards -->
     <section id="layanan" class="sec-pad band-ink">
       <div class="band-medallion" aria-hidden="true">
         <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M8 1.5L14.5 8L8 14.5L1.5 8Z" stroke="currentColor" stroke-width="1.2"/><circle cx="8" cy="8" r="2" fill="currentColor"/></svg>
@@ -310,247 +303,43 @@
       <div class="container">
         <div class="sec-header">
           <div>
-            <span class="sec-kicker">03 / LAYANAN</span>
+            <span class="sec-kicker">03 / LAYANAN INTI</span>
             <h2 class="sec-heading">Yang bisa saya bantu</h2>
           </div>
           <p class="sec-sub">
-            Lingkup kerja terstruktur dengan estimasi waktu jelas, pengujian otomatis, dan serah terima kode penuh.
+            Ringkas dan terukur — dari desain sistem hingga rilis produksi.
           </p>
         </div>
 
-        <div class="bento-services">
+        <div class="bento-services bento-services-3">
           <article class="bento-card">
             <div>
-              <span class="bento-kicker">01 / WEB DEVELOPMENT</span>
-              <h3 class="bento-title">Aplikasi Web &amp; Landing Page</h3>
-              <p class="bento-desc">Membangun situs perusahaan, portal internal, hingga aplikasi web penuh dengan performa cepat, SEO teknis rapi, dan arsitektur yang mudah dirawat.</p>
+              <span class="bento-kicker">01 · WEB DEVELOPMENT</span>
+              <h3 class="bento-title">Aplikasi Web &amp; API</h3>
+              <p class="bento-desc">Membangun situs produk, dashboard, dan backend tahan error dengan pengujian otomatis.</p>
             </div>
-            <div class="bento-foot">Next.js / TypeScript / Tailwind / Supabase</div>
           </article>
 
           <article class="bento-card">
             <div>
-              <span class="bento-kicker">02 / UI/UX &amp; PROTOTYPING</span>
-              <h3 class="bento-title">Sistem Desain &amp; Audit Antarmuka</h3>
-              <p class="bento-desc">Merancang alur pengguna, wireframe, prototipe interaktif Figma, hingga token desain siap pakai yang selaras dengan implementasi kode.</p>
+              <span class="bento-kicker">02 · UI/UX &amp; DESIGN SYSTEM</span>
+              <h3 class="bento-title">Antarmuka Editorial</h3>
+              <p class="bento-desc">Menyusun hierarki informasi yang bersih, responsif di HP/desktop, dan bebas klise visual.</p>
             </div>
-            <div class="bento-foot">Figma / Design Tokens / WCAG AA Audit</div>
           </article>
 
           <article class="bento-card">
             <div>
-              <span class="bento-kicker">03 / OTOMASI PYTHON</span>
-              <h3 class="bento-title">Pipeline Data &amp; Integrasi API</h3>
-              <p class="bento-desc">Mengotomasi pemrosesan dokumen, pembersihan data katalog, penghapusan duplikat, hingga ekspor rekap CSV/Excel secara terjadwal.</p>
+              <span class="bento-kicker">03 · OTOMASI PYTHON</span>
+              <h3 class="bento-title">Otomasi Data &amp; Skrip</h3>
+              <p class="bento-desc">Membersihkan katalog, menyinkronkan laporan CSV/API, dan memangkas pekerjaan manual.</p>
             </div>
-            <div class="bento-foot">Python 3 / BeautifulSoup / CSV &amp; Excel / Playwright</div>
-          </article>
-
-          <article class="bento-card">
-            <div>
-              <span class="bento-kicker">04 / PENGUJIAN &amp; KEANDALAN</span>
-              <h3 class="bento-title">Verifikasi &amp; Pemulihan Sistem</h3>
-              <p class="bento-desc">Menambahkan suite tes otomatis, validasi idempotensi transaksi, cek keamanan SSRF/HMAC, dan dokumentasi keputusan teknis sebelum rilis.</p>
-            </div>
-            <div class="bento-foot">Vitest / Playwright / CI/CD / Audit Log</div>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- 03 / PROSES — 3x2 Grid, 6 Structured Phases -->
-    <section id="proses" class="sec-pad band-ivory">
-      <div class="band-medallion" aria-hidden="true">
-        <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M8 1L10.1 5.9L15 8L10.1 10.1L8 15L5.9 10.1L1 8L5.9 5.9L8 1Z" stroke="currentColor" stroke-width="1.2"/></svg>
-      </div>
-      <div class="ornament-layer" aria-hidden="true">
-        <span class="orn-tick tl"></span><span class="orn-tick tr"></span>
-        <span class="orn-tick bl"></span><span class="orn-tick br"></span>
-        <!-- Topographic Bromo Elevation Contours (top-right) -->
-        <svg class="ornament-svg orn-ridge-tr" viewBox="0 0 460 150" fill="none">
-          <path d="M14 118C74 110 114 48 182 48C242 48 272 96 334 90C384 85 412 44 452 38" stroke="currentColor" stroke-width="1.2"/>
-          <path d="M24 134C88 126 128 68 190 68C250 68 282 114 344 108C392 103 418 68 454 62" stroke="currentColor" stroke-width="0.9" stroke-dasharray="4 4"/>
-          <circle cx="182" cy="48" r="4" stroke="currentColor" stroke-width="1.1"/>
-          <circle cx="334" cy="90" r="3" fill="currentColor"/>
-        </svg>
-      </div>
-      <div class="container">
-        <div class="sec-header">
-          <div>
-            <span class="sec-kicker">04 / PROSES</span>
-            <h2 class="sec-heading">Alur kerja terstruktur</h2>
-          </div>
-        </div>
-
-        <div class="process-grid">
-          <article class="process-step">
-            <span class="process-num">01</span>
-            <h3>Konsultasi &amp; Pemetaan</h3>
-            <p>Memahami tujuan bisnis, batasan teknis, dan metrik keberhasilan sebelum menulis satu baris kode pun.</p>
-          </article>
-          <article class="process-step">
-            <span class="process-num">02</span>
-            <h3>Arsitektur &amp; Struktur Data</h3>
-            <p>Menyusun skema basis data, alur API, dan peta informasi agar tidak ada jalan buntu saat fitur berkembang.</p>
-          </article>
-          <article class="process-step">
-            <span class="process-num">03</span>
-            <h3>Desain Antarmuka &amp; Token</h3>
-            <p>Membangun sistem desain yang konsisten dengan kontras teruji dan hierarki baca yang tenang.</p>
-          </article>
-          <article class="process-step">
-            <span class="process-num">04</span>
-            <h3>Pengembangan Bertahap</h3>
-            <p>Implementasi mingguan dengan pratinjau langsung sehingga Anda dapat menguji kemajuan secara nyata.</p>
-          </article>
-          <article class="process-step">
-            <span class="process-num">05</span>
-            <h3>Pengujian &amp; Audit Kualitas</h3>
-            <p>Menjalankan tes unit, uji integrasi, serta pengecekan aksesibilitas lintas ukuran layar mobile hingga desktop.</p>
-          </article>
-          <article class="process-step">
-            <span class="process-num">06</span>
-            <h3>Publikasi &amp; Serah Terima</h3>
-            <p>Deploy ke produksi, penyerahan penuh repositori Git, serta panduan operasional untuk tim Anda.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- 05 / EKSPERIMEN & JOURNAL — 2x2 Interactive Lab Cards + 1 Journal Spotlight -->
-    <section id="lab" class="sec-pad band-sand">
-      <div class="band-medallion" aria-hidden="true">
-        <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M8 1L10.1 5.9L15 8L10.1 10.1L8 15L5.9 10.1L1 8L5.9 5.9L8 1Z" stroke="currentColor" stroke-width="1.2"/></svg>
-      </div>
-      <div class="ornament-layer" aria-hidden="true">
-        <span class="orn-tick tl"></span><span class="orn-tick tr"></span>
-        <span class="orn-tick bl"></span><span class="orn-tick br"></span>
-        <!-- Editorial Drafting Arc & Star Motif (top-right) -->
-        <svg class="ornament-svg orn-lab-tr" viewBox="0 0 320 180" fill="none">
-          <path d="M20 154A170 170 0 0 1 306 24" stroke="currentColor" stroke-width="1.1"/>
-          <path d="M62 162A138 138 0 0 1 302 58" stroke="currentColor" stroke-width="0.9" stroke-dasharray="3 5"/>
-          <path d="M236 32L242 48L258 54L242 60L236 76L230 60L214 54L230 48Z" stroke="currentColor" stroke-width="1.1"/>
-          <circle cx="152" cy="76" r="3" fill="currentColor"/>
-        </svg>
-      </div>
-      <div class="container">
-        <div class="sec-header">
-          <div>
-            <span class="sec-kicker">05 / EKSPERIMEN &amp; JOURNAL</span>
-            <h2 class="sec-heading">Eksperimen &amp; catatan teknis</h2>
-          </div>
-        </div>
-
-        <div class="lab-grid">
-          <article class="lab-card">
-            <div>
-              <span class="lab-kicker">LAB 01 · WEBRTC + CANVAS</span>
-              <h3>Web Photobooth</h3>
-              <p>Aplikasi kamera peramban dengan Mode Demo instan, preset bingkai, stiker vektor, dan ekspor strip foto PNG 100% di sisi klien.</p>
-            </div>
-            <a href="demos/photobooth/index.html" target="_blank" rel="noopener noreferrer" class="lab-link">Coba demo →</a>
-          </article>
-
-          <article class="lab-card">
-            <div>
-              <span class="lab-kicker">LAB 02 · LANDING UMKM</span>
-              <h3>Kopi Seduh Nusantara</h3>
-              <p>Katalog biji kopi dengan profil sangrai, kalkulator pesanan interaktif (+/−), pratinjau pesan otomatis, dan kirim ke WhatsApp.</p>
-            </div>
-            <a href="demos/landing-umkm/index.html" target="_blank" rel="noopener noreferrer" class="lab-link">Coba demo →</a>
-          </article>
-
-          <article class="lab-card">
-            <div>
-              <span class="lab-kicker">LAB 03 · OPERASIONAL</span>
-              <h3>Inventaris UMKM</h3>
-              <p>Manajemen stok harian berbasis peramban dengan tambah barang baru, filter kategori, peringatan stok otomatis, dan ekspor CSV.</p>
-            </div>
-            <a href="demos/katalog-inventaris/index.html" target="_blank" rel="noopener noreferrer" class="lab-link">Coba demo →</a>
-          </article>
-
-          <article class="lab-card">
-            <div>
-              <span class="lab-kicker">LAB 04 · DATA PIPELINE</span>
-              <h3>Otomasi Data Python</h3>
-              <p>Simulator pembersih data katalog interaktif: uji input harga mentah berantakan, hapus duplikat secara langsung, dan unduh CSV bersih.</p>
-            </div>
-            <a href="demos/python-automation/index.html" target="_blank" rel="noopener noreferrer" class="lab-link">Coba demo →</a>
-          </article>
-        </div>
-
-        <!-- 1 Journal Spotlight Card -->
-        <article id="journal" class="journal-spotlight">
-          <div>
-            <span class="sec-kicker" style="margin-bottom:6px;">CATATAN TEKNIS #01 · JOURNAL ARSITEKTUR</span>
-            <h3>Mencegah Tagihan Ganda di LEDGERGUARD</h3>
-            <p>Bagaimana kombinasi kunci idempotensi, hash payload SHA-256, <em>promise coalescing</em>, dan penguncian baris basis data menjaga keutuhan transaksi saat 5 request tiba bersamaan.</p>
-          </div>
-          <a href="journal/mencegah-tagihan-ganda-ledgerguard.html" class="btn-crimson">Baca catatan teknis →</a>
-        </article>
-      </div>
-    </section>
-
-    <!-- 06 / FAQ — 2-Col Split with 4 Accordions -->
-    <section id="faq" class="sec-pad band-ivory">
-      <div class="band-medallion" aria-hidden="true">
-        <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M8 1.5L14.5 8L8 14.5L1.5 8Z" stroke="currentColor" stroke-width="1.2"/><circle cx="8" cy="8" r="2" fill="currentColor"/></svg>
-      </div>
-      <div class="ornament-layer" aria-hidden="true">
-        <span class="orn-tick tl"></span><span class="orn-tick tr"></span>
-        <span class="orn-tick bl"></span><span class="orn-tick br"></span>
-        <!-- Subtle Mega Mendung Cloud under Left FAQ Column -->
-        <svg class="ornament-svg orn-faq-bl" viewBox="0 0 320 110" fill="none">
-          <path d="M8 82C40 82 48 52 78 52C102 52 108 66 128 66C150 66 160 32 194 32C224 32 234 62 266 62C290 62 300 76 314 76" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
-          <path d="M26 96C58 96 68 70 96 70C118 70 126 82 146 82C170 82 182 52 212 52C238 52 250 78 282 78" stroke="currentColor" stroke-width="0.9" stroke-dasharray="3 4" stroke-linecap="round"/>
-        </svg>
-      </div>
-      <div class="container split-12">
-        <div class="bio-col">
-          <div>
-            <span class="sec-kicker">06 / FAQ</span>
-            <h2 class="sec-heading">Pertanyaan umum</h2>
-          </div>
-          <p class="sec-sub">Masih ada hal teknis atau jadwal yang ingin dipastikan sebelum memulai proyek?</p>
-          <a href="https://wa.me/6285163114969?text=Halo%20Azriel%20Aria%2C%20saya%20ingin%20bertanya%20mengenai%20proyek%20web%20%2F%20otomasi." target="_blank" rel="noopener noreferrer" class="lab-link" style="width:fit-content;">
-            Tanya langsung via WhatsApp ↗
-          </a>
-        </div>
-
-        <div class="faq-list">
-          <details open class="faq-item">
-            <summary>
-              <span>Berapa lama estimasi pengerjaan satu proyek web?</span>
-              <span class="faq-plus" aria-hidden="true">+</span>
-            </summary>
-            <p class="faq-answer">Landing page atau website profil usaha umumnya memerlukan 3–7 hari kerja, sedangkan aplikasi web penuh rata-rata 2–4 minggu menyesuaikan kompleksitas integrasi backend dan pengujian.</p>
-          </details>
-          <details class="faq-item">
-            <summary>
-              <span>Apakah kode sumber dan dokumentasi diserahkan penuh?</span>
-              <span class="faq-plus" aria-hidden="true">+</span>
-            </summary>
-            <p class="faq-answer">Ya, seluruh repositori Git, konfigurasi publikasi, dan panduan pemeliharaan diserahkan penuh pada tahap serah terima.</p>
-          </details>
-          <details class="faq-item">
-            <summary>
-              <span>Bisakah memesan hanya desain UI/UX atau hanya skrip otomasi Python?</span>
-              <span class="faq-plus" aria-hidden="true">+</span>
-            </summary>
-            <p class="faq-answer">Bisa. Layanan tersedia secara modular sesuai kebutuhan Anda — baik desain Figma saja, pengembangan web, maupun skrip otomasi Python.</p>
-          </details>
-          <details class="faq-item">
-            <summary>
-              <span>Bagaimana sistem pembayaran dan ketentuan revisi setelah rilis?</span>
-              <span class="faq-plus" aria-hidden="true">+</span>
-            </summary>
-            <p class="faq-answer">Pembayaran dibagi per termin pencapaian yang disepakati bersama (DP 30%–50%), disertai perbaikan bug dan penyesuaian minor selama 14 hari kerja setelah rilis.</p>
-          </details>
-        </div>
-      </div>
-    </section>
-
-    <!-- 07 / KONTAK — Crimson Band + Ivory Form Card -->
+    <!-- 04 / KONTAK — Concise Crimson Band + Quick Conversation Card -->
     <section id="kontak" class="sec-pad band-crimson">
       <div class="band-medallion" aria-hidden="true">
         <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M8 1L10.1 5.9L15 8L10.1 10.1L8 15L5.9 10.1L1 8L5.9 5.9L8 1Z" stroke="currentColor" stroke-width="1.2"/></svg>
@@ -571,63 +360,31 @@
           <path d="M240 0V220M100 80H320M142 18L310 186M310 10L130 190" stroke="currentColor" stroke-width="0.85"/>
         </svg>
       </div>
-      <div class="container split-12">
+      <div class="container split-12 contact-compact-grid">
         <div class="bio-col">
           <div>
-            <span class="sec-kicker">07 / KONTAK</span>
+            <span class="sec-kicker">04 / KONTAK</span>
             <h2 class="contact-heading">Mari bahas <em>proyek Anda.</em></h2>
           </div>
           <p class="contact-desc">
-            Ceritakan kebutuhan web, desain antarmuka, atau otomasi yang sedang Anda rencanakan. Saya membalas pesan maksimal dalam 1 hari kerja.
+            Berdomisili di Surabaya, siap membantu secara remote untuk pengembangan web, UI/UX, maupun otomasi Python.
           </p>
-          <div class="contact-meta">
-            <div>
-              <span class="contact-meta-label">WHATSAPP</span>
-              <a href="https://wa.me/6285163114969" target="_blank" rel="noopener noreferrer">+62 851-6311-4969 ↗</a>
-            </div>
-            <div>
-              <span class="contact-meta-label">EMAIL LANGSUNG</span>
-              <a href="mailto:azrielariawn@gmail.com">azrielariawn@gmail.com ↗</a>
-            </div>
-            <div>
-              <span class="contact-meta-label">LOKASI</span>
-              <span class="val">Surabaya, Jawa Timur</span>
-            </div>
+          <div class="contact-inline-meta">
+            <div><span class="contact-inline-k">Email:</span> <a href="mailto:azrielariawn@gmail.com">azrielariawn@gmail.com</a></div>
+            <div><span class="contact-inline-k">WhatsApp:</span> <a href="https://wa.me/6285163114969" target="_blank" rel="noopener noreferrer">+62 851-6311-4969</a></div>
           </div>
         </div>
 
-        <form id="contactForm" class="contact-card">
+        <div class="contact-card contact-quick-card">
           <div>
-            <h3>Formulir pesan</h3>
-            <p style="margin:0;font-size:14.5px;color:var(--muted);">Pilih kirim via WhatsApp atau buat draf email otomatis.</p>
+            <h3>Mulai percakapan singkat</h3>
+            <p class="contact-quick-desc">Pilih kanal tercepat untuk mengirim ringkasan kebutuhan atau menjadwalkan diskusi 15 menit.</p>
           </div>
-
-          <div>
-            <label for="fName" class="field-label">Nama lengkap</label>
-            <input id="fName" name="name" type="text" required placeholder="Nama atau organisasi Anda" class="field-input" />
+          <div style="display:flex;flex-wrap:wrap;gap:12px;">
+            <a href="https://wa.me/6285163114969?text=Halo%20Azriel%20Aria%2C%20saya%20ingin%20berdiskusi%20mengenai%20kebutuhan%20proyek%20web%20%2F%20UI%2FUX%20%2F%20otomasi%20Python." target="_blank" rel="noopener noreferrer" class="btn-crimson">Kirim ke WhatsApp ↗</a>
+            <a href="mailto:azrielariawn@gmail.com?subject=Diskusi%20Proyek%20%E2%80%94%20Azriel%20Aria&body=Halo%20Azriel%20Aria%2C%0A%0ASaya%20ingin%20mendiskusikan%20kebutuhan%20proyek%3A%0A-%20Layanan%3A%20%0A-%20Ringkasan%3A%20" class="btn-outline">Draft Email ↗</a>
           </div>
-
-          <div>
-            <label for="fType" class="field-label">Kebutuhan proyek</label>
-            <select id="fType" name="type" class="field-input">
-              <option value="Web Development (Landing Page / Aplikasi)">Web Development (Landing Page / Aplikasi)</option>
-              <option value="UI/UX &amp; Design System">UI/UX &amp; Design System</option>
-              <option value="Otomasi Python &amp; Pipeline Data">Otomasi Python &amp; Pipeline Data</option>
-              <option value="Pengujian &amp; Audit Keandalan">Pengujian &amp; Audit Keandalan</option>
-              <option value="Rekrutmen / Kolaborasi Tim">Rekrutmen / Kolaborasi Tim</option>
-            </select>
-          </div>
-
-          <div>
-            <label for="fDesc" class="field-label">Ringkasan kebutuhan</label>
-            <textarea id="fDesc" name="desc" rows="3" required placeholder="Ceritakan singkat tujuan proyek dan target waktunya..." class="field-input field-textarea"></textarea>
-          </div>
-
-          <div style="display:flex;flex-wrap:wrap;gap:10px;padding-top:4px;">
-            <button type="submit" class="btn-crimson">Kirim ke WhatsApp ↗</button>
-            <button type="button" id="draftEmailBtn" class="btn-outline">Draft Email ↗</button>
-          </div>
-        </form>
+        </div>
       </div>
     </section>
   </main>
@@ -695,6 +452,7 @@
     const FEATURED_WORKS = [
       {
         id: 'go-vote',
+        kicker: '01 / WEB & ON-CHAIN',
         title: 'GOVOTE',
         fullTitle: 'GOVOTE — E-Voting Blockchain HIMASISTA × SISTEKIN',
         mat: 'mat-govote',
@@ -721,6 +479,7 @@
       },
       {
         id: 'ledgerguard',
+        kicker: '02 / RELIABILITY & API',
         title: 'LEDGERGUARD',
         fullTitle: 'LEDGERGUARD — Payment Reliability & Trace Explorer',
         mat: 'mat-ledger',
@@ -747,6 +506,7 @@
       },
       {
         id: 'kronik-dossier',
+        kicker: '03 / EDITORIAL & SEARCH',
         title: 'KRONIK',
         fullTitle: 'KRONIK — Evidence-First Research Workspace',
         mat: 'mat-kronik',
@@ -773,6 +533,7 @@
       },
       {
         id: 'next-editorial-ai-starter',
+        kicker: '04 / STARTER KIT & SECURITY',
         title: 'Next Editorial AI Starter Kit',
         fullTitle: 'Next Editorial AI Starter Kit — Kerangka Aplikasi Next.js 16',
         mat: 'mat-starter',
@@ -819,6 +580,7 @@
               </button>
               <header class="work-head">
                 <div>
+                  <span class="work-kicker">${w.kicker}</span>
                   <h3 class="work-title">${w.title}</h3>
                   <p class="work-stack">${w.stack.join(' / ')}</p>
                 </div>
@@ -835,7 +597,7 @@
             </footer>
           </article>
         `).join('')
-        : `<p style="grid-column:1/-1;font-size:15px;color:var(--muted);">Belum ada karya utama di kategori Python — lihat <strong>LAB 04 · Otomasi Data Python</strong> pada bagian Eksperimen di bawah.</p>`;
+        : `<p style="grid-column:1/-1;font-size:15px;color:var(--muted);">Proyek otomasi Python tersedia sebagai simulator interaktif langsung di browser: <a href="demos/python-automation/index.html" target="_blank" rel="noopener noreferrer" style="color:var(--crimson);font-weight:600;">Coba Demo Otomasi Data Python ↗</a></p>`;
 
       featuredGrid.querySelectorAll('[data-open]').forEach(el => {
         el.addEventListener('click', () => openModal(el.getAttribute('data-open'), el));
@@ -944,27 +706,11 @@
       mobileBtn.setAttribute('aria-expanded', 'false');
     }));
 
-    const contactForm = document.getElementById('contactForm');
-    function buildContactText() {
-      const name = document.getElementById('fName').value.trim() || 'Calon Klien';
-      const type = document.getElementById('fType').value;
-      const desc = document.getElementById('fDesc').value.trim() || '-';
-      return `Halo Azriel Aria,\n\nSaya ${name} ingin mendiskusikan kebutuhan proyek:\n- Layanan: ${type}\n- Ringkasan kebutuhan: ${desc}`;
-    }
-    contactForm.addEventListener('submit', e => {
-      e.preventDefault();
-      window.open(`https://wa.me/6285163114969?text=${encodeURIComponent(buildContactText())}`, '_blank', 'noopener,noreferrer');
-    });
-    document.getElementById('draftEmailBtn').addEventListener('click', () => {
-      const type = document.getElementById('fType').value;
-      window.location.href = `mailto:azrielariawn@gmail.com?subject=${encodeURIComponent('Diskusi Proyek — ' + type)}&body=${encodeURIComponent(buildContactText())}`;
-    });
-
     renderFeatured('all', false);
   </script>
 
   <!-- Engraved SVG Mount Bromo Sunrise Intro Controller (Zero video/CDN dependency) -->
-  <script defer src="assets/intro-bromo.js?v=20261229b"></script>
+  <script defer src="assets/intro-bromo.js?v=20261229c"></script>
 
   <!-- Single-Loop GSAP + ScrollTrigger + Lenis Smooth Editorial Motion -->
   <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js"></script>
@@ -1084,10 +830,9 @@
 
       const ctx = gsap.context(() => {
         const revealTargets = [
-          { sel: '.skill-card', trig: '#tentang' },
+          { sel: '.dossier-card', trig: '#tentang' },
           { sel: '.bento-card', trig: '.bento-services' },
-          { sel: '.process-step', trig: '.process-grid' },
-          { sel: '.lab-card', trig: '.lab-grid' }
+          { sel: '.contact-quick-card', trig: '#kontak' }
         ];
         revealTargets.forEach(({ sel, trig }) => {
           const els = gsap.utils.toArray(sel);

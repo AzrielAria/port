@@ -1,6 +1,6 @@
 # DESIGN.md — Azriel Aria Portfolio Design System
 
-**Versi:** `2.7` (*Calm Engraved Mount Bromo Intro · Stacking Editorial Works · Archival Bromo Ornaments*)  
+**Versi:** `2.8` (*Streamlined 4-Section Editorial Architecture · Calm Bromo Intro · Stacking Karya Pilihan · Archival Ornaments*)  
 **Situs Live:** [https://azrielaria.github.io/port/](https://azrielaria.github.io/port/)  
 **Pemilik:** Azriel Aria Wirata Nugraha — Web Developer, UI/UX & Otomasi Python (Surabaya, Indonesia)  
 **Kontak Resmi:** `azrielariawn@gmail.com` · WhatsApp `+62 851-6311-4969` · [GitHub](https://github.com/AzrielAria)
@@ -13,8 +13,8 @@ Portofolio ini memadukan **estetika editorial cetak-digital minimalis** yang ter
 
 ### Prinsip Utama
 1. **Bukti di atas dekorasi:** Setiap klaim proyek ditopang konteks verifikasi nyata (jumlah tes otomatis Vitest, angka teramati lengkap dengan penyebut di proyek terkait, sandbox interaktif di browser, studi kasus, dan audit on-chain).
-2. **Irama warna pita tanpa tabrakan (*Band Rhythm*):** Alur baca dibangun dari pergantian latar hangat dan gelap secara selang-seling sehingga tidak pernah ada dua bagian bersebelahan dengan warna dasar yang sama:
-   `Hero (Crimson Bromo)` → `Pita Ringkasan (Warm Ink)` → `01 Tentang Saya (Sand)` → `02 Karya Pilihan (Ivory)` → `03 Layanan (Warm Ink)` → `04 Proses (Ivory)` → `05 Eksperimen & Journal (Sand)` → `06 FAQ (Ivory)` → `07 Kontak (Crimson)` → `Footer (Warm Ink)`.
+2. **Irama warna pita tanpa tabrakan (*Band Rhythm*):** Alur baca ringkas tanpa informasi berlebih, dibangun dari pergantian latar hangat dan gelap secara selang-seling sehingga tidak pernah ada dua bagian bersebelahan dengan warna dasar yang sama:
+   `Hero (Crimson Bromo)` → `Pita Ringkasan (Warm Ink)` → `01 Tentang Saya (Sand)` → `02 Karya Pilihan (Ivory)` → `03 Layanan Inti (Warm Ink)` → `04 Kontak (Crimson)` → `Footer (Warm Ink)`.
 3. **Kohesi visual dari pembuka hingga penutup:** Siluet Gunung Bromo ukir, cincin matahari, awan Mega Mendung, dan monogram geometris `A` hadir konsisten dari layar intro hingga ornamen garis tipis di sekeliling halaman.
 4. **Identitas inti yang wajib dipertahankan:**
    - Palet **Macedonian Crimson, Camel, Ivory, Sand, dan Warm Ink**.
@@ -102,21 +102,20 @@ Menggunakan kelipatan konsisten `4px` / `8px`: `4px`, `8px`, `12px`, `16px`, `24
 - **Padding vertikal seksi (`.sec-pad`):** `64px` (mobile) / `84px` (desktop `>= 1024px`), `scroll-margin-top: 64px`.
 - **Viewport uji standar:** `360px` (HP kecil), `390px` (HP standar), `768px` (Tablet), `1024px` (Laptop), `1440px` (Desktop).
 
-### Urutan Seksi Homepage (`index.html`, v2.7)
-1. **Intro & Hero (`#beranda`)** — Latar gradien fajar Gunung Bromo ukir (`#4d0d18` → `#8E1B2C` → `#a4503f`), headline `Web Developer & Otomasi Python` (tanpa kicker atas), perkenalan 1 kalimat singkat, 4 pill fokus keahlian, CTA `Konsultasi proyek ↗` & `Lihat karya ↓`, serta tombol `↺ Putar intro`.
+### Urutan Seksi Homepage (`index.html`, v2.8 — Ringkas 4 Seksi Utama)
+Navigasi diringkas menjadi **4 tautan inti**: `Tentang`, `Karya Pilihan`, `Layanan`, `Kontak` (+ tombol `Hubungi saya ↗`). Seksi Proses, Eksperimen/Journal, dan FAQ ditiadakan dari beranda agar halaman utama fokus, cepat dipindai, dan bebas *information overload* (halaman studi kasus, journal, dan demo tetap tersedia langsung melalui tautan proyek/repositori).
+
+1. **Intro & Hero (`#beranda`)** — Latar gradien fajar Gunung Bromo ukir (`#4d0d18` → `#8E1B2C` → `#a4503f`), headline `Web Developer & Otomasi Python` (tanpa kicker atas dan tanpa baris pill), perkenalan 1 kalimat singkat, CTA `Lihat karya pilihan ↓`, `Konsultasi proyek ↗`, dan `↺ Putar intro`.
 2. **Pita Ringkasan Terverifikasi (`.evidence-strip`, Warm Ink)** — Grid 2×2 (mobile) / 4 kolom (desktop) dengan tag `◇`:
    - `◇ PRODUK LIVE` — **4 proyek** (*GOVOTE, LedgerGuard, KRONIK & Starter Kit*)
    - `◇ AUTOMATED TEST` — **50 tes** (*Suite otomatis Vitest: 28 + 17 + 5*)
    - `◇ IDEMPOTENCY` — **0 duplikat** (*Tagihan ganda pada uji paralel LedgerGuard*)
-   - `◇ SANDBOX & LAB` — **4 demo aktif** (*Prototipe & uji keamanan langsung di browser*)
-3. **`01 / TENTANG SAYA` (`#tentang`, Sand)** — Ditempatkan persis di bawah Hero/pita ringkasan. Split `5fr : 7fr`: bio, kotak dossier (`DOMISILI`, `FOKUS UTAMA`, `KETERSEDIAAN`), dan CTA `GitHub ↗` + `Hubungi saya →` di kiri; 3 kartu lapisan keahlian di kanan.
-4. **`02 / PROYEK — Karya pilihan` (`#proyek`, Ivory)** — Filter kategori (`Semua`, `Web`, `UI/UX`, `Python`) + 4 lembar proyek berwarna yang menumpuk *sticky* saat di-scroll + modal ringkasan cepat saat tangkapan layar diklik.
-5. **`03 / LAYANAN — Yang bisa saya bantu` (`#layanan`, Warm Ink)** — Grid Bento 2×2 gelap (`Web Development`, `UI/UX & Prototyping`, `Otomasi Python`, `Pengujian & Keandalan`).
-6. **`04 / PROSES — Alur kerja terstruktur` (`#proses`, Ivory)** — Grid 3×2 berisi 6 fase kerja (`01 Konsultasi & Pemetaan` → `06 Publikasi & Serah Terima`).
-7. **`05 / EKSPERIMEN & JOURNAL` (`#lab`, Sand)** — Grid 2×2 demo interaktif (`Web Photobooth`, `Kopi Seduh Nusantara`, `Inventaris UMKM`, `Otomasi Data Python`) + 1 kartu sorotan `Catatan Teknis #01` (`#FCF9F4`).
-8. **`06 / FAQ — Pertanyaan umum` (`#faq`, Ivory)** — Split 2 kolom dengan tautan WhatsApp langsung di kiri dan 4 akordeon `<details>` di kanan.
-9. **`07 / KONTAK — Mari bahas proyek Anda.` (`#kontak`, Crimson)** — WhatsApp, email `azrielariawn@gmail.com`, dan domisili Surabaya di kiri; kartu `#FCF9F4` `Formulir pesan` (`Kirim ke WhatsApp ↗` & `Draft Email ↗`) di kanan.
-10. **Footer (Warm Ink)** — Monogram `A Azriel Aria · Surabaya, Indonesia`, hak cipta, dan tautan `GitHub ↗`.
+   - `◇ SANDBOX & LAB` — **4 demo aktif** (*Uji langsung di browser tanpa setup*)
+3. **`01 / TENTANG SAYA` (`#tentang`, Sand)** — Split 2 kolom: heading *"Fokus pada web yang cepat, rapi, dan terbukti bekerja."* + bio 1 kalimat + tombol `GitHub ↗` & `Hubungi saya →` di kiri; 1 kartu **`Dossier Singkat`** (`• TERSEDIA UNTUK PROYEK`, 3 meta ringkas `DOMISILI / FOKUS UTAMA / STANDAR RILIS`, dan 3 pilar bernomor `01–03`) di kanan.
+4. **`02 / PROYEK — Karya pilihan` (`#proyek`, Ivory)** — Filter kategori (`Semua`, `Web`, `UI/UX`, `Python`) + 4 lembar proyek berwarna (`01 / WEB & ON-CHAIN` → `04 / STARTER KIT & SECURITY`) yang menumpuk *sticky* saat di-scroll (HP & desktop) + modal ringkasan cepat.
+5. **`03 / LAYANAN INTI — Yang bisa saya bantu` (`#layanan`, Warm Ink)** — Grid **3 kolom sejajar** (`01 · WEB DEVELOPMENT`, `02 · UI/UX & DESIGN SYSTEM`, `03 · OTOMASI PYTHON`) dengan deskripsi padat 2 baris.
+6. **`04 / KONTAK — Mari bahas proyek Anda.` (`#kontak`, Crimson)** — Deskripsi singkat + `Email: azrielariawn@gmail.com` & `WhatsApp: +62 851-6311-4969` di kiri; kartu ringkas **`Mulai percakapan singkat`** (`#FCF9F4`, tanpa formulir panjang) dengan 2 aksi langsung `Kirim ke WhatsApp ↗` dan `Draft Email ↗` di kanan.
+7. **Footer (Warm Ink)** — Monogram `A Azriel Aria · Surabaya, Indonesia` di kiri dan `GitHub ↗` di kanan.
 
 ---
 

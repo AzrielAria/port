@@ -1026,6 +1026,15 @@ html.intro-locked .hero-stage {
   justify-content: space-between;
   gap: 14px;
 }
+.work-kicker {
+  display: block;
+  margin: 0 0 8px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  opacity: 0.72;
+}
 #featuredGrid .work-title {
   margin: 0;
   font-family: var(--font-serif);
@@ -1146,25 +1155,28 @@ html.intro-locked .hero-stage {
 }
 
 /* ==========================================================================
- * 02 / LAYANAN — 2x2 Dark Warm Ink Bento Grid
+ * 03 / LAYANAN INTI — Concise 3-Col Dark Warm Ink Cards
  * ========================================================================== */
 .bento-services {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 24px;
+  gap: 20px;
 }
 @media (min-width: 768px) {
   .bento-services { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+@media (min-width: 1024px) {
+  .bento-services.bento-services-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
+}
 .bento-card {
-  padding: 28px;
+  padding: 26px;
   border-radius: 12px;
   background: rgba(42, 33, 29, 0.65);
   border: 1px solid var(--rule-ink);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 22px;
+  gap: 16px;
 }
 .bento-kicker {
   display: block;
@@ -1232,55 +1244,100 @@ html.intro-locked .hero-stage {
 .split-12 {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 36px;
-  align-items: start;
+  gap: 32px;
+  align-items: center;
 }
 @media (min-width: 1024px) {
-  .split-12 { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 40px; }
+  .split-12 { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 44px; }
+  .split-12.about-compact-grid { grid-template-columns: minmax(0, 5.2fr) minmax(0, 6.8fr); }
+  .split-12.contact-compact-grid { grid-template-columns: minmax(0, 5.5fr) minmax(0, 6.5fr); }
 }
-.bio-col { display: flex; flex-direction: column; gap: 22px; }
-.bio-text { margin: 0; font-size: 15.5px; line-height: 1.7; color: var(--ink); }
+.bio-col { display: flex; flex-direction: column; gap: 20px; }
+.bio-text { margin: 0; font-size: 15.5px; line-height: 1.7; color: var(--muted); max-width: 520px; }
 
-.dossier-box {
-  padding: 20px 24px;
-  border-radius: 12px;
+/* Compact Single Dossier Card (01 / TENTANG SAYA) */
+.dossier-card {
+  padding: 26px 28px;
+  border-radius: 14px;
   background: var(--surface);
   border: 1px solid var(--rule);
   display: flex;
   flex-direction: column;
+  gap: 18px;
 }
-.dossier-row {
+@media (max-width: 560px) { .dossier-card { padding: 20px; } }
+.dossier-card-head {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
-  padding: 10px 0;
+  gap: 8px 14px;
+  padding-bottom: 14px;
   border-bottom: 1px solid var(--rule);
 }
-.dossier-row:last-child { border-bottom: 0; }
-.dossier-k { font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.06em; color: var(--muted); }
-.dossier-v { font-size: 14px; font-weight: 600; color: var(--ink); }
-.dossier-v.is-open { color: var(--success); }
-
-.skill-layers { display: flex; flex-direction: column; gap: 16px; }
-.skill-card {
-  padding: 22px 24px;
-  border-radius: 12px;
-  background: var(--surface);
-  border: 1px solid var(--rule);
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
+.dossier-card-head h3 {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: 22px;
+  line-height: 1.2;
+  color: var(--ink);
 }
-.skill-kicker {
+.dossier-status {
   font-family: var(--font-mono);
   font-size: 12px;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--success);
+  font-weight: 600;
+}
+.dossier-meta-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--rule);
+}
+@media (min-width: 600px) {
+  .dossier-meta-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+}
+.dossier-meta-grid > div {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.dossier-k { font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.06em; color: var(--muted); }
+.dossier-v { font-size: 14px; font-weight: 700; color: var(--ink); }
+
+.dossier-pillars {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.dossier-pillars li {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr);
+  gap: 10px;
+  align-items: baseline;
+}
+.pillar-num {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
   color: var(--crimson);
 }
-.skill-card h3 { margin: 0; font-size: 18px; font-weight: 700; line-height: 1.4; color: var(--ink); }
-.skill-card p { margin: 0; font-size: 15px; line-height: 1.65; color: var(--muted); }
+.dossier-pillars p {
+  margin: 0;
+  font-size: 14.5px;
+  line-height: 1.58;
+  color: var(--muted);
+}
+.dossier-pillars strong {
+  color: var(--ink);
+  font-weight: 700;
+}
 
 /* ==========================================================================
  * 05 / EKSPERIMEN & JOURNAL — 2x2 Lab Cards + 1 Journal Spotlight
@@ -1388,17 +1445,34 @@ html.intro-locked .hero-stage {
 }
 .contact-heading em { font-style: italic; color: var(--hero-gold); }
 .contact-desc { margin: 0; font-size: 17px; line-height: 1.65; color: rgba(247, 242, 233, 0.9); }
-.contact-meta {
-  padding-top: 16px;
-  border-top: 1px solid rgba(247, 242, 233, 0.25);
+.contact-inline-meta {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 13.5px;
+  color: rgba(247, 242, 233, 0.92);
 }
-.contact-meta-label { display: block; font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.06em; color: var(--hero-gold); }
-.contact-meta a,
-.contact-meta span.val { color: var(--ivory); text-decoration: none; font-size: 16px; font-weight: 500; }
-.contact-meta a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.contact-inline-k {
+  color: var(--hero-gold);
+}
+.contact-inline-meta a {
+  color: var(--ivory);
+  text-decoration: none;
+}
+.contact-inline-meta a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.contact-quick-card {
+  gap: 20px;
+}
+.contact-quick-desc {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.62;
+  color: var(--muted);
+}
 
 .contact-card {
   padding: 28px;
