@@ -1,41 +1,66 @@
 /* ==========================================================================
- * Azriel Aria Portfolio — Shared Design System Tokens (v2.3 · Video Intro + v2.1 Polish)
- * Palette: Macedonian Crimson, Camel, Ivory, Sand, Warm Ink, Volcanic Obsidian
- * Typography: Max 2 Web Font Families (Newsreader + Plus Jakarta Sans) + System Mono
- * Spacing Scale: 4, 8, 12, 16, 24, 32, 48, 64, 84, 96px
+ * Azriel Aria Portfolio — Three-Layer Design Token Architecture (v4.0)
+ * Architecture: Primitive -> Semantic -> Component (design-system skill)
+ * Locked Brand Palette (100% Authentic Hues):
+ *   Macedonian Crimson (#8E1B2C / #6C1321 / #731422), Camel (#C19A6B / #E5C59F / #E9C294),
+ *   Ivory (#F7F2E9), Sand (#EFE9DC / #EFE8DA), Warm Ink (#1E1714 / #2A211D),
+ *   Surface (#FCF9F4), Muted (#584D46), Rule (#DFD5C5 / #594337)
  * ========================================================================== */
 
 :root {
-  /* Brand & Surface Tokens */
-  --intro-bg: #1A1711;
-  --crimson: #8E1B2C;
-  --crimson-deep: #6C1321;
-  --crimson-hover: #731422;
-  --camel: #C19A6B;
-  --camel-gold: #E5C59F;
-  --hero-gold: #E9C294;
-  --camel-soft: #E8DEC9;
-  --ivory: #F7F2E9;
-  --sand: #EFE9DC;
-  --surface: #FCF9F4;
-  --ink: #1E1714;
-  --ink-surface: #2A211D;
-  --muted: #584D46;
-  --rule: #DFD5C5;
-  --rule-ink: #594337;
+  /* ------------------------------------------------------------------------
+   * LAYER 1: PRIMITIVE TOKENS (Locked Raw Brand Palette)
+   * ------------------------------------------------------------------------ */
+  --p-crimson-500: #8E1B2C;
+  --p-crimson-600: #731422;
+  --p-crimson-700: #6C1321;
+
+  --p-camel-500: #C19A6B;
+  --p-camel-300: #E5C59F;
+  --p-camel-200: #E9C294;
+  --p-camel-100: #E8DEC9;
+
+  --p-ivory-50: #FCF9F4;
+  --p-ivory-100: #F7F2E9;
+  --p-sand-200: #EFE9DC;
+  --p-sand-300: #EFE8DA;
+
+  --p-ink-900: #1E1714;
+  --p-ink-800: #2A211D;
+  --p-ink-600: #584D46;
+
+  --p-rule-light: #DFD5C5;
+  --p-rule-dark: #594337;
+
+  /* ------------------------------------------------------------------------
+   * LAYER 2: SEMANTIC TOKENS (Preserves full backward compatibility)
+   * ------------------------------------------------------------------------ */
+  --crimson: var(--p-crimson-500);
+  --crimson-hover: var(--p-crimson-600);
+  --crimson-deep: var(--p-crimson-700);
+
+  --camel: var(--p-camel-500);
+  --camel-gold: var(--p-camel-300);
+  --hero-gold: var(--p-camel-200);
+  --camel-soft: var(--p-camel-100);
+
+  --surface: var(--p-ivory-50);
+  --ivory: var(--p-ivory-100);
+  --sand: var(--p-sand-200);
+  --sand-card: var(--p-sand-300);
+
+  --ink: var(--p-ink-900);
+  --ink-surface: var(--p-ink-800);
+  --muted: var(--p-ink-600);
+  --scrim-dark: #140E0C;
+
+  --rule: var(--p-rule-light);
+  --rule-strong: #C9BBA5;
+  --rule-ink: var(--p-rule-dark);
+  --rule-crimson: rgba(247, 242, 233, 0.22);
   --rule-dark: rgba(247, 242, 233, 0.16);
 
-  /* Soft Editorial Mat Frame Tints (Low-Opacity Harmonized with Ivory) */
-  --mat-kronik: rgba(142, 27, 44, 0.08);
-  --mat-kronik-border: rgba(142, 27, 44, 0.18);
-  --mat-govote: rgba(193, 154, 107, 0.14);
-  --mat-govote-border: rgba(193, 154, 107, 0.28);
-  --mat-ledger: rgba(168, 138, 102, 0.11);
-  --mat-ledger-border: rgba(168, 138, 102, 0.24);
-  --mat-starter: rgba(30, 23, 20, 0.06);
-  --mat-starter-border: rgba(30, 23, 20, 0.15);
-
-  /* Semantic Status Tokens */
+  /* Status & Verification Tokens */
   --success: #195134;
   --success-bg: #E9F2EC;
   --success-border: #BCD8C6;
@@ -46,7 +71,41 @@
   --danger-bg: #F5E6E8;
   --danger-border: #DFB7BE;
 
-  /* Consistent Spacing Scale */
+  /* Subpage & Modal Soft Mat Tints */
+  --mat-kronik: rgba(142, 27, 44, 0.08);
+  --mat-kronik-border: rgba(142, 27, 44, 0.18);
+  --mat-govote: rgba(193, 154, 107, 0.14);
+  --mat-govote-border: rgba(193, 154, 107, 0.28);
+  --mat-ledger: rgba(168, 138, 102, 0.11);
+  --mat-ledger-border: rgba(168, 138, 102, 0.24);
+  --mat-starter: rgba(30, 23, 20, 0.06);
+  --mat-starter-border: rgba(30, 23, 20, 0.15);
+
+  /* ------------------------------------------------------------------------
+   * LAYER 3: COMPONENT, TEXTURE, LAYOUT & MOTION TOKENS
+   * ------------------------------------------------------------------------ */
+  --studio-max: 1320px;
+  --radius-sharp: 2px;
+  --radius-card: 6px;
+  --radius-pill: 999px;
+  --touch-min: 44px;
+
+  /* Paper Micro Dot-Grain & Architectural Column Hairlines */
+  --grain-dark: radial-gradient(rgba(229, 197, 159, 0.11) 0.75px, transparent 0.75px);
+  --grain-light: radial-gradient(rgba(30, 23, 20, 0.07) 0.75px, transparent 0.75px);
+  --grain-size: 14px 14px;
+  --fluted-dark: repeating-linear-gradient(
+    90deg,
+    rgba(229, 197, 159, 0.055) 0 1px,
+    transparent 1px 110px
+  );
+  --fluted-light: repeating-linear-gradient(
+    90deg,
+    rgba(30, 23, 20, 0.045) 0 1px,
+    transparent 1px 110px
+  );
+
+  /* Spacing Scale (4px Base) */
   --space-1: 4px;
   --space-2: 8px;
   --space-3: 12px;
@@ -58,11 +117,48 @@
   --space-21: 84px;
   --space-24: 96px;
 
-  /* Typography Families (Max 2 Google Web Fonts + Native System Monospace) */
+  /* Typography Families (Max 2 Google Web Fonts + Native System Mono) */
   --font-serif: 'Newsreader', Georgia, 'Times New Roman', serif;
   --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-mono: ui-monospace, 'Cascadia Mono', 'SFMono-Regular', Menlo, Consolas, monospace;
 
-  /* Easing */
+  /* Choreography Curves */
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-roll: cubic-bezier(0.76, 0, 0.24, 1);
+  --ease-flight: cubic-bezier(0.7, 0, 0.2, 1);
+
+  /* ------------------------------------------------------------------------
+   * v5.0 "STUDIO KERTAS" ADDITIONS (All legacy tokens above preserved 100%)
+   * ------------------------------------------------------------------------ */
+  --dark-crimson: #731422;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-inout: cubic-bezier(0.87, 0, 0.13, 1);
+
+  /* Type Scale */
+  --text-display: clamp(48px, 9vw, 144px);
+  --text-statement: clamp(34px, 6vw, 88px);
+  --text-svc: clamp(30px, 4.8vw, 64px);
+  --text-body: 17px;
+  --text-label: 13px;
+
+  /* Fine Paper Noise & Halftone Patterns */
+  --noise: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --halftone: radial-gradient(circle, rgba(247, 242, 233, 0.5) 1px, transparent 1.5px) 0 0 / 6px 6px;
+
+  /* ------------------------------------------------------------------------
+   * v6.0 BROMO LIVING OBSERVATORY (Dark Sepia × Subtle Parallax Additions)
+   * Strictly derived from locked Warm Ink #1E1714, Camel #C19A6B, Ivory #F7F2E9, Crimson #8E1B2C
+   * ------------------------------------------------------------------------ */
+  --obs-ground: var(--ink);
+  --obs-sepia-mid: #281F1A;
+  --obs-nav-bg: rgba(30, 23, 20, 0.72);
+  --obs-nav-border: rgba(193, 154, 107, 0.24);
+  --obs-hairline: rgba(193, 154, 107, 0.22);
+  --obs-topo-major: rgba(193, 154, 107, 0.28);
+  --obs-topo-minor: rgba(193, 154, 107, 0.14);
+  --obs-engrave: rgba(247, 242, 233, 0.34);
+  --obs-meta: rgba(247, 242, 233, 0.68);
+  --obs-meta-camel: rgba(193, 154, 107, 0.88);
+  --obs-copy: rgba(247, 242, 233, 0.86);
 }
